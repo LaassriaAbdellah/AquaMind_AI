@@ -37,7 +37,7 @@ def validate_config(config: dict[str, Any], root: Path = PROJECT_ROOT) -> None:
     """Reject invalid geography, escaped paths and overlapping monthly periods."""
     required = {
         "paths": ("inputs", "raw", "interim", "processed", "reports", "models"),
-        "outputs": ("climate_daily", "dam_observation", "source_registry",
+        "outputs": ("climate_daily", "climate_monthly", "dam_observation", "source_registry",
                     "drought_monthly", "forecast", "scenarios"),
     }
     for section, names in required.items():

@@ -6,13 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | M00 — entièrement validée par l'utilisateur ; publication en attente |
-| Tâche active | Aucune tâche de développement ; premier commit/push autorisés, exécution manuelle requise |
-| MVP — tâches validées | 4 / 28 (14,29 %) |
+| Phase active | M01 — clôturée techniquement, attente validation utilisateur |
+| Tâche active | M01-04 — VALIDE techniquement ; clôture et publication M01 à approuver |
+| MVP — tâches validées | 8 / 28 (28,57 %) |
 | V1 — tâches validées | 0 / 19 (0 %) |
 | Dernier jalon validé | M00 : GO ; validation utilisateur explicite le 18/12/2026 |
-| Dernière vérification du code | 18/12/2026 : verify_project PASS (3 contrôles) ; pytest M00-03 réutilisé sans relance |
-| Prochaine action | Attendre la confirmation utilisateur du commit et du push manuels, puis consigner leur résultat réel ; attendre une confirmation distincte avant M01-01. |
+| Dernière vérification du code | 18/12/2026 : notebook réel 10 cellules PASS ; agrégation/configuration 9 passed en 1,64 s ; pip check OK |
+| Dernière publication | M00 : commit/push réussis confirmés par l'utilisateur ; HEAD local 534f511f121431d4d0cb48f7917ba649d268bc5e |
+| Prochaine action | Attendre validation de M01-04 et clôture M01, puis confirmation du commit/push manuels ; M02-01 uniquement après autorisation distincte. |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -32,7 +33,7 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | Phase | Objet | Statut | Dépendances | Validation / preuve |
 |---|---|---|---|---|
 | M00 | Initialisation, contrats et reproductibilité | GO | Aucune | docs/m00_04_checks.md ; 4/4 tâches ; validation utilisateur explicite le 18/12/2026 |
-| M01 | Acquisition, pipeline ETL et EDA | NON_ATTEINT | M00 | — |
+| M01 | Acquisition, pipeline ETL et EDA | GO | M00 | docs/m01_04_checks.md ; 4/4 tâches ; GO technique, attente validation utilisateur |
 | M02 | Construction de l'indicateur SPI-3 | NON_ATTEINT | M01 | — |
 | M03 | Prévisions, évaluation et artefacts ML | NON_ATTEINT | M02 | — |
 | M04 | Dashboard de suivi et prévision | NON_ATTEINT | M01, M02, M03 | — |
@@ -61,10 +62,10 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | ID | Tâche | État | Preuve (chemin / commande / résultat) | Date |
 |---|---|---|---|---|
-| M01-01 | Extraire et inventorier les données | A_FAIRE | — | — |
-| M01-02 | Normaliser météo | A_FAIRE | — | — |
-| M01-03 | Normaliser et contrôler barrages | A_FAIRE | — | — |
-| M01-04 | Produire EDA et contrôles qualité | A_FAIRE | — | — |
+| M01-01 | Extraire et inventorier les données | VALIDE | docs/m01_01_checks.md ; data/raw/manifest.json ; data/interim/source_registry.csv ; 9 copies conformes ; 3 tests réussis | 18/12/2026 |
+| M01-02 | Normaliser météo | VALIDE | docs/m01_02_checks.md ; data/interim/climate_daily.csv ; artifacts/reports/weather_normalization.json ; 16 tests réussis | 18/12/2026 |
+| M01-03 | Normaliser et contrôler barrages | VALIDE | docs/m01_03_checks.md ; data/interim/dam_observation.csv ; artifacts/reports/dam_normalization.json ; 20 tests réussis | 18/12/2026 |
+| M01-04 | Produire EDA et contrôles qualité | VALIDE | docs/m01_04_checks.md ; 528 mois complets ; notebook 10 cellules exécutées ; 9 tests ciblés réussis | 18/12/2026 |
 
 ### M02 — Construction de l'indicateur SPI-3
 
@@ -165,7 +166,7 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 | R04 | Demandes, prélèvements, règles et pertes réelles indisponibles | Optimisation opérationnelle non justifiée | Limiter M05 à scénarios explicitement fictifs. |
 | R05 | SPI mensuel, petit échantillon train | Risque de surapprentissage / rareté sécheresse | Baselines, modèles simples, split temporel, rapport des effectifs. |
 | R06 | Choix LLM et accès non définis | V10 potentiellement bloquée | Mode déterministe ; confirmer coût/accès éventuels avant appel payant. |
-| R07 | Publication Git : écriture .git/config et réseau GitHub refusés dans l'environnement actuel | Commit/push non exécutables ici tant que les restrictions persistent | URL reçue : https://github.com/LaassriaAbdellah/AquaMind_AI.git ; plan préparé, aucun distant configuré ; attendre validation et accès. |
+| R07 | Anciennes restrictions Git/réseau de l'agent | Publication M00 réglée manuellement par l'utilisateur | Commit/push réussis confirmés le 18/12/2026 ; opérations Git modificatrices toujours réservées à l'utilisateur. |
 
 ## Registre des décisions (ajouter, ne pas supprimer)
 
@@ -181,6 +182,12 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 | 18/12/2026 | M00-04 : réutiliser les 11 tests M00-03 ; lanceur de contrôles rapides et logs JSON locaux | Pas de relance redondante ; état courant vérifié (lock, configuration, intégrité). Jalon GO technique soumis à approbation. |
 | 18/12/2026 | Commit/push préparés sans exécution ; données et PDF de référence exclus de publication | Instruction utilisateur explicite ; droits PDF non établis. Distant fourni mais restrictions locales/réseau ; M01 reste non commencée. |
 | 18/12/2026 | Toutes les opérations Git modificatrices et GitHub sont désormais réservées à l'utilisateur | Remplace les anciennes autorisations de l'agent. Après chaque phase validée : fichiers, message anglais, commandes manuelles ; attendre confirmation commit ET push avant d'enregistrer la publication, puis autorisation distincte pour la phase suivante. |
+| 18/12/2026 | Premier commit et push confirmés réussis par l'utilisateur ; M01 autorisée, uniquement M01-01 | HEAD local lu sans modification : 534f511f121431d4d0cb48f7917ba649d268bc5e. Succès du push selon confirmation utilisateur, sans nouvelle interrogation réseau. |
+| 18/12/2026 | M01-01 réutilise les effectifs M00 sous condition d'égalité SHA-256 ; copie des neuf fichiers décompressés | Pas de recomptage CSV ni audit ZIP/XML répété. Lecture XLSX bornée nouvelle ; réconciliation métier prévue en M01-03. Registre local avec licences et dates non établies explicites. |
+| 18/12/2026 | M01-02 : cœur météo issu du long fichier, enrichissement par date et contrôle des deux variables communes | Zéro écart réel sur 9 132 jours. Manquants non imputés ; avant 2000, les variables supplémentaires restent nulles et explicitement non fournies. Bornes thermiques larges de dépistage, sans estimation statistique apprise. |
+| 18/12/2026 | M01-03 : IDs explicites, taux publié conservé, recalcul séparé et couverture sans imputation | Tolérance 0,01 point respectée ; hashes et mois des sources contrôlés. Réutilisation des lectures XLSX M01-01, pas de rapprochement cellule par cellule nécessaire aux anomalies observées (aucune hors tolérance). |
+| 18/12/2026 | M01-04 : notebook PFE exécuté, transformations dans le module EDA et outils Jupyter facultatifs séparés | nbformat/nbclient/ipykernel et 25 distributions additionnelles figés hors runtime ; quatre figures complémentaires et HTML hors réseau. Source notebook sans sorties, copie exécutée locale. |
+| 18/12/2026 | Agrégation mensuelle avec couverture stricte par variable et référence saisonnière 1981–2010 | Une somme partielle reste manquante ; aucune imputation ni SPI anticipé. Pentes 1981–2024 descriptives seulement, aucune sélection ML sur le test. M01 GO technique soumis à validation avant publication manuelle. |
 
 ## Journal de sessions (append-only)
 
@@ -271,3 +278,57 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 - Fichiers modifiés : AGENTS.md et PROGRESS.md uniquement. Aucune commande Git exécutée ; aucun test relancé pour ce changement documentaire. La présente entrée enregistre une décision, pas une réussite de publication.
 - Avancement inchangé : MVP 4/28 (14,29 %), V1 0/19 (0 %), M00 GO validé. Publication toujours non confirmée ; M01 non commencée.
 - Prochaine action exacte : attendre la confirmation utilisateur du commit et du push manuels, puis mettre à jour leur statut et identifiant dans PROGRESS.md ; attendre une autorisation distincte avant M01-01.
+
+### Entrée 007 — 18/12/2026 — publication M00 confirmée et M01-01
+- Confirmation utilisateur : premier commit et push GitHub réussis ; démarrage M01 autorisé, uniquement M01-01. Publication enregistrée sans nouvelle vérification distante. HEAD local lu : 534f511f121431d4d0cb48f7917ba649d268bc5e. Aucune commande Git modificatrice exécutée ; git status/log en lecture seule uniquement.
+- Inspection : documents/config/code et preuves M00 consultés ; data/raw absent initialement ; archive non fournie, adaptation à la copie vérifiée conservée. M01-01 passée EN_COURS avant implémentation.
+- Créés : src/aquamind/data/prepare_raw.py, tests/test_prepare_raw.py, docs/m01_01_checks.md. Modifiés : README.md, INTERVIEW_PREPARATION.md, PROGRESS.md. Générés localement : neuf copies sous data/raw avec noms/sous-dossier d'origine, data/raw/manifest.json et data/interim/source_registry.csv (9 lignes).
+- Fonctions : verify_file, copy_verified et prepare_raw ; vérification des sources et copies existantes avant écriture, création exclusive, réutilisation d'un fichier identique sans réécriture, refus d'une divergence. source_metadata consigne URLs, licences déclarées et limites sans acquisition externe.
+- Exécution : `.venv/Scripts/python.exe -X utf8 -m aquamind.data.prepare_raw` PASS, 9 copiés et 0 réutilisés ; 6 787 827 octets de copies sources. Manifest UTC 2026-12-18T14:39:41.026900+00:00. Neuf sources conformes aux SHA-256 et tailles M00, aucun original ni inventaire remplacé.
+- Effectifs réutilisés, non recomptés : NASA 16 071 et 9 132 ; barrages CSV 605 ; catalogue Sentinel 3. En-têtes et premières lignes CSV lus. Les trois produits Sentinel ont une date de scène 2024-05-30 ; pas de bandes raster. Quatre XLSX ouverts en lecture seule avec aperçu borné de cinq lignes/huit colonnes par feuille ; rapprochement métier repoussé à M01-03.
+- Tests ciblés : `.venv/Scripts/python.exe -m pytest -q tests/test_prepare_raw.py` : 3 passed in 0.92s ; fidélité/préservation/réutilisation et refus de sources ou destinations divergentes. Fixtures fictives isolées. Aucun test M00 redondant relancé.
+- Provenance/licences : notice conservée ; ODbL et attribution ABH, NASA avec politique de citation sans licence inventée, termes Sentinel/notice inconnus explicites. Date d'inspection M00 distinguée d'une date de téléchargement inconnue ; périodes XLSX tirées des noms documentés et identifiées comme telles.
+- Critères M01-01 satisfaits : manifest et registre produits, NASAs/CSV/XLSX lus, effectifs vérifiés par rattachement à des fichiers strictement identiques, données brutes préservées. Aucun nettoyage ni imputation ni analyse scientifique prétendus. Aucun blocage actuel.
+- Statut M01-01 VALIDE technique. MVP 5/28 (17,86 %), V1 0/19 (0 %). Jalon M01 NON_ATTEINT : M01-02..04 restent A_FAIRE. Pas de nouveau commit/push demandé à cette étape intermédiaire.
+- Prochaine action exacte : attendre validation explicite de M01-01, puis M01-02 — normaliser la météo.
+
+### Entrée 008 — 18/12/2026 — M01-02, normalisation météo
+- Autorisation : M01-01 validée et M01-02 seule demandée. Documents/état Git lus, entrées brutes et contrat existant réutilisés ; statut EN_COURS avant développement. Changements non commités des tâches précédentes préservés.
+- Créés : src/aquamind/data/weather.py, tests/test_weather.py, docs/m01_02_checks.md. Modifiés : README.md, docs/data_contracts.md, INTERVIEW_PREPARATION.md, PROGRESS.md. Pas de dépendance ajoutée ni opération Git modificatrice.
+- Fonctions livrées : normalize_nasa (dates strictes, types numériques, manquants, doublons et anomalies), combine_nasa (calendrier quotidien unique, comparaison du chevauchement, provenance/qualité), prepare_weather (hashes bruts, export, relecture de contrôle et rapport JSON).
+- Commandes : `.venv/Scripts/python.exe -X utf8 -m aquamind.data.weather` : PASS ; `.venv/Scripts/python.exe -m pytest -q tests/test_weather.py tests/test_contracts.py` : 16 passed in 2.62s. Relance de la normalisation après finalisation du rapport/plages et traitement des trous optionnels, sans relancer les anciens tests d'environnement/copie brute.
+- Résultat : data/interim/climate_daily.csv, 16 071 jours uniques du 01/01/1981 au 31/12/2024, une maille Marrakech. Chevauchement 9 132 jours, zéro écart pluie/température (max absolu 0,0), zéro doublon source/sortie, zéro trou temporel et zéro sentinelle/numérique invalide dans les entrées réelles. Aucune anomalie retenue par les garde-fous ; 16 071 lignes ok selon ces seuls contrôles.
+- Pluie/température complètes ; cinq variables supplémentaires disponibles sur 9 132 jours seulement, chacune avec 6 939 nulls avant 2000, statut not_provided. Aucun remplissage, moyenne des sources, ajustement statistique, agrégation mensuelle ou entraînement. Unités et LST conservés conformément à la notice ; pas de facteur numérique requis.
+- Rapport : artifacts/reports/weather_normalization.json, UTC 2026-12-18T14:49:42.026904+00:00 ; SHA-256 sortie e47d9df0c28745c0e98422a6bb0a235f47e14681e25d59736e52ca0fcb73739e. CSV relu, contrat validé et égalité avec la table calculée contrôlée. Hashes des deux bruts conformes à M00, aucune écriture des originaux/bruts/inventaires.
+- Contrat enrichi de source_file, extra_source_file, quality_notes et optional_data_status ; premier export, aucune migration antérieure. Tests avec fixtures fictives isolées couvrant les anomalies non présentes dans les fichiers réels. Aucun blocage ; les seuils thermiques sont des garde-fous larges, pas une validation climatique locale.
+- Critères M01-02 satisfaits, statut VALIDE technique ; tableau quotidien exploitable pour les étapes futures, pas encore un dataset supervisé SPI. MVP 6/28 (21,43 %), V1 0/19 (0 %). Jalon M01 NON_ATTEINT, 2/4 tâches ; M01-03 et M01-04 A_FAIRE.
+- Prochaine action exacte : attendre validation explicite de M01-02, puis M01-03 — normaliser et contrôler les barrages.
+
+### Entrée 009 — 18/12/2026 — M01-03, normalisation barrages
+- Autorisation : utilisateur valide M01-02 et demande uniquement M01-03. Documentation/config/contrats et état Git lus ; travail précédent non commité préservé. Tâche marquée EN_COURS avant implémentation.
+- Créés : configs/dams.toml, src/aquamind/data/dams.py, tests/test_dams.py, docs/m01_03_checks.md. Modifiés : src/aquamind/data/contracts.py, docs/data_contracts.md, README.md, INTERVIEW_PREPARATION.md, PROGRESS.md. Aucun ajout de dépendance.
+- Livré : normalize_dams, prepare_dams, validate_dam_observation ; cinq identifiants stables avec libellés d'origine ; dates ISO, numériques explicites et unités Mm³/% ; contrôle des références sources et périodes ; doublons exacts comptés, conflits rejetés ; missingness et anomalies physiques/taux/changements de capacité signalés sans écrêtage ni imputation.
+- Commandes exécutées via .venv : `python -X utf8 -m aquamind.data.dams` PASS ; `python -m pytest -q tests/test_dams.py tests/test_contracts.py` : 20 passed in 1.57s. Dix cas barrages essentiels et dix contrats existants ; pas de répétition des anciens tests météo/copie/environnement. Fixtures fictives isolées.
+- Résultat réel : data/interim/dam_observation.csv, 605 lignes, cinq barrages, 121 dates entre 01/08 et 30/11/2026 (122 jours calendaires). Aucun doublon, champ numérique manquant, sentinelle, numérique invalide ou infini ; capacités positives/stables, réserves et taux dans les plages contrôlées ; 605 lignes ok selon ces contrôles.
+- Absence confirmée du 08/11/2026 pour chaque barrage, visible dans le rapport et conservée sans ajout de ligne. Taux recalculé stocké séparément ; écart maximum 0.009415109666932153 point, sous tolérance 0.01 ; zéro dépassement, taux publiés inchangés.
+- Provenance : hashes M00 vérifiés sur CSV et quatre XLSX, registre et mois des sources contrôlés. Lectures XLSX M01-01 réutilisées, pas de rapprochement intégral des cellules revendiqué : aucune anomalie constatée n'en exigeait à cette étape. Originaux/bruts/registre préservés, pas de coordonnées inventées ni fusion avec la météo.
+- Rapport artifacts/reports/dam_normalization.json UTC 2026-12-18T14:58:03.647284+00:00 ; CSV relu/validé/comparé à la table calculée. SHA-256 sortie 18cd7d68485c01be34c8a44cd823187cde2251846a2234c792309299f96e5fd0. Schéma complété avec champs d'audit et provenance, premier export barrages sans migration antérieure.
+- Critères M01-03 satisfaits ; aucun blocage. Statut VALIDE technique, attente validation utilisateur. MVP 7/28 (25 %), V1 0/19 (0 %). Jalon M01 NON_ATTEINT, 3/4 tâches ; M01-04 A_FAIRE. Pas d'EDA ni de prévision hydrologique anticipée ; aucune opération Git modificatrice.
+- Prochaine action exacte : attendre validation explicite de M01-03, puis M01-04 — produire l'EDA et les contrôles qualité.
+
+### Entrée 010 — 18/12/2026 — M01-04 et point d'arrêt M01
+- Autorisation : M01-03 validée ; EDA/statistiques/graphiques, notebook de présentation et agrégation mensuelle demandés ; préparer la clôture M01, attendre validation avant publication manuelle. M02 non autorisée.
+- Inspection : documentation, modules et tables préparées, état Git et disponibilité Jupyter vérifiés. Aucun travail existant écrasé. M01-04 passée EN_COURS avant modifications ; preuves M01-01..03 réutilisées après égalité des hashes préparés.
+- Créés : src/aquamind/data/eda.py, tests/test_eda.py, notebooks/01_data_quality_and_eda.ipynb, scripts/create_eda_notebook.py, scripts/run_eda_notebook.py, requirements-notebook.txt et requirements-notebook.lock, docs/m01_04_checks.md, docs/m01_release_plan.md, docs/m01_commit_message.txt, docs/m01_commit_files.txt. Modifiés : configs/project.toml, src/aquamind/config.py (chemin mensuel validé), README.md, docs/data_contracts.md, INTERVIEW_PREPARATION.md, PROGRESS.md.
+- Fonctions réutilisables : aggregate_monthly, annual_summary, dam_summary, make_figures et run_eda. Export de data/processed/climate_monthly.csv : 528 mois complets, 1981–2024, somme pluie/moyenne température, jours attendus/valides/couvertures/flags distincts ; aucune agrégation partielle acceptée. Pas de SPI ni de cumul trois mois anticipé.
+- Présentation : quatre figures complémentaires (variabilité annuelle, saisonnalité de référence, couverture et réserves), statistiques descriptives et variations des cinq barrages. HTML interactifs hors réseau, CSV statistiques, QA/summary JSON et copie du notebook exécuté sous artifacts/reports/eda/. Originaux, bruts et tables intermédiaires inchangés ; aucune jointure météo 1981–2024/barrages 2026.
+- Outils facultatifs installés pour satisfaire la demande notebook : nbformat 5.11.1, nbclient 0.11.0, ipykernel 7.4.0 ; 25 distributions supplémentaires figées dans le lock optionnel incluant le runtime inchangé. Pas de serveur Jupyter complet ni d'ajout à requirements.txt. pip check : No broken requirements found.
+- Commandes réellement exécutées : module EDA puis création initiale du notebook ; scripts/run_eda_notebook.py exécuté avec vrai noyau .venv : 10 cellules PASS, quatre sorties Plotly. Après finalisation des couvertures par variable, rapport et légendes, notebook réexécuté avec succès ; source conservé sans sorties. Dernier summary UTC 2026-12-18T15:18:06.327949+00:00 ; SHA-256 mensuel 5c475aabcc56c072c9fb2cb1595524cd7f8760ab98233dac7cbe1f1e25d7af4f.
+- Tests finaux ciblés : tests/test_eda.py et les deux tests configuration existants après ajout du chemin mensuel : 9 passed in 1.64s. Couvrent mois complet/bissextile, somme/moyenne, jour/mois absent, frontière partielle, null/anomalie, indépendance pluie/température et chemins/config. Aucun ancien test météo/barrages/copies relancé. CSV mensuel relu et comparé au calcul.
+- Résultats : pluie annuelle moyenne 279,9105 mm ; minimum 134,99 mm en 1998, maximum 511,85 en 1996 ; température quotidienne moyenne 18,734 °C. Pentes annuelles descriptives +0,3066 °C/décennie et +5,9702 mm/décennie de pluie, sans significativité/causalité prétendue. Référence 1981–2010 : 30 mois par mois calendaire, janvier le plus arrosé, juillet le moins ; 88,44 % des pluies d'octobre à avril.
+- Réserves : 172,358 à 164,921 Mm³ au total entre 01/08 et 30/11/2026, différence −7,437 Mm³, cinq diminutions ; aucune attribution aux flux/pluie indisponibles. Le manque du 08/11 reste visible dans la matrice et les ruptures des courbes. Absences optionnelles météo pré-2000 préservées.
+- Incident mineur corrigé : quality_notes lu comme float si entièrement vide, conversion explicite en chaîne avant fillna ; notebook final exécuté sans ce warning pandas. Messages du noyau local sur TCP/arrêt du parent sans échec de cellule. Aucune inspection visuelle manuelle ou capture prétendue.
+- Critères M01-04 satisfaits ; données préparées, agrégation complète, rapport QA/EDA/notebook reproductibles. Statut VALIDE technique. Jalon M01 GO technique : 4/4 tâches et M00 validées, pas de blocage critique ; validation utilisateur de clôture attendue. Limites géographiques/temporelles et absence de réconciliation intégrale XLSX inchangées ; MVP non achevé.
+- Avancement : MVP 8/28 (28,57 %), V1 0/19 (0 %). Publication M01 préparée (fichiers/message/commandes) mais non effectuée ; toutes les opérations Git modificatrices réservées à l'utilisateur.
+- Préparation finale : 28 fichiers candidats, aucun data/inputs/artifacts/venv ; recherche ciblée de signatures de secrets sans correspondance. Validation nbformat source/exécuté PASS, source sans sorties, quatre sorties MIME Plotly et aucune erreur de cellule. Aucun commit ni push exécuté.
+- Prochaine action exacte : attendre validation explicite de M01-04 et clôture M01 ; l'utilisateur effectue puis confirme commit ET push avant d'enregistrer leur réussite. M02-01 — implémenter SPI-3 — uniquement après autorisation distincte.

@@ -1,0 +1,7 @@
+feat: add reproducible data pipeline and exploratory analysis
+
+Prepare verified raw copies and preserve input provenance.
+Normalize daily NASA weather and descriptive dam observations.
+Export complete monthly weather with explicit coverage checks.
+Add an executed-notebook workflow and offline interactive EDA reports.
+Document QA evidence, real findings and limitations of the M01 milestone.

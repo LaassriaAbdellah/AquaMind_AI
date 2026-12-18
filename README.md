@@ -31,7 +31,7 @@ Depuis la racine, avec Python 3.11 (bibliothèque standard uniquement) :
 python -X utf8 scripts/inspect_inputs.py
 ```
 
-Cette commande recrée `docs/input_inventory.json` : tailles, SHA-256, effectifs CSV et intégrité ZIP/XML des XLSX. Elle ne remplace pas la validation métier M01. Les données sont exclues de Git par précaution ; leur provenance et leurs licences figurent dans `inputs/README_dataset.md`. Aucun distant GitHub n'est configuré.
+Cette commande recrée `docs/input_inventory.json` : tailles, SHA-256, effectifs CSV et intégrité ZIP/XML des XLSX. Elle ne remplace pas la validation métier M01. Cet inventaire M00 est désormais une référence conservée : ne pas le régénérer pour préparer les copies brutes. Les données sont exclues de Git par précaution ; leur provenance et leurs licences figurent dans `inputs/README_dataset.md`. Le premier commit et push GitHub ont été confirmés par l'utilisateur ; toutes les opérations Git modificatrices restent manuelles.
 
 ## Installation — M00-02
 
@@ -88,4 +88,77 @@ This quick offline command checks the isolated environment against all locked ve
 
 After relevant code changes, add `--tests` to include pytest output in the same log. The M00-04 closure reuses the **11 passed** result from M00-03 because the tested modules were unchanged; it does not rerun installation or the full test suite.
 
-The M00 environment/configuration foundation is technically ready; the data pipeline, SPI, trained models and application remain future work. See [M00 closure](docs/m00_04_checks.md), [data provenance](docs/data_sources.md) and the [first commit/push plan](docs/m00_release_plan.md). Local data is required for the integrity check; it is excluded from publication. Commit, push and M01 require explicit user approval.
+The M00 environment/configuration foundation is validated and its first commit/push confirmed by the user. See [M00 closure](docs/m00_04_checks.md), [data provenance](docs/data_sources.md) and the historical [first commit/push plan](docs/m00_release_plan.md). Local data is required for the integrity check; it is excluded from publication. Git/GitHub mutations are reserved to the user. M01-01 is authorized; subsequent steps require separate approval. SPI, trained models and the application remain future work.
+
+## Prepare supplied raw datasets — M01-01
+
+From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.data.prepare_raw
+.\.venv\Scripts\python.exe -m pytest -q tests/test_prepare_raw.py
+```
+
+This offline command uses the existing `docs/input_inventory.json`. Each supplied file is copied unchanged from `inputs/` to `data/raw/`, preserving relative names and folders. Sizes and SHA-256 hashes must match the M00 reference. An identical destination is reused; a different existing file causes an error and is never overwritten. All input/existing-copy hashes are checked before copying. No network or new dependency is needed.
+
+Outputs: `data/raw/manifest.json` (file metadata and copy/read status) and `data/interim/source_registry.csv` (nine file records with URLs, declared licenses, dates, coverage and hashes). These derived metadata files are regenerated on rerun; raw source copies are not replaced. `access_date` records the documented M00 local inspection; unknown upstream download dates and versions remain unknown. XLSX coverage months come from documented source filenames pending cell-date reconciliation in M01-03.
+
+CSV counts are reused from M00 only after full-byte hash equality, with headers/first records read from the copies. XLSX cells are opened with openpyxl in read-only mode using a bounded preview; this is not a full reconciliation against the adapted dam CSV. No normalisation, imputation or merging occurs here. Copies, manifest and registry remain locally ignored by Git. See [M01-01 evidence](docs/m01_01_checks.md).
+
+## Normalize daily NASA weather — M01-02
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.data.weather
+.\.venv\Scripts\python.exe -m pytest -q tests/test_weather.py tests/test_contracts.py
+```
+
+Inputs are the two unchanged NASA CSV copies under `data/raw/`; hashes must match M00. The command produces `data/interim/climate_daily.csv` and `artifacts/reports/weather_normalization.json`. It converts strict YYYYMMDD dates to ISO calendar days in LST and numeric columns to real values; units already match the supplied notice, so no scaling/conversion factor is applied. The written CSV is read back and checked against the in-memory output and daily contract.
+
+Exact duplicate source rows are removed and counted; conflicting duplicate dates and invalid dates stop processing. Blank values, -999, invalid numeric strings and nonfinite values become null and are recorded in `quality_notes` and the report. Suspicious finite values are preserved and flagged. No interpolation, statistical outlier fitting, scaling or imputation is used.
+
+Core rain/temperature come from the long 1981–2024 source wherever its date exists, including null values; the shorter source supplies five extra variables. Both sources' common values are compared on matching dates (absolute tolerance 1e-8); disagreements are reported and marked suspect, without averaging. Only dates absent entirely from the long source may use the short source's core observations. Missing calendar days are explicit null rows.
+
+The result has 16,071 unique days for the single Marrakech grid point, not 16,071 monthly ML samples. Extra variables are absent before 2000; this is recorded as `optional_data_status=not_provided`. It is a daily input table for later aggregation and feature engineering, not yet the supervised SPI-3(t+1) dataset. See [contracts](docs/data_contracts.md) and [M01-02 results](docs/m01_02_checks.md). Wait for approval before normalizing dams (M01-03).
+
+## Normalize dam observations — M01-03
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.data.dams
+.\.venv\Scripts\python.exe -m pytest -q tests/test_dams.py tests/test_contracts.py
+```
+
+The command reads the unchanged raw dam CSV, `data/interim/source_registry.csv` and the explicit source-name/ID mapping in `configs/dams.toml`. Raw CSV/XLSX hashes and source-file month membership are checked. Previous XLSX read evidence is reused; this command does not re-extract or compare all spreadsheet cells.
+
+Output: `data/interim/dam_observation.csv`, 605 rows with stable IDs, original labels, ISO dates, unchanged published measurements and provenance. Capacity/reserve remain in **million m³**, filling in **%**. Recalculated filling and the absolute error in percentage points are additional audit fields; they never replace published filling or fill missing values. Tolerance is 0.01 percentage point.
+
+Exact duplicate source records may be removed and counted; ambiguous date/dam duplicates, invalid dates, unknown names and invalid source references stop processing. Missing or invalid numeric values stay null with a flag. Nonpositive capacity, negative/excess reserve, filling outside [0,100], varying capacity and rate disagreement are retained and flagged for review. No imputation or clipping. The exported CSV is read back and validated.
+
+`artifacts/reports/dam_normalization.json` records missing dates by dam, counts, anomalies, source hashes and output hash. November 8, 2026 is absent for all five dams and stays absent; no invented row or volume. See [M01-03 evidence](docs/m01_03_checks.md). These four months support descriptive monitoring, not reliable reservoir-volume forecasts. M01-04 (QA/EDA) awaits approval.
+
+## Monthly aggregation and EDA — M01-04
+
+Core analysis, without Jupyter dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.data.eda
+.\.venv\Scripts\python.exe -m pytest -q tests/test_eda.py
+```
+
+Outputs: `data/processed/climate_monthly.csv` (528 complete months, 1981–2024); `artifacts/reports/eda/` contains the interactive offline HTML report (`index.html`), four Plotly figures with a shared local JavaScript bundle, descriptive-statistics CSVs, `summary.json` and `data_quality.json`. Figures cover annual variability, reference seasonality, availability and dam reserves. Prepared inputs must match their normalization-report hashes. No raw ingestion or normalization is rerun.
+
+Monthly rain is a sum and monthly temperature a mean, each requiring every expected calendar day; invalid/missing daily values make that variable's monthly aggregate null. Rain/temperature valid counts, coverage and separate quality flags prevent a missing temperature from invalidating complete rain for SPI. Entire absent and partial boundary months remain explicit. Annual summaries require 12 complete months; annual mean temperature is weighted by days. No rolling SPI or gamma fit is performed in this phase.
+
+### Notebook for the PFE presentation
+
+Optional development/presentation dependencies are separate from the MVP runtime:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-notebook.lock
+.\.venv\Scripts\python.exe -X utf8 scripts/run_eda_notebook.py
+```
+
+Open `notebooks/01_data_quality_and_eda.ipynb` in VS Code with its Jupyter extension and select `.venv/Scripts/python.exe`. The notebook source is clean (no embedded outputs/data). For the already executed presentation, open `artifacts/reports/eda/01_data_quality_and_eda.executed.ipynb`: all 10 code cells were executed using the venv kernel. The runner uses a temporary local kernel definition and stores runtime files only under ignored `artifacts/`. Notebook display uses the Plotly MIME renderer; no CDN is needed for the HTML export.
+
+`requirements-notebook.txt` lists the three direct notebook tools; its lock pins 25 additional distributions and includes the unchanged runtime lock. nbformat validates notebook structure, nbclient executes cells and ipykernel provides the Python kernel. This tooling is optional for the app and avoids installing a complete Jupyter server. `scripts/create_eda_notebook.py` records how the initial source notebook was built; it refuses to replace an existing notebook.
+
+M01 results: mean annual rain **279.9 mm**, **88.4%** of reference rain in October–April, descriptive temperature slope **+0.307 °C/decade**, and combined observed reserves decreasing from **172.358 to 164.921 Mm³** over August–November 2026. These are descriptive results, not causal/significance claims or model performance. Full-period EDA does not authorize tuning on test years. See [M01 closure and evidence](docs/m01_04_checks.md) and [manual publication plan](docs/m01_release_plan.md). Await user approval of the phase before manual commit/push; M02 requires separate authorization.

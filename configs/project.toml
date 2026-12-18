@@ -41,6 +41,7 @@ end = 2024-12-01
 
 [outputs]
 climate_daily = "data/interim/climate_daily.csv"
+climate_monthly = "data/processed/climate_monthly.csv"
 dam_observation = "data/interim/dam_observation.csv"
 source_registry = "data/interim/source_registry.csv"
 drought_monthly = "data/processed/drought_monthly.csv"
