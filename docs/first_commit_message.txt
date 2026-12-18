@@ -1,0 +1,6 @@
+feat: initialize AquaMind AI project
+
+Set up the isolated MVP environment, pinned dependencies and editable package.
+Define local configuration, data contracts and focused offline checks.
+Document the M00 milestone, input provenance and reproducible verification.
+Exclude local datasets, generated artifacts, secrets and reference PDFs.

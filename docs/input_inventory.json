@@ -1,0 +1,113 @@
+{
+  "audit_date": "2026-12-18",
+  "python": "3.11.0",
+  "executable": "C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "original_zip_present": false,
+  "scope": "Extracted inputs only; no original archive checksum available. Not ETL/scientific validation.",
+  "files": [
+    {
+      "path": "inputs/barrages_sources/data_barrages_tensift_aout_2026.xlsx",
+      "bytes": 14178,
+      "sha256": "818c761003cc96ba0bf0fd3da076089f956020ac09905de97b2dbefef54358d7",
+      "zip_crc_and_xml": "PASS",
+      "worksheet_count": 1
+    },
+    {
+      "path": "inputs/barrages_sources/Data_Barrages_Tensift_Nov_2026.xlsx",
+      "bytes": 1980958,
+      "sha256": "88cc089d2b5f5319e27b5cc48d2e7e87364690237a5f011b338a9b373aa4f887",
+      "zip_crc_and_xml": "PASS",
+      "worksheet_count": 1
+    },
+    {
+      "path": "inputs/barrages_sources/Data_Barrages_Tensift_Oct_2026.xlsx",
+      "bytes": 1982632,
+      "sha256": "ff63f27e3b8e8b82073bdf424bf355754c694230c61d4db3b0d013e19a643c3d",
+      "zip_crc_and_xml": "PASS",
+      "worksheet_count": 1
+    },
+    {
+      "path": "inputs/barrages_sources/Data_Barrages_Tensift_Sept_2026.xlsx",
+      "bytes": 1984212,
+      "sha256": "54195396f6358913416770b8dc2e90f1976d806186e50a96c75ca7fd6721eb46",
+      "zip_crc_and_xml": "PASS",
+      "worksheet_count": 1
+    },
+    {
+      "path": "inputs/barrages_tensift_2026.csv",
+      "bytes": 57146,
+      "sha256": "2f5709968ec29aeef8cb788d0885a96f08902389558fe80750efb1a9d426f8c4",
+      "rows": 605,
+      "columns": [
+        "date",
+        "barrage",
+        "capacite_normale_Mm3",
+        "reserve_Mm3",
+        "taux_remplissage_pct",
+        "source_file"
+      ],
+      "first_date": "2026-08-01",
+      "last_date": "2026-11-30",
+      "unique_dates": 121,
+      "dams": [
+        "Abou El Abess Sebti",
+        "Bge My abdrhmane",
+        "Lalla Takerkoust",
+        "Sd Mohamed Ben Slimane El Jazouli",
+        "Yacoub El Mansour"
+      ],
+      "duplicate_keys": 0,
+      "november_8_present": false
+    },
+    {
+      "path": "inputs/nasa_marrakech_1981_2024.csv",
+      "bytes": 324449,
+      "sha256": "d0ed6454b043cb9cf51a0c07b88e8ca3d274707050aeb34ae5190ba9e0bd3736",
+      "rows": 16071,
+      "columns": [
+        "date",
+        "T2M",
+        "PRECTOTCORR"
+      ],
+      "first_date": "19810101",
+      "last_date": "20241231",
+      "unique_dates": 16071
+    },
+    {
+      "path": "inputs/nasa_marrakech_2000_2024.csv",
+      "bytes": 440523,
+      "sha256": "73e1cd52577c0ac5e3aceb02603e7d25049c7c853b5dd822e16f4aa78b9f1bbc",
+      "rows": 9132,
+      "columns": [
+        "date",
+        "T2M",
+        "PRECTOTCORR",
+        "T2M_MAX",
+        "T2M_MIN",
+        "RH2M",
+        "WS2M",
+        "ALLSKY_SFC_SW_DWN"
+      ],
+      "first_date": "20000101",
+      "last_date": "20241231",
+      "unique_dates": 9132
+    },
+    {
+      "path": "inputs/README_dataset.md",
+      "bytes": 3405,
+      "sha256": "4ccc96e5b465b276961e0fa577336c5fe3af57360ab5eb97514484df43b70286"
+    },
+    {
+      "path": "inputs/sentinel_catalogue_echantillon.csv",
+      "bytes": 324,
+      "sha256": "3f9d7b28bdda0de4a55afef4c03ca55cd58f109de9689efe4d0ffc436e065494",
+      "rows": 3,
+      "columns": [
+        "product_id",
+        "datetime",
+        "scene_cloud_pct"
+      ]
+    }
+  ],
+  "status": "PASS"
+}

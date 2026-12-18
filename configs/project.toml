@@ -1,0 +1,49 @@
+# Relative paths resolve from the repository root, never the shell directory.
+[paths]
+inputs = "inputs"
+raw = "data/raw"
+interim = "data/interim"
+processed = "data/processed"
+reports = "artifacts/reports"
+models = "artifacts/models"
+
+[pilot]
+grid_id = "marrakech_31.6_-8.0"
+name = "Marrakech representative grid point"
+latitude = 31.6
+longitude = -8.0
+time_standard = "LST"
+spatial_scope = "single_grid_point"
+
+# Inclusive monthly bounds; each date identifies the first day of a month.
+[spi]
+window_months = 3
+reference_start = 1981-01-01
+reference_end = 2010-12-01
+drought_threshold = -1.0
+
+[forecast]
+target = "spi3"
+horizon_months = 1
+split_by = "target_month"
+
+[splits.train]
+start = 2011-01-01
+end = 2018-12-01
+
+[splits.validation]
+start = 2019-01-01
+end = 2021-12-01
+
+[splits.test]
+start = 2022-01-01
+end = 2024-12-01
+
+[outputs]
+climate_daily = "data/interim/climate_daily.csv"
+dam_observation = "data/interim/dam_observation.csv"
+source_registry = "data/interim/source_registry.csv"
+drought_monthly = "data/processed/drought_monthly.csv"
+forecast = "data/processed/forecast.csv"
+# Each scenario run is exported separately under this directory.
+scenarios = "artifacts/reports/scenarios"

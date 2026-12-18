@@ -1,0 +1,19 @@
+# Local environments, secrets and generated data
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+/inputs/
+/data/
+/artifacts/
+*.log
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+# Keep supplied reference PDFs local until redistribution rights are established.
+/docs/reference/*.pdf
