@@ -1,0 +1,6 @@
+feat: implement and validate the frozen SPI-3 monthly dataset
+
+Add reusable reference-only Gamma SPI-3 calibration for 1981-2010,
+monthly fit diagnostics, and a labelled dataset with quality and provenance.
+Preserve extreme scores and document independent-confirmation requirements.
+Freeze ML input artifacts with reproducibility and temporal-leakage checks.

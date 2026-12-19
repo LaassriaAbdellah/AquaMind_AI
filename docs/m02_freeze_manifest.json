@@ -1,0 +1,173 @@
+{
+  "release_id": "M02-SPI3-v1",
+  "frozen_at_utc": "2026-12-18T22:13:21.866850+00:00",
+  "release": {
+    "dataset_version": "drought-monthly-v1-a5a58802b94cf6d2",
+    "calibration_id": "spi3-gamma-mle-v1-3b63d37eead02c1e",
+    "csv_sha256": "6a5002244a660a14fb3cfe8e075d0fc46c1c75504783a9ed6cb3543879c29259",
+    "files": {
+      "data/processed/drought_monthly.csv": {
+        "sha256": "6a5002244a660a14fb3cfe8e075d0fc46c1c75504783a9ed6cb3543879c29259",
+        "mode": "bytes"
+      },
+      "artifacts/reports/spi3/implementation_values.csv": {
+        "sha256": "66283d2fec565076a43e3f6f4d6af0fe2476c6270af3ab3059fbdfc2a39abd55",
+        "mode": "bytes"
+      },
+      "artifacts/reports/spi3/implementation_summary.json": {
+        "sha256": "5372da1941f79a03eff16978506d4aa0e69860e86dba914a3fe047bba5ef9e47",
+        "mode": "bytes"
+      },
+      "data/processed/climate_monthly.csv": {
+        "sha256": "5c475aabcc56c072c9fb2cb1595524cd7f8760ab98233dac7cbe1f1e25d7af4f",
+        "mode": "bytes"
+      },
+      "artifacts/reports/spi3/calibration.json": {
+        "sha256": "2c31076eabca532cad28d8fa71b234255e6d02adca2fccad37a1c05d1ea0a4c2",
+        "mode": "bytes"
+      },
+      "artifacts/reports/spi3/validation/summary.json": {
+        "sha256": "0c6c9120239ef3fb5371af933df9110fea9626fd18185761222fa29df37814bc",
+        "mode": "bytes"
+      },
+      "artifacts/reports/spi3/validation/gamma_diagnostics.csv": {
+        "sha256": "b02ce093231f99007b32215d4502dc19169fc157cf4fda1f78080d32c88b79a3",
+        "mode": "bytes"
+      },
+      "data/interim/source_registry.csv": {
+        "sha256": "78455341f25ea3e7b05133c9e87a8dc72c3bd724a477dc29ceae770a2a94fe60",
+        "mode": "bytes"
+      },
+      "data/processed/drought_monthly.metadata.json": {
+        "sha256": "b50916c7b7fa2f80bc951d6b360398249d808dc0e77b98560f21b9b4edbb8f6b",
+        "mode": "json_without_generation_time"
+      },
+      "src/aquamind/features/spi.py": {
+        "sha256": "3ccf2e7bc4d01b7cdfc3cd9291a04c7cf1bf7f083517d4160c54e63c5cb791f6",
+        "mode": "text_lf"
+      },
+      "src/aquamind/features/spi_validation.py": {
+        "sha256": "499528be09d1c5c4bb7b21076876ea5ef6f31ed01eff7dd7b70c77836b66df0d",
+        "mode": "text_lf"
+      },
+      "src/aquamind/features/drought.py": {
+        "sha256": "151abb3af1ad8cf26dd93ab8a0f37e2f1762fdc7ae7288150ef4aa89b385080f",
+        "mode": "text_lf"
+      },
+      "src/aquamind/config.py": {
+        "sha256": "7c5682c0687952e58245a425e241b86ee9da38e7c8d544b981d81360b77c1633",
+        "mode": "text_lf"
+      },
+      "configs/project.toml": {
+        "sha256": "6297635e50b0907f7e9a7849f5ff8cdba1288c9faf04c240eda869917c431da2",
+        "mode": "text_lf"
+      },
+      "requirements.txt": {
+        "sha256": "cdd3d201ad3669b1d1539b97818f706e1cbea8b35906fd1ac458071d04ab080e",
+        "mode": "text_lf"
+      },
+      "requirements.lock": {
+        "sha256": "d6f643d4c4cc1944c005791a07686052155c4e5f774af2b3724194d101521fc0",
+        "mode": "text_lf"
+      },
+      "scripts/verify_spi_release.py": {
+        "sha256": "be1b7b6a481b912ad49ff2d7a8bdbe7fb9adeb2666abbc0ab398602fa238ca94",
+        "mode": "text_lf"
+      },
+      "tests/test_spi.py": {
+        "sha256": "42e6e946097097a6e6117c2e540cb53da24ce085ae653b266b254caac8b54628",
+        "mode": "text_lf"
+      },
+      "tests/test_spi_validation.py": {
+        "sha256": "58756698781af17f45688c246abef9da1d1f86ef4ff42a51499ec0433d6f26bf",
+        "mode": "text_lf"
+      },
+      "tests/test_drought.py": {
+        "sha256": "66a2af36202d7b2cefcd7f98e16ce345e4f35ad7d22500a4daa5821217620d00",
+        "mode": "text_lf"
+      }
+    },
+    "runtime": {
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "scipy": "1.17.1"
+    },
+    "rows": 528,
+    "finite_spi": 526,
+    "quality_partition": {
+      "calibration_only": 84,
+      "confirmation_only": 32,
+      "both": 3
+    },
+    "calibration_warning_total": 88,
+    "finite_calibration_warning": 87,
+    "confirmation_count": 35,
+    "overlap_months": [
+      "1996-03-01",
+      "2000-03-01",
+      "2019-02-01"
+    ],
+    "review_criteria_counts": {
+      "extreme_spi": 32,
+      "outside_reference_range": 16,
+      "reviewed_event_in_window": 3
+    },
+    "checks": [
+      "input/calibration integrity",
+      "exact CSV regeneration without writing dataset",
+      "actual monthly rolling identity",
+      "missing values and nullable outcomes",
+      "reference fit invariant to altered post-2010 rain",
+      "historical scores invariant to altered future after 2021-12",
+      "119/35 review partition and unchanged extremes"
+    ],
+    "ml_handoff": {
+      "target": "SPI-3(t+1)",
+      "reference": "1981-2010 frozen; reference scores retrospective",
+      "splits_by_target_month": {
+        "train": {
+          "start": "2011-01-01",
+          "end": "2018-12-01"
+        },
+        "validation": {
+          "start": "2019-01-01",
+          "end": "2021-12-01"
+        },
+        "test": {
+          "start": "2022-01-01",
+          "end": "2024-12-01"
+        }
+      },
+      "observed_columns_available_only_at_or_before_issue_month": [
+        "rain_mm",
+        "rain_3m_mm",
+        "spi3"
+      ],
+      "review_columns": [
+        "quality_flag",
+        "quality_notes",
+        "calibration_warning",
+        "outside_reference_range",
+        "extreme_spi",
+        "reviewed_event_in_window",
+        "independent_confirmation_required"
+      ],
+      "restriction": "No review-based automatic filtering or predictive features; availability/lagging and supervised splits are M03 work, not implemented here"
+    }
+  },
+  "pytest_evidence": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_spi.py::test_trailing_three_month_sum_calendar_gaps_and_incomplete_rain",
+      "tests/test_spi.py::test_known_gamma_exponential_zero_mass_and_normal_transform",
+      "tests/test_drought.py::test_missing_propagation_review_windows_and_unchanged_scores"
+    ],
+    "returncode": 0,
+    "stdout": "....                                                                     [100%]\n4 passed in 2.28s\n",
+    "stderr": ""
+  },
+  "scope": "Technical GO with scientific reservations; not user approval or GitHub publication"
+}
