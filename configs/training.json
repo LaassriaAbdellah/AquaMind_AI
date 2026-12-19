@@ -1,0 +1,15 @@
+{
+  "protocol_version": "validation-selection-v1",
+  "candidate_families": ["persistence", "monthly_train_climatology", "ridge"],
+  "ridge_alphas": [1.0, 10.0, 100.0],
+  "ridge_solver": "svd",
+  "fit_intercept": true,
+  "primary_metric": "mae",
+  "secondary_metric": "rmse",
+  "selection_rule": "Lowest validation MAE; within 1e-12 prefer lower RMSE, then persistence, climatology, stronger Ridge regularization",
+  "random_seed": null,
+  "randomness": "none: deterministic baselines and SVD Ridge",
+  "preprocessing": "StandardScaler fitted on train only; no imputation or feature selection",
+  "refit_before_test": false,
+  "scope": "M03-02 validation only; no test evaluation or train+validation refit"
+}

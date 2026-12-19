@@ -1,0 +1,12 @@
+{
+  "protocol_version": "final-test-v1",
+  "drought_threshold": -1.0,
+  "extreme_absolute_threshold": 2.0,
+  "bias_convention": "prediction minus observation; positive means wetter prediction",
+  "models": ["persistence", "monthly_train_climatology", "ridge_alpha_1"],
+  "fit_scope": "train 2011-2018 only; no train+validation refit",
+  "quality_analysis": "post-hoc descriptive target/input groups; no refit or headline exclusions",
+  "uncertainty": "no validated prediction interval: only 36 dependent validation months and no coverage validation",
+  "post_test_policy": "no tuning; retain Ridge recommendation only if its full-test MAE beats both baselines; otherwise recommend a baseline and disclose post-test fallback",
+  "rerun_policy": "reuse immutable prediction cache; never repeat initial evaluation automatically"
+}

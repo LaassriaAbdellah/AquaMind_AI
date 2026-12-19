@@ -6,11 +6,11 @@ Ce dépôt concerne AquaMind AI, un prototype d'aide à la décision hydrique au
 ## Protocole obligatoire à chaque session
 1. Inspecter les fichiers, les dépendances, l'état Git (s'il existe) et les tests précédents ; ne pas recommencer ni écraser le travail existant.
 2. Vérifier PROGRESS.md contre les preuves dans le dépôt. Reprendre la première tâche non validée de la phase active dont les dépendances sont satisfaites.
-3. Présenter brièvement le plan, puis marquer la tâche EN_COURS. Travailler sur une tâche à la fois et une phase à la fois par défaut.
+3. Présenter brièvement le plan, puis marquer la tâche EN_COURS. Exécuter séquentiellement et de façon autonome toutes les tâches du jalon autorisé ; respecter toute restriction explicite de périmètre de l'utilisateur.
 4. Implémenter avec des changements ciblés, lancer les tests pertinents et enregistrer les résultats réels dans PROGRESS.md. Si aucune exécution n'est possible, indiquer NON_TESTE ou BLOQUE, pas VALIDE.
 5. Ne marquer VALIDE qu'après satisfaction de tous les critères d'acceptation de la tâche et présence de preuves reproductibles. Ne pas considérer une simple création de fichier comme validation scientifique.
 6. Mettre à jour la tâche, les compteurs MVP/V1, les décisions, le journal append-only et la prochaine action à chaque tâche terminée et avant d'arrêter. Un défaut découvert dans une tâche validée entraîne sa réouverture avec justification.
-7. À la fin d'une phase, vérifier toutes ses tâches et le critère de jalon ; faire un point d'arrêt avec bilan bref, résultats, blocages, décision GO/NO GO et prochaine phase. La validation explicite de chaque étape reste obligatoire, y compris au sein d'une phase.
+7. À la fin d'une phase, vérifier toutes ses tâches et le critère de jalon ; faire un point d'arrêt avec bilan bref, résultats, blocages, décision GO/NO GO et prochaine phase. Attendre la validation manuelle du jalon et une autorisation avant la phase suivante ; aucune validation intermédiaire n'est requise par défaut.
 
 ## Règles non négociables
 - Ne pas inventer données, dates, sources, résultats, métriques, précision ni captures. Signaler toute simulation par SCÉNARIO FICTIF, isolée des observations. Ne pas afficher le total de données téléchargées comme taille d'échantillon ML après agrégation.
@@ -35,7 +35,7 @@ Python 3.11 ou 3.12 selon runtime testé ; interfaces Python typées quand utile
 - Les opérations Git et GitHub sont exclusivement manuelles, réalisées par l'utilisateur selon la règle ci-dessous. L'agent peut inspecter leur état en lecture seule.
 - Conserver les données brutes localement ; publier seulement les fichiers dont la redistribution est autorisée. Exclure secrets, environnements, caches et artefacts volumineux.
 - Interface professionnelle avec statuts observation/prévision/estimation/simulation, sources, dates et unités. Documentation finale principalement en anglais, résultats réels, captures de l'application exécutée et pitch de 3–5 minutes.
-- La validation technique VALIDE dans PROGRESS.md ne remplace jamais l'autorisation utilisateur de passer à l'étape suivante.
+- La validation technique VALIDE ne remplace pas l'approbation manuelle du jalon ni l'autorisation de commencer le jalon suivant.
 
 ## Git et GitHub — opérations réservées à l'utilisateur (18/12/2026)
 
@@ -59,5 +59,10 @@ Cette règle remplace toute instruction antérieure autorisant l'agent à initia
 
 Ne pas déclarer le projet achevé avant recette complète ; distinguer MVP validé, extensions terminées et fonctionnalités non réalisées.
 
-## Règle obligatoire 
-— Validation manuelle de chaque étape : Tu dois travailler sur une seule étape à la fois. À la fin de chaque étape, présente le travail réalisé, explique les choix techniques, présente les fichiers créés ou modifiés, exécute les tests nécessaires, présente leurs résultats, mets à jour PROGRESS.md et indique la prochaine étape prévue. Arrête-toi ensuite et attends ma validation explicite. Il est strictement interdit de commencer l'étape suivante sans mon autorisation, même si tous les tests ont réussi. Si je demande des corrections, reste sur l'étape actuelle, effectue les modifications, puis attends une nouvelle validation. Seules mes confirmations explicites telles que « Validé », « Suivant » ou « Passe à l'étape suivante » autorisent la poursuite du développement.
+## Exécution par jalon — décision utilisateur du 19/12/2026
+Cette règle remplace les anciennes instructions imposant une validation manuelle après chaque tâche.
+- Réaliser autonomement toutes les tâches du jalon autorisé, une tâche à la fois. Une restriction explicite de l'utilisateur à une tâche reste prioritaire.
+- Documenter complètement chaque tâche dans les fichiers du projet : objectifs, méthode, choix, fonctions, résultats réels, commandes, tests et limites. Actualiser PROGRESS.md et INTERVIEW_PREPARATION.md.
+- Conserver tests pertinents, rigueur scientifique, séparation temporelle, traçabilité et reproductibilité. Réutiliser les preuves existantes ; éviter les tests, analyses et opérations redondants.
+- Communiquer brièvement sur les résultats utiles et blocages ; fournir le bilan complet en fin de jalon.
+- Attendre la validation manuelle en fin de jalon ; présenter fichiers, message de commit anglais et commandes exactes. Commit/push exclusivement manuels par l'utilisateur. Attendre sa confirmation avant d'enregistrer la publication et une autorisation distincte avant le jalon suivant.

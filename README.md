@@ -1,13 +1,13 @@
 # AquaMind AI — dossier de lancement pour Codex
 
-M02 est clôturée et approuvée avec réserves scientifiques ; sa publication reste à effectuer. La tentative autorisée de l'agent est bloquée par les permissions en lecture seule de `.git`. Les données et le SPI-3 sont préparés ; modèles ML, dashboard et simulateur restent à réaliser. Voir [PROGRESS.md](PROGRESS.md) pour l'état courant.
+M03 est techniquement terminée : dataset supervisé, baselines, évaluation finale et inférence Ridge figée. Clôture avec réserves et publication manuelle en attente de validation ; M04 non commencée. Dernière publication confirmée : M02 sur `master`, commit `416205d1591922aed7cddb0f48636a515ec7e139`. Voir [PROGRESS.md](PROGRESS.md).
 
 ## Pour commencer
 1. Extraire tout le ZIP dans un nouveau dossier local `AquaMind_AI` (ne pas écraser un dépôt existant).
 2. Ouvrir ce dossier dans Codex, ou dans VS Code avec Codex.
 3. Donner à Codex le message ci-dessous.
 
-> Lis intégralement AGENTS.md, ROADMAP.md et PROGRESS.md. Prends connaissance du cahier des charges dans docs/reference/ et du pack de données dans inputs/. Inspecte le dossier existant avant toute modification. Vérifie le registre, puis réalise uniquement la première tâche autorisée. Teste les résultats et mets à jour PROGRESS.md. Arrête-toi après chaque tâche et attends la validation explicite de l'utilisateur avant de poursuivre. Ne crée aucune donnée ni métrique fictive présentée comme réelle.
+> Lis intégralement AGENTS.md, ROADMAP.md et PROGRESS.md. Inspecte le dossier existant et réutilise les preuves avant modification. Réalise autonomement les tâches du jalon autorisé, sauf restriction explicite de l'utilisateur. Documente chaque tâche, ses tests essentiels et ses limites ; actualise PROGRESS.md et INTERVIEW_PREPARATION.md. Arrête-toi en fin de jalon pour validation et commit/push manuels. Attends l'autorisation avant le jalon suivant. Ne crée aucune donnée ni métrique fictive présentée comme réelle.
 
 ## Pour reprendre lors d'une prochaine session
 > Lis AGENTS.md, ROADMAP.md, PROGRESS.md et l'état réel du dépôt. Reprends à la première tâche non validée de la phase active, sans refaire le travail déjà vérifié. Mets à jour PROGRESS.md et indique le prochain jalon.
@@ -22,6 +22,8 @@ M02 est clôturée et approuvée avec réserves scientifiques ; sa publication r
 Le contenu de inputs/ doit être conservé intact ; les scripts créés par Codex liront ou extrairont les données dans data/raw/. Le pack de données ne contient pas les pixels Sentinel, ni les couches des catalogues seulement vérifiés.
 
 ## Inspection locale — M00-01
+
+Les sections par étape conservent leur contexte historique et leurs commandes. L'état courant figure en tête et dans la clôture M03 ; les anciens points d'arrêt par tâche sont remplacés par la validation en fin de jalon définie dans AGENTS.md.
 
 Les neuf fichiers du pack sont présents décompressés dans `inputs/` ; le ZIP annoncé est absent. Aucun téléchargement ni contrôle de son empreinte d'origine n'a été effectué.
 
@@ -204,11 +206,11 @@ The table has 528 months (1981–2024), 526 finite SPI scores and two expected i
 
 Quality counts: 407 `ok`, 119 `suspect`, two `missing`. Thirty-five observations require independent confirmation because of absolute SPI >=2, a cumulative value outside the calendar-month reference range, or the reviewed June 27, 2023 rainfall in their window. February/March fit alerts remain separate calibration warnings. Scores and labels are retained, including −2.940830 (January 1995) and +5.320033 (August 2023). Quality/review flags are retrospective metadata, not ML features or automatic exclusion rules. No independent confirmation or extreme return period is claimed.
 
-See [schema](docs/data_contracts.md) and [M02-03 results](docs/m02_03_checks.md). M02-03 is approved with reservations. The M02-04 closure below is awaiting user acceptance. No commit or push is executed by the agent.
+See [schema](docs/data_contracts.md) and [M02-03 results](docs/m02_03_checks.md). M02-03 and the M02 closure are approved with reservations. M02 was committed and pushed by the user.
 
 ## M02 closure and frozen ML handoff — M02-04
 
-**GO with scientific reservations**, 4/4 M02 tasks; closure approved by the user. Publication remains pending: the agent's explicitly authorized staging attempt failed because `.git/index.lock` could not be created (permission denied). M03 is not started.
+**GO with scientific reservations**, 4/4 M02 tasks; closure and successful publication confirmed by the user on `master`, commit `416205d1591922aed7cddb0f48636a515ec7e139`. M03-01/02 are approved; the authorized final test evaluation is delivered below. M03-04 requires separate approval.
 
 Verify the existing freeze without rerunning pytest or rewriting the dataset:
 
@@ -224,4 +226,104 @@ The 119 suspect rows comprise **84 calibration-warning only, 32 independent-conf
 
 The frozen data contains 528 months / 526 finite SPI. Calibration remains **1981–2010**, and extrema −2.940830 / +5.320033 are preserved. The future ML target remains **SPI-3(t+1)**, with splits by target month 2011–2018 / 2019–2021 / 2022–2024. Lagging, availability checks, supervised data and models belong to M03 after explicit authorization. Extreme probabilities remain scientifically uncertain and independently unconfirmed.
 
-See [final checks and limitations](docs/m02_04_checks.md), [manual commit/push instructions](docs/m02_release_plan.md), and [exact commit file list](docs/m02_commit_files.txt). Await confirmation of successful commit and push from the VS Code terminal. Starting M03 requires a separate explicit instruction.
+See [final checks and limitations](docs/m02_04_checks.md), [historical manual publication plan](docs/m02_release_plan.md), and [M02 commit file list](docs/m02_commit_files.txt). Publication is confirmed; the user's separate authorization covers M03-01 only.
+
+## Retrospective supervised dataset — M03-01
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.features.supervised --retrospective
+.\.venv\Scripts\python.exe -m pytest -q tests/test_supervised.py
+```
+
+The user approved a theoretical month-end cutoff because actual NASA publication dates are unknown. `nominal_issue_date` is explicitly hypothetical; `actual_issue_date` stays blank and operational availability is not validated. This dataset is for a retrospective backtest, not a record of historical live forecasts.
+
+The pure builder aligns observed month t with **SPI-3(t+1)**. Its explicit ten-column `FEATURES` list contains SPI/rainfall at t/t−1/t−2, trailing rainfall at t, a monthly rain anomaly relative to **1981–2010 only**, and target-month sine/cosine. The dataset step itself fits no ML model, scaler or imputer; train-only scaling is added by M03-02 below. Quality/review flags and target-derived fields are excluded from X and never used to remove difficult target dates.
+
+Target-month splits yield **96 train rows (2011–2018), 36 validation rows (2019–2021), 36 test rows (2022–2024)**, with no missing X/y or exclusions within those periods. Reference observations supply past context, not training targets. Source gaps remain explicit before shifts; missing target/feature candidates are documented separately.
+
+Outputs: `data/processed/supervised_monthly.csv` and `supervised_train.csv`, `supervised_validation.csv`, `supervised_test.csv`. Reports under `artifacts/reports/supervised/` include all candidate dates/reasons, fixed monthly rain means, split counts/intervals and a content manifest. The versionable [dataset/test manifest](docs/m03_01_dataset_manifest.json) fixes feature specification and hashes before model fitting. Identical files are reused; changed sealed outputs are refused. Test labels remain physically accessible, so the content seal does not replace discipline against test-based model selection.
+
+Version **supervised-spi3-v1-d3f4efae90e800f3**. Five targeted tests passed in 3.91 s; actual exports and a second identical generation passed chronology, disjointness, source-integrity and nullable-availability checks. No M02 tests or bootstrap were rerun, no new dependency installed and no Git mutation performed. The source extremes and scientific reservations remain intact.
+
+See [M03-01 objectives, method and actual results](docs/m03_01_checks.md). M03-01 is approved; the following steps document selection and its separately authorized final evaluation.
+
+## Baselines and Ridge selection on validation — M03-02
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.models.selection
+.\.venv\Scripts\python.exe -m pytest -q tests/test_model_selection.py
+```
+
+The fixed protocol in `configs/training.json` compares persistence, monthly training-target climatology and Ridge with alpha 1/10/100. Each fit uses **96 training targets (2011–2018)**; StandardScaler learns on train only, in a pipeline with deterministic SVD Ridge. All candidates predict the same **36 validation targets (2019–2021)**. No imputation, new feature search, more complex family or train+validation refit. Primary criterion is MAE, with RMSE complementary; no test metrics are computed.
+
+| Candidate | Validation MAE | Validation RMSE |
+|---|---:|---:|
+| Persistence | 0.979824 | 1.238291 |
+| Monthly train climatology | 1.021298 | 1.320394 |
+| **Ridge alpha=1** | **0.724211** | **0.947972** |
+| Ridge alpha=10 | 0.724357 | 0.951300 |
+| Ridge alpha=100 | 0.776310 | 1.037313 |
+
+Ridge alpha=1 is selected for the next authorized evaluation, with **26.1% lower validation MAE** than persistence. Alpha=10 is virtually tied (MAE difference 0.000146); the predefined exact-minimum criterion determines the choice, not evidence of a reliably optimal penalty. These validation gains are not test results or evidence that overfitting is eliminated. Serial dependence, small sample size and the approved hypothetical availability convention remain limitations.
+
+The loader parses only train/validation; test bytes are hashed for integrity before/after without loading features/labels or making predictions. The [selection decision](docs/m03_02_selection.json) fixes configuration/code/data hashes, candidate scores and alpha before test evaluation. Local reports under `artifacts/reports/model_selection/` contain metrics, validation predictions, fit diagnostics and an offline validation chart. No production estimator/inference interface is delivered yet.
+
+Five targeted tests passed in **8.66 s**, including an end-to-end test sentinel that cannot be parsed as CSV, and fitted-scaler invariance to validation mutations. A second actual run reproduced the same decision/metrics; all scalers saw exactly 96 rows and the test hash stayed unchanged. No earlier suite, ETL or bootstrap was rerun.
+
+See [protocol, results and limits](docs/m03_02_checks.md). M03-02 is approved. Its selection decision is unchanged; final results from the separately authorized M03-03 are below.
+
+## Final test and scientific diagnostics — M03-03
+
+The first authorized evaluation was performed once with `--evaluate`. To regenerate reports from its immutable prediction cache:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.models.evaluation
+.\.venv\Scripts\python.exe -m pytest -q tests/test_final_evaluation.py
+```
+
+Frozen Ridge alpha=1 and both baselines use the **same 36 test targets (2022–2024)**. All fits/scaling remain train-only (96 targets, 2011–2018), with no new search, threshold tuning, train+validation refit or exclusions. The receipt/cache has one evaluation; replay never refits or reloads test labels.
+
+| Method | Test MAE | Test RMSE | Bias (predicted−observed) |
+|---|---:|---:|---:|
+| Persistence | 0.964570 | 1.345156 | −0.011231 |
+| Monthly train climatology | 1.075953 | 1.460914 | +0.302288 |
+| **Ridge alpha=1** | **0.644916** | **0.850455** | **+0.114289** |
+
+Ridge lowers test MAE by **33.1% vs persistence**, but detects only **2/8 dry months** at SPI <=−1: recall **25%**, F1 **0.40**, with six misses and no false alerts. Precision 100% reflects only two predictions, not a calibrated guarantee. Persistence has the same recall with six false alerts; climatology predicts no drought. Ridge's dry-month bias is **+0.771**, understating drought severity.
+
+Extreme amplitudes remain difficult: August 2023 observed +5.320 is predicted +2.871; January 2024 observed −2.684 is predicted −1.398. Persistence is better on those two individual extremes. One date, September 2023, accounts for **34.4% of the total absolute-error reduction** vs persistence. Aggregate improvement therefore does not establish uniformly reliable drought or extreme forecasting.
+
+All quality flags are post-hoc diagnostics, never predictors or exclusions. Within the 36 test targets, 11 suspect targets account for **60.4%** of Ridge's squared error; five requiring confirmation account for **54.9%**, with overlapping subgroups. These are error contributions/associations, not causal estimates of bad-data influence. Only three test years, serial dependence, uncertain Gamma tails and unknown real publication dates remain limitations. No validated prediction interval or probability is supplied.
+
+See [complete metrics, confusion, bias, extremes, seasonal and quality analysis](docs/m03_03_checks.md), [frozen result/receipt](docs/m03_03_test_result.json), and local `artifacts/reports/final_evaluation/index.html` for four offline figures and per-date CSV diagnostics. Five targeted tests passed in **4.50 s**; report replay with the fitter disabled and cache-only CSV reading passed, preserving the original prediction checksum. No previous suite or ETL was repeated.
+
+Ridge remains recommended as a **retrospective continuous SPI estimator**, with weak drought sensitivity explicitly disclosed. M03-03 is approved with scientific reservations; the frozen interface is delivered below.
+
+## Frozen inference and M03 handoff — M03-04
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/verify_model_release.py
+.\.venv\Scripts\python.exe -m pytest -q tests/test_inference.py
+```
+
+The verifier packages **archived parameters without fitting**, checks equivalence to saved validation predictions and exports the existing 36 test predictions to `data/processed/forecast.csv`. It guards against fitting and supervised train/test CSV parsing. Requires existing local M02/M03 artifacts; it does not rebuild training or reevaluate test. To reuse the model and export only, run `.\.venv\Scripts\python.exe -m aquamind.models.inference`; `--package` explicitly reads archived fit diagnostics first.
+
+The portable artifact [configs/frozen_model.json](configs/frozen_model.json) contains saved means/scales, coefficients/intercept, ordered features, fixed rain reference, calibration and provenance. Runtime copy: `artifacts/models/frozen_model.json`. Model version **ridge-spi3-v1-3f7de4725c538d6d**. Python API:
+
+```python
+from pathlib import Path
+import pandas as pd
+from aquamind.models.inference import load_model, predict
+
+model = load_model(Path("configs/frozen_model.json"))
+rows = pd.read_csv("data/processed/supervised_validation.csv", keep_default_na=False)
+predicted_spi = predict(rows, model)
+```
+
+Only ten allowlisted X columns are used. The caller supplies features built with the unchanged M03-01 recipe, plus grid/date metadata. Missing or invalid inputs raise `ValueError`; display unavailable rather than impute a score. These checks cannot verify actual publication availability. No clipping, probability, interval, retraining or test optimization is introduced.
+
+The forecast table is **retrospective**: actual `issue_date` blank, theoretical `nominal_issue_date`, one-month horizon, archived `spi3_pred`, model/data/calibration IDs and post-hoc quality context. Last source date **2024-12-31**; last archived target **2024-12-01** from November features. This is historical output, not a current feed. No future observation or additional prediction is fabricated.
+
+Five new tests passed in **3.18 s**. Guarded release verification passed: exact equivalence on all 36 validation predictions (max difference **0.0**), exact cached test export, reloadable JSON, original calibration/test/cache unchanged, test evaluation count still **one**. Prior test results are reused: 20 targeted tests across M03, not a newly rerun full suite. See [M03-04 evidence](docs/m03_04_checks.md), [release fingerprints](docs/m03_04_release.json), [model card](docs/model_card.md) and [manual publication plan](docs/m03_release_plan.md).
+
+**M03 technical GO, 4/4 tasks**, with the drought-recall, extreme-value, small-sample and availability reservations above. Await milestone validation and manual commit/push confirmation. M04 requires separate authorization and has not started. AGENTS now defaults to autonomous execution within each authorized milestone, complete project/interview documentation and manual validation/publication at milestone end.

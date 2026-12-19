@@ -1,1 +1,1 @@
-"""Reserved for baselines, fitting and evaluation (M03)."""
+"""Baselines and validation-only selection; final test and inference follow in M03."""

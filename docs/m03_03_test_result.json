@@ -1,0 +1,74 @@
+{
+  "receipt": {
+    "identity": {
+      "decision_sha256": "c0b600cb8f11017edd26c94e55e89303c418367e92df6665d327b77df1bb9604",
+      "evaluation_protocol_sha256": "3e2d6a6c0f0fda9a3af0c49ea4f343a39252ad9cc726212f2af197eddbb9eb6e",
+      "train_sha256": "4713e7461eed683ff838d202bd8728b7e801fde7df92c422676b51172bf87d5f",
+      "test_sha256": "787e546d8e3e5a22ac752f3ed67286da69286491331a93d802ee510a89a23c9d",
+      "quality_source_sha256": "6a5002244a660a14fb3cfe8e075d0fc46c1c75504783a9ed6cb3543879c29259",
+      "selected_model": "ridge_alpha_1",
+      "alpha": 1.0,
+      "fit_scope": "train only"
+    },
+    "evaluated_at_utc": "2026-12-19T23:04:47.789428+00:00",
+    "test_evaluation_count": 1,
+    "predictions_sha256": "4bf0dea1c2c31c4cee79a4e217e40a5b446661a1fbfbe6573ca95cbe67124bf4"
+  },
+  "metrics": [
+    {
+      "model_id": "persistence",
+      "n": 36,
+      "mae": 0.9645702720672893,
+      "rmse": 1.3451558069137999,
+      "bias": -0.011231259097324106,
+      "drought_n": 8,
+      "predicted_drought_n": 8,
+      "tn": 22,
+      "fp": 6,
+      "fn": 6,
+      "tp": 2,
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25
+    },
+    {
+      "model_id": "monthly_train_climatology",
+      "n": 36,
+      "mae": 1.075952667784902,
+      "rmse": 1.4609136733187897,
+      "bias": 0.3022884496607446,
+      "drought_n": 8,
+      "predicted_drought_n": 0,
+      "tn": 28,
+      "fp": 0,
+      "fn": 8,
+      "tp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "model_id": "ridge_alpha_1",
+      "n": 36,
+      "mae": 0.6449163679791436,
+      "rmse": 0.8504545941171341,
+      "bias": 0.11428904939510752,
+      "drought_n": 8,
+      "predicted_drought_n": 2,
+      "tn": 28,
+      "fp": 0,
+      "fn": 6,
+      "tp": 2,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4
+    }
+  ],
+  "ridge_gain_vs_persistence": 0.3313951438738165,
+  "recommendation_for_M03_04": "ridge_alpha_1",
+  "recommendation_rule": "Full-test MAE comparison mandated by roadmap; fallback only, no model/hyperparameter tuning",
+  "scientific_scope": "Retrospective single-grid test; descriptive subgroups are not causal influence estimates",
+  "uncertainty": "No validated prediction interval or probability; 36 dependent validation/test months, only 3 test years",
+  "classification_threshold": -1.0,
+  "no_test_tuning": true
+}

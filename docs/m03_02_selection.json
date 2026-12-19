@@ -1,0 +1,92 @@
+{
+  "protocol_version": "validation-selection-v1",
+  "dataset_version": "supervised-spi3-v1-d3f4efae90e800f3",
+  "manifest_sha256": "c4babeda233b8a35da293c799c10ceb92734209648d99d12b62f8d18f7b91745",
+  "protocol_sha256": "a4a07239b286ba1d95bd5f426e24a0fc6371d8b6ccbe03e9fbf5ee749f553dbb",
+  "model_code_sha256": "fb7875d6ca1f6e0fda342ea9916059af3c8dd70c2daa390ddcdd5e85c8b7baf8",
+  "sklearn_version": "1.9.1",
+  "features": [
+    "spi3_t",
+    "spi3_t_minus1",
+    "spi3_t_minus2",
+    "rain_mm_t",
+    "rain_mm_t_minus1",
+    "rain_mm_t_minus2",
+    "rain_3m_mm_t",
+    "rain_anomaly_mm_t",
+    "target_month_sin",
+    "target_month_cos"
+  ],
+  "selected_model": "ridge_alpha_1",
+  "selected_family": "ridge",
+  "selected_alpha": 1.0,
+  "best_baseline": "persistence",
+  "best_ridge": "ridge_alpha_1",
+  "ridge_relative_mae_gain_vs_best_baseline": 0.26087683467699574,
+  "primary_metric": "validation_mae",
+  "secondary_metric": "validation_rmse",
+  "fit_scope": "train targets 2011-2018 only",
+  "refit_train_validation": false,
+  "selection_scope": "validation targets 2019-2021 only; not evidence of test performance",
+  "test_sha256": "787e546d8e3e5a22ac752f3ed67286da69286491331a93d802ee510a89a23c9d",
+  "test_labels_loaded": false,
+  "test_predictions_computed": false,
+  "test_evaluation_count": 0,
+  "metrics": [
+    {
+      "model_id": "persistence",
+      "family": "persistence",
+      "alpha": null,
+      "train_n": 96,
+      "validation_n": 36,
+      "train_mae": 0.775231465885665,
+      "train_rmse": 1.0151400606725984,
+      "validation_mae": 0.9798243684840907,
+      "validation_rmse": 1.238290953924165
+    },
+    {
+      "model_id": "monthly_train_climatology",
+      "family": "monthly_train_climatology",
+      "alpha": null,
+      "train_n": 96,
+      "validation_n": 36,
+      "train_mae": 0.8163514832867348,
+      "train_rmse": 1.0594471967079657,
+      "validation_mae": 1.0212979174149024,
+      "validation_rmse": 1.320394388130633
+    },
+    {
+      "model_id": "ridge_alpha_1",
+      "family": "ridge",
+      "alpha": 1.0,
+      "train_n": 96,
+      "validation_n": 36,
+      "train_mae": 0.5637005618354805,
+      "train_rmse": 0.7419250512606727,
+      "validation_mae": 0.7242108886945748,
+      "validation_rmse": 0.9479721788499369
+    },
+    {
+      "model_id": "ridge_alpha_10",
+      "family": "ridge",
+      "alpha": 10.0,
+      "train_n": 96,
+      "validation_n": 36,
+      "train_mae": 0.5688179433453494,
+      "train_rmse": 0.7473850831329096,
+      "validation_mae": 0.7243570372538236,
+      "validation_rmse": 0.9512996069225335
+    },
+    {
+      "model_id": "ridge_alpha_100",
+      "family": "ridge",
+      "alpha": 100.0,
+      "train_n": 96,
+      "validation_n": 36,
+      "train_mae": 0.6189506748313293,
+      "train_rmse": 0.8188982870500983,
+      "validation_mae": 0.7763100681426123,
+      "validation_rmse": 1.0373129535848702
+    }
+  ]
+}

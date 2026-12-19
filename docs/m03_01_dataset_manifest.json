@@ -1,0 +1,58 @@
+{
+  "dataset_version": "supervised-spi3-v1-d3f4efae90e800f3",
+  "recipe": {
+    "schema": "supervised-spi3-v1",
+    "source_sha256": "6a5002244a660a14fb3cfe8e075d0fc46c1c75504783a9ed6cb3543879c29259",
+    "freeze_sha256": "8fac504b191b84863584364986c7fa5e40c8b9d79da63a265759127db13ec36f",
+    "feature_code_sha256": "c6f8e8422161ca841726932ebcafa75b5b3b8a48abed804d6d6bc436544f132b",
+    "features": [
+      "spi3_t",
+      "spi3_t_minus1",
+      "spi3_t_minus2",
+      "rain_mm_t",
+      "rain_mm_t_minus1",
+      "rain_mm_t_minus2",
+      "rain_3m_mm_t",
+      "rain_anomaly_mm_t",
+      "target_month_sin",
+      "target_month_cos"
+    ],
+    "splits": {
+      "train": {
+        "start": "2011-01-01",
+        "end": "2018-12-01"
+      },
+      "validation": {
+        "start": "2019-01-01",
+        "end": "2021-12-01"
+      },
+      "test": {
+        "start": "2022-01-01",
+        "end": "2024-12-01"
+      }
+    },
+    "reference": [
+      "1981-01-01",
+      "2010-12-01"
+    ],
+    "availability": "approved retrospective nominal month-end; actual dates unknown"
+  },
+  "outputs": {
+    "supervised_monthly": {
+      "path": "data/processed/supervised_monthly.csv",
+      "sha256": "67b8864f03d78bf402d695c9a8a688feff8924b3bec31594ed7c24bb2b564a9a"
+    },
+    "train": {
+      "path": "data/processed/supervised_train.csv",
+      "sha256": "4713e7461eed683ff838d202bd8728b7e801fde7df92c422676b51172bf87d5f"
+    },
+    "validation": {
+      "path": "data/processed/supervised_validation.csv",
+      "sha256": "44dc9c390fba7f5d4b9bf5b05287371f349b566bbbec29c50f4f3679f04cde05"
+    },
+    "test": {
+      "path": "data/processed/supervised_test.csv",
+      "sha256": "787e546d8e3e5a22ac752f3ed67286da69286491331a93d802ee510a89a23c9d"
+    }
+  }
+}

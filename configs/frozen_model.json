@@ -1,0 +1,143 @@
+{
+  "schema": "linear-spi3-v1",
+  "model_id": "ridge_alpha_1",
+  "alpha": 1.0,
+  "features": [
+    "spi3_t",
+    "spi3_t_minus1",
+    "spi3_t_minus2",
+    "rain_mm_t",
+    "rain_mm_t_minus1",
+    "rain_mm_t_minus2",
+    "rain_3m_mm_t",
+    "rain_anomaly_mm_t",
+    "target_month_sin",
+    "target_month_cos"
+  ],
+  "mean": [
+    0.3246931435875503,
+    0.3052455629490502,
+    0.2853054448406167,
+    26.407812500000002,
+    26.108958333333334,
+    25.638958333333335,
+    78.1557291666667,
+    3.413423611111112,
+    1.2756737491118266e-18,
+    -4.585983868174685e-17
+  ],
+  "scale": [
+    1.133228650312431,
+    1.1202309612522456,
+    1.1017095603302012,
+    31.77852928220316,
+    31.506364320005737,
+    31.20679595053398,
+    61.5161117063515,
+    28.427668314630818,
+    0.7071067811865476,
+    0.7071067811865476
+  ],
+  "coefficients": [
+    0.4333390748243701,
+    -0.12623760471060627,
+    0.005442613763798678,
+    -0.11245140523321633,
+    0.33699950194783973,
+    -0.2164151086383022,
+    0.0047217983395805435,
+    0.4594636527259117,
+    -0.14072787872119014,
+    -0.16285622230696115
+  ],
+  "intercept": 0.33281039818095226,
+  "grid_id": "marrakech_31.6_-8.0",
+  "train_n": 96,
+  "fit_scope": "train targets 2011-2018 only",
+  "train_target_period": [
+    "2011-01-01",
+    "2018-12-01"
+  ],
+  "reference": [
+    "1981-01-01",
+    "2010-12-01"
+  ],
+  "rain_reference": [
+    {
+      "calendar_month": 1,
+      "mean_rain_mm": 41.961666666666666,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 2,
+      "mean_rain_mm": 40.56633333333333,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 3,
+      "mean_rain_mm": 35.18333333333333,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 4,
+      "mean_rain_mm": 28.327333333333332,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 5,
+      "mean_rain_mm": 12.908666666666667,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 6,
+      "mean_rain_mm": 4.217333333333333,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 7,
+      "mean_rain_mm": 1.6913333333333331,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 8,
+      "mean_rain_mm": 3.9963333333333333,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 9,
+      "mean_rain_mm": 9.081666666666667,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 10,
+      "mean_rain_mm": 22.83966666666667,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 11,
+      "mean_rain_mm": 38.27466666666667,
+      "n_valid": 30
+    },
+    {
+      "calendar_month": 12,
+      "mean_rain_mm": 36.88433333333333,
+      "n_valid": 30
+    }
+  ],
+  "calibration_id": "spi3-gamma-mle-v1-3b63d37eead02c1e",
+  "dataset_version": "supervised-spi3-v1-d3f4efae90e800f3",
+  "last_available_source_date": "2024-12-31",
+  "operational_validation": false,
+  "availability": "unknown_retrospective_assumption",
+  "imputation": "none",
+  "clipping": "none",
+  "provenance": {
+    "selection_sha256": "c0b600cb8f11017edd26c94e55e89303c418367e92df6665d327b77df1bb9604",
+    "archived_fit_sha256": "643dc3fbb64a66b40e3d3449afad08ec925de5c5ce1223c4ce7cda791403a7ce",
+    "training_sklearn_version": "1.9.1",
+    "source_sha256": "6a5002244a660a14fb3cfe8e075d0fc46c1c75504783a9ed6cb3543879c29259",
+    "feature_code_sha256": "c6f8e8422161ca841726932ebcafa75b5b3b8a48abed804d6d6bc436544f132b",
+    "test_predictions_sha256": "4bf0dea1c2c31c4cee79a4e217e40a5b446661a1fbfbe6573ca95cbe67124bf4"
+  },
+  "model_version": "ridge-spi3-v1-3f7de4725c538d6d"
+}

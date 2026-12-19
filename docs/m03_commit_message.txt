@@ -1,0 +1,6 @@
+feat: add reproducible SPI-3 forecasting and frozen inference
+
+Build chronological supervised data and compare persistence, climatology and Ridge.
+Record the final test evaluation, scientific limitations and offline diagnostics.
+Package archived train-only parameters without refitting and export cached predictions.
+Document inference contracts and adopt milestone-level manual approval and publication.

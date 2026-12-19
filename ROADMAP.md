@@ -234,6 +234,8 @@ Chaque tâche a un ID stable. Les critères sont bloquants pour la validation. L
 - Travail : Créer features disponibles à la date t et cible SPI3(t+1), retards pluie/SPI, saison; splits temporels par mois cible selon section 4.
 - Validation : Rapport tailles/intervalle de chaque split ; tests d'absence de leakage, dates features ≤ date émission < cible ; test final figé.
 
+Clarification approuvée par l'utilisateur le 19/12/2026 : les dates réelles de publication NASA étant inconnues, M03-01 prépare un backtest rétrospectif avec `nominal_issue_date` théorique en fin de mois et `actual_issue_date` inconnue. Le contrôle temporel porte sur la coupure nominale ; aucune disponibilité opérationnelle ni émission historique réelle n'est revendiquée. Le contrat des prévisions opérationnelles reste conditionné à une disponibilité réellement établie.
+
 **M03-02 — Entraîner baselines et candidats**
 
 - Travail : Implémenter persistance et climatologie train ; Ridge puis candidat si justifié ; ajuster imputations/scalers sur train, régler sur validation seulement.
@@ -248,6 +250,8 @@ Chaque tâche a un ID stable. Les critères sont bloquants pour la validation. L
 
 - Travail : Sauver modèle ou baseline, version, features, période, date d'émission, règles et prédictions de test ; fonction predict validant entrées et cas indisponibles.
 - Validation : Artefact relisible, même prédiction à config identique, table forecast, test d'inférence, échec explicite avec données manquantes. Afficher dernière date disponible, pas faux live.
+
+Clarification M03-04 du 19/12/2026 : conformément au backtest approuvé et à la demande sans réentraînement, sérialiser les paramètres déjà archivés, vérifier leur équivalence sur validation et copier les prédictions test existantes. Première table forecast en variante explicitement rétrospective : issue_date réelle inconnue, nominal_issue_date théorique, qualité post-hoc et fraîcheur visibles. Pas de nouvelle évaluation ni optimisation sur test, pas de prévision opérationnelle revendiquée.
 
 **Jalon M03 :** Comparaison hors échantillon honnête et modèle final ou baseline versionnée.
 

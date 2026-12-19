@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "packaging": {
+    "model_version": "ridge-spi3-v1-3f7de4725c538d6d",
+    "validation_rows": 36,
+    "max_prediction_difference": 0.0,
+    "fit_calls": 0
+  },
+  "export": {
+    "status": "PASS",
+    "model_version": "ridge-spi3-v1-3f7de4725c538d6d",
+    "rows": 36,
+    "forecast_sha256": "78adb107c174848ddd58cc3741c132ece8597a4f6516cee1d3dae7e508d34701",
+    "predictions_sha256": "4bf0dea1c2c31c4cee79a4e217e40a5b446661a1fbfbe6573ca95cbe67124bf4",
+    "test_evaluation_count": 1,
+    "fit_calls": 0,
+    "last_available_source_date": "2024-12-31",
+    "last_prediction_target": "2024-12-01",
+    "operational_validation": false
+  },
+  "csv_reads": [
+    "data/processed/supervised_validation.csv",
+    "artifacts/reports/supervised/rain_reference.csv",
+    "artifacts/reports/model_selection/validation_predictions.csv",
+    "artifacts/reports/final_evaluation/test_predictions.csv",
+    "data/processed/forecast.csv",
+    "artifacts/reports/final_evaluation/test_predictions.csv"
+  ],
+  "fit_guard_passed": true,
+  "archived_predictions_copied_exactly": true,
+  "protected_files_unchanged": {
+    "docs/m03_02_selection.json": "c0b600cb8f11017edd26c94e55e89303c418367e92df6665d327b77df1bb9604",
+    "docs/m03_03_test_result.json": "bff54701e18f6f324084c574640c6cf71a8e28869bf35bbbc17b7e2e6466fef7",
+    "data/processed/supervised_test.csv": "787e546d8e3e5a22ac752f3ed67286da69286491331a93d802ee510a89a23c9d",
+    "artifacts/reports/spi3/calibration.json": "2c31076eabca532cad28d8fa71b234255e6d02adca2fccad37a1c05d1ea0a4c2",
+    "artifacts/reports/final_evaluation/evaluation_receipt.json": "b8da026c54ecc862831926b6b3bdbd0cdd5e43c45541d50c30308fc03214b5a0",
+    "artifacts/reports/final_evaluation/test_predictions.csv": "4bf0dea1c2c31c4cee79a4e217e40a5b446661a1fbfbe6573ca95cbe67124bf4"
+  },
+  "text_lf_sha256": {
+    "src/aquamind/features/supervised.py": "c6f8e8422161ca841726932ebcafa75b5b3b8a48abed804d6d6bc436544f132b",
+    "src/aquamind/models/selection.py": "fb7875d6ca1f6e0fda342ea9916059af3c8dd70c2daa390ddcdd5e85c8b7baf8",
+    "src/aquamind/models/evaluation.py": "b7b17611ce82683ca755b3449b111ddfa37df5e8eca946be5e5f138fb3b9b80e",
+    "src/aquamind/models/inference.py": "1e21f42054982a439730c7fa52e6578a0cb1fc39ebb35856a1445ea6b78dda41",
+    "configs/training.json": "a4a07239b286ba1d95bd5f426e24a0fc6371d8b6ccbe03e9fbf5ee749f553dbb",
+    "configs/evaluation.json": "3e2d6a6c0f0fda9a3af0c49ea4f343a39252ad9cc726212f2af197eddbb9eb6e",
+    "configs/frozen_model.json": "f88a02a381ca95a70085cebe5055cf3b244a2c4e3d9c698889148329b874689f",
+    "scripts/verify_model_release.py": "e7e527a1c70bc0d8d24db1f51c9ed54588b100c719ec2c998980ef66a67cddcd",
+    "tests/test_inference.py": "a9d67826546e7d18e3c5d354aa17b5d9ea576a3d5b3e123db2224e4a53024e8c"
+  }
+}

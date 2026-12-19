@@ -1,0 +1,7 @@
+# Preserve the byte identities recorded before M03 publication.
+# JSON protocols/parameters were written as LF; archived receipts as CRLF.
+configs/training.json text eol=lf
+configs/evaluation.json text eol=lf
+configs/frozen_model.json text eol=lf
+docs/m03_*.json text eol=crlf
+docs/m02_freeze_manifest.json text eol=crlf
