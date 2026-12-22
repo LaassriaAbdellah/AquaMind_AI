@@ -106,3 +106,14 @@ def point_map(latitude: float, longitude: float, value: float, label: str) -> go
                         title=dict(text="Longitude (°, négatif = ouest)", font=dict(color=MUTED)))
     figure.update_yaxes(range=[latitude - 0.7, latitude + 0.7], dtick=0.5)
     return figure
+
+
+def scenario_comparison(names: list[str], demand: tuple, reference: tuple, optimized: tuple) -> go.Figure:
+    figure = go.Figure()
+    for label, values, color in (("Demande hypothétique", demand, AXIS), ("Référence proportionnelle", reference, BASELINE),
+                                 ("Répartition pondérée", optimized, PREDICTED)):
+        figure.add_bar(x=names, y=values, name=label, marker=dict(color=color, line_width=0),
+                       hovertemplate="%{y:,.0f} m³")
+    style(figure, "Volume (m³)")
+    figure.update_layout(barmode="group", separators=", ")
+    return figure

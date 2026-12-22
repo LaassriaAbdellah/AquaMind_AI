@@ -5,8 +5,9 @@ import streamlit as st
 
 from aquamind.dashboard import data as dashboard_data
 from aquamind.dashboard import figures
+from aquamind.dashboard.scenario_view import scenario_view
 
-PAGES = ["Vue d'ensemble", "Sécheresse", "Barrages", "Qualité, carte et export"]
+PAGES = ["Vue d'ensemble", "Sécheresse", "Barrages", "Qualité, carte et export", "Scénarios d'allocation"]
 BADGES = {
     "observation": ":blue-badge[OBSERVATION]",
     "index": ":violet-badge[INDICE CALCULÉ]",
@@ -229,6 +230,13 @@ def quality_view(bundle, first: int, last: int) -> None:
 
 def main() -> None:
     st.set_page_config(page_title="AquaMind AI", layout="wide")
+    with st.sidebar:
+        st.markdown("## AquaMind AI")
+        st.caption("Aide à la décision sur l'eau, bassin du Tensift. Prototype de recherche.")
+        page = st.radio("Écran", PAGES, key="page")
+    if page == PAGES[4]:  # hypothetical inputs only: no prepared table is read
+        scenario_view()
+        return
     try:
         bundle = _load()
     except dashboard_data.DataUnavailable as error:
@@ -237,9 +245,6 @@ def main() -> None:
         st.markdown("Aucune valeur de remplacement n'est affichée. Voir README.md pour préparer les données.")
         return
     with st.sidebar:
-        st.markdown("## AquaMind AI")
-        st.caption("Aide à la décision sur l'eau, bassin du Tensift. Prototype de recherche.")
-        page = st.radio("Écran", PAGES, key="page")
         st.selectbox("Zone météo", ["Marrakech (31,6° N, 8,0° O)"], key="zone",
                      help="Seule zone disponible : un point de grille NASA.")
         years = bundle.drought.month.dt.year

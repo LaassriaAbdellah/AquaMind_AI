@@ -1,6 +1,6 @@
 # AquaMind AI — dossier de lancement pour Codex
 
-M04 est techniquement terminée : le dashboard Streamlit fonctionne hors ligne sur les données préparées. Validation du jalon et publication manuelle en attente ; M05 (simulateur) non commencée. Dernière publication confirmée : M03 sur `master`, commit `12492eb6aa2fefe8bb4bdf76cdb10c46dc2ffa25`. Voir [PROGRESS.md](PROGRESS.md).
+M05 est techniquement terminée : le dashboard Streamlit suit les données préparées et compare des scénarios d'allocation fictifs. Validation du jalon et publication manuelle en attente ; M06 non commencée. Dernière publication confirmée : M04 sur `master`, commit `60b55ded8e066d58e5618a35325929fb4dfa5f75`. Voir [PROGRESS.md](PROGRESS.md).
 
 ## Pour commencer
 1. Extraire tout le ZIP dans un nouveau dossier local `AquaMind_AI` (ne pas écraser un dépôt existant).
@@ -349,3 +349,11 @@ Open http://localhost:8501. The application works offline and needs the prepared
 | Qualité, carte et export | Quality counts, the single weather point, sourced CSV exports |
 
 The model misses six of eight dry months in the test, so it is not a warning system. Weather ends on 31 December 2024 and no current forecast is shown. Design, checks and limitations: [M04 evidence](docs/m04_checks.md).
+
+## Allocation scenarios — M05
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/run_scenario.py
+```
+
+**Fictional inputs only.** The dashboard screen "Scénarios d'allocation" and this command compare a proportional reference with a weighted optimum under the same supply, demands and minima, and export CSV or JSON. It works without the prepared data. Weights express a user choice, not an official rule; losses and network constraints are not modelled. See [M05 evidence](docs/m05_checks.md).

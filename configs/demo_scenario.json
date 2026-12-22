@@ -1,0 +1,10 @@
+{
+  "period_start": "2027-07-01",
+  "period_end": "2027-07-31",
+  "supply_m3": 100000,
+  "sectors": [
+    {"sector_id": "drinking_water", "demand_m3": 40000, "minimum_m3": 30000, "weight": 5},
+    {"sector_id": "agriculture", "demand_m3": 70000, "minimum_m3": 20000, "weight": 2},
+    {"sector_id": "industry", "demand_m3": 15000, "minimum_m3": 5000, "weight": 3}
+  ]
+}

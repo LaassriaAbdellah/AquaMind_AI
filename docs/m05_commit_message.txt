@@ -1,0 +1,7 @@
+feat: add fictional water allocation simulator
+
+Compare a proportional reference with a weighted linear optimum under the same
+supply, demands and minima, and report infeasibility without hidden choices.
+Add the scenario screen, CSV/JSON exports and solver tests.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>

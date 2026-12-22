@@ -279,3 +279,19 @@ Références projet : `docs/m03_04_checks.md`, `docs/model_card.md`, `docs/m03_0
 **Comment l'avez-vous testé ?** Sept tests automatiques, puis un rendu dans Chrome avec le réseau externe bloqué. Cette relecture visuelle a révélé des défauts que les tests ne voyaient pas, dont une icône chargée depuis Google.
 
 Preuves : `docs/m04_checks.md`, `tests/test_dashboard.py`, `docs/screenshots/`.
+
+## M05 — Présenter le simulateur d'allocation
+
+**Quel est le problème résolu ?** Partager une offre fictive entre des secteurs qui demandent plus que disponible, en respectant des minima. On minimise la somme des déficits pondérés avec un programme linéaire (SciPy, solveur HiGHS).
+
+**Pourquoi ne pas écrire un simple tri par poids ?** Pour ce problème, un algorithme glouton donne le même optimum, et les tests s'en servent comme contrôle. Le programme linéaire reste préférable pour ajouter plus tard des contraintes. OR-Tools aurait ajouté une dépendance sans besoin.
+
+**À quoi sert la référence proportionnelle ?** À montrer ce que changent les poids. Sur la démo, les deux plans manquent 25 000 m³ ; l'optimum ne crée pas d'eau, il déplace le manque vers l'agriculture.
+
+**Que se passe-t-il à poids égaux ?** Plusieurs solutions sont optimales. Le partage est alors proportionnel, sinon l'ordre de la liste déciderait à la place de l'utilisateur.
+
+**Et si les minima dépassent l'offre ?** Le scénario est déclaré infaisable avec la raison ; aucun chiffre n'est proposé.
+
+**Est-ce utilisable en exploitation ?** Non. Demandes, poids et offre sont hypothétiques ; pertes, réseau, stockage et droits d'eau ne sont pas modélisés.
+
+Preuves : `docs/m05_checks.md`, `tests/test_solver.py`, `tests/test_scenario_app.py`.

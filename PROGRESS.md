@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | M04 — GO technique ; attente validation du jalon et publication manuelle |
-| Tâche active | M04-04 — VALIDE technique ; dashboard livré |
-| MVP — tâches validées | 20 / 28 (71,43 %) |
+| Phase active | M05 — GO technique ; attente validation du jalon et publication manuelle |
+| Tâche active | M05-04 — VALIDE technique ; simulateur livré |
+| MVP — tâches validées | 24 / 28 (85,71 %) |
 | V1 — tâches validées | 0 / 19 (0 %) |
-| Dernier jalon validé | M03 : GO, clôture approuvée par l'utilisateur le 22/12/2026 avec réserves scientifiques |
-| Dernière vérification du code | 22/12/2026 : suite complète 81 tests réussis en quatre lots parallèles ; intégrité projet et SPI PASS ; quatre écrans rendus hors réseau |
-| Dernière publication | M03 sur master, 12492eb6aa2fefe8bb4bdf76cdb10c46dc2ffa25 ; confirmation utilisateur du 22/12/2026, HEAD et référence locale origin/master concordants, distant non interrogé |
-| Prochaine action | Attendre la validation du jalon M04 et la confirmation du commit/push avec son hash ; M05-01 seulement après autorisation distincte |
+| Dernier jalon validé | M04 : GO, clôture approuvée par l'utilisateur le 22/12/2026 |
+| Dernière vérification du code | 22/12/2026 : suite complète 108 tests réussis ; écran scénarios ouvert dans le navigateur intégré |
+| Dernière publication | M04 sur master, 60b55ded8e066d58e5618a35325929fb4dfa5f75 ; confirmation utilisateur du 22/12/2026, HEAD et référence locale origin/master concordants, distant non interrogé |
+| Prochaine action | Attendre la validation de M05 et la confirmation du commit/push avec son hash ; M06-01 seulement après autorisation distincte |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -36,8 +36,8 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | M01 | Acquisition, pipeline ETL et EDA | GO | M00 | docs/m01_04_checks.md ; 4/4 tâches ; validation et publication confirmées par l'utilisateur le 18/12/2026 |
 | M02 | Construction de l'indicateur SPI-3 | GO | M01 | 4/4 tâches ; docs/m02_04_checks.md et manifeste M02-SPI3-v1 ; clôture approuvée avec réserves par l'utilisateur |
 | M03 | Prévisions, évaluation et artefacts ML | GO | M02 | 4/4 tâches techniques ; docs/m03_04_checks.md, modèle JSON et manifeste ; réserves scientifiques ; clôture et publication confirmées par l'utilisateur le 22/12/2026 |
-| M04 | Dashboard de suivi et prévision | GO | M01, M02, M03 | 4/4 tâches techniques ; docs/m04_checks.md ; validation utilisateur et publication en attente |
-| M05 | Simulateur d'allocation | NON_ATTEINT | M01 (contrats), M04 (intégration) | — |
+| M04 | Dashboard de suivi et prévision | GO | M01, M02, M03 | 4/4 tâches ; docs/m04_checks.md ; clôture et publication confirmées par l'utilisateur le 22/12/2026 |
+| M05 | Simulateur d'allocation | GO | M01 (contrats), M04 (intégration) | 4/4 tâches techniques ; docs/m05_checks.md ; validation utilisateur et publication en attente |
 | M06 | Recette et livraison du MVP | NON_ATTEINT | M00–M05 | — |
 | V07 | Extension spatiale et acquisition multi-maille | NON_ATTEINT | M06 | — |
 | V08 | Télédétection et besoins agricoles | NON_ATTEINT | M06, V07 (géométries), accès données | — |
@@ -98,10 +98,10 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | ID | Tâche | État | Preuve (chemin / commande / résultat) | Date |
 |---|---|---|---|---|
-| M05-01 | Spécifier et valider les entrées | A_FAIRE | — | — |
-| M05-02 | Implémenter référence et solveur | A_FAIRE | — | — |
-| M05-03 | Créer écran de scénarios | A_FAIRE | — | — |
-| M05-04 | Exporter et valider | A_FAIRE | — | — |
+| M05-01 | Spécifier et valider les entrées | VALIDE | docs/m05_checks.md ; tests/test_scenario_inputs.py ; erreurs lisibles | 22/12/2026 |
+| M05-02 | Implémenter référence et solveur | VALIDE | docs/m05_checks.md ; tests/test_solver.py ; contraintes et optimum contrôlés | 22/12/2026 |
+| M05-03 | Créer écran de scénarios | VALIDE | docs/m05_checks.md ; tests/test_scenario_app.py ; contrôle visuel | 22/12/2026 |
+| M05-04 | Exporter et valider | VALIDE | docs/m05_checks.md ; démo fictive 100 000 / 125 000 m³, déficit 25 000 m³ | 22/12/2026 |
 
 ### M06 — Recette et livraison du MVP
 
@@ -210,6 +210,8 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | 22/12/2026 | Clôture M03 approuvée avec réserves ; M04 autorisée | Réponse « oui » de l'utilisateur à la question portant sur la publication 12492eb, la validation de M03 et le démarrage de M04. HEAD et référence locale origin/master concordants, distant non interrogé. |
 | 22/12/2026 | M04 : Streamlit sur fichiers vérifiés par SHA-256, repère de coordonnées sans fond de carte | Fonctionnement hors ligne, aucune dépendance ajoutée. Un seul point météo et coordonnées des barrages non vérifiées : pas de carte de risque. Incertitude F03 affichée comme non estimable. |
+| 22/12/2026 | Clôture M04 approuvée, publication 60b55de confirmée ; M05 autorisée | Réponse « Oui, démarre M05 » à la question portant sur la validation M04, le push et le démarrage de M05. |
+| 22/12/2026 | M05 : à poids égaux, partage au prorata des demandes restantes ; écran sans lecture de données observées | Le programme linéaire a alors plusieurs optima ; éviter qu'un ordre de liste décide. Isolation des hypothèses fictives. |
 
 ## Journal de sessions (append-only)
 
@@ -491,3 +493,12 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 - Limites : Windows et Chrome à 1400 px seulement ; données locales nécessaires ; météo arrêtée au 31/12/2024 ; aucune prévision actuelle.
 - Avancement : MVP 20/28 (71,43 %), V1 0/19. Jalon M04 GO technique, 4/4. M05 non commencée ; aucun commit ni push exécuté.
 - Prochaine action exacte : attendre la validation de M04 et la confirmation du commit et du push avec le hash, puis une autorisation distincte pour M05-01.
+
+### Entrée 021 — 22/12/2026 — publication M04 enregistrée et jalon M05
+- Autorisation : « Oui, démarre M05 ». Publication M04 enregistrée : 60b55ded8e066d58e5618a35325929fb4dfa5f75 (HEAD et référence locale origin/master concordants, distant non interrogé).
+- Créés : src/aquamind/scenarios/ (inputs, solver, export), src/aquamind/dashboard/scenario_view.py, configs/demo_scenario.json, scripts/run_scenario.py, trois fichiers de tests, docs/m05_checks.md, message et liste de commit. Modifiés : views.py, figures.py, docs/data_contracts.md, README.md, INTERVIEW_PREPARATION.md, PROGRESS.md.
+- Tests réels : suite complète 108 réussis, dont 27 nouveaux cas. scripts/run_scenario.py : référence et optimum à 25 000 m³ de déficit total, pondéré 64 285,71 contre 50 000.
+- Défauts corrigés au contrôle visuel : libellés tronqués et colonne de la répartition pondérée hors du tableau.
+- Limites : scénarios fictifs, poids choisis par l'utilisateur, une période, pertes et réseau non modélisés ; téléchargements non essayés à la main.
+- Avancement : MVP 24/28 (85,71 %), V1 0/19. Jalon M05 GO technique, 4/4. M06 non commencée ; aucun commit ni push exécuté.
+- Prochaine action exacte : attendre la validation de M05 et la confirmation du commit et du push avec le hash, puis une autorisation distincte pour M06-01.
