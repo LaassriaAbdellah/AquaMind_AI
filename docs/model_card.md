@@ -27,3 +27,7 @@ Actual NASA publication dates are unknown. The approved retrospective cutoff is 
 ## Reproducibility and handoff
 
 Saved means/scales, coefficients, intercept, feature order, reference, calibration ID and fingerprints reproduce validation predictions exactly, with no fit. Forecast rows copy the immutable evaluation cache. See `m03_04_release.json` for identities, `m03_03_test_result.json` for frozen scores, and `m03_04_checks.md` for actual checks. Preserve local M02/M03 data and reports; generated observations/caches are excluded from Git under existing redistribution rules. A fresh clone includes the small parameter artifact, but reconstructing the forecast table requires those local data/cache files. Full training reproduction requires the pinned environment and original source files; it is not part of this no-refit release check.
+
+## Note added at M06 (22 December 2026)
+
+A full rebuild from the original input files on a clean environment now reproduces the recorded dataset, test predictions and metrics with `scripts/rebuild_all.py`; see `m06_checks.md`. It restores three recorded timestamps and changes no value. This supersedes the statement above that full training reproduction is not covered.

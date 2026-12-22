@@ -295,3 +295,13 @@ Preuves : `docs/m04_checks.md`, `tests/test_dashboard.py`, `docs/screenshots/`.
 **Est-ce utilisable en exploitation ?** Non. Demandes, poids et offre sont hypothétiques ; pertes, réseau, stockage et droits d'eau ne sont pas modélisés.
 
 Preuves : `docs/m05_checks.md`, `tests/test_solver.py`, `tests/test_scenario_app.py`.
+
+## M06 — Recette et reproductibilité
+
+**Comment prouvez-vous que le projet se relance ?** Dans un dossier vide avec un environnement neuf, une commande reconstruit les tables à partir des fichiers d'origine, les compare aux empreintes enregistrées et lance les tests.
+
+**Qu'est-ce qui a échoué ?** Des rapports contiennent leur heure de génération et les empreintes la couvraient. Les valeurs étaient identiques mais la version différait. J'ai restauré uniquement ces dates, à condition que tout le reste corresponde exactement.
+
+**Est-ce tricher ?** La date restaurée est celle de la version publiée, c'est documenté, et toute autre différence fait échouer le script. La meilleure solution pour une prochaine version est d'exclure les horodatages des empreintes.
+
+**Limites ?** Windows seulement, pas d'intégration continue, données à fournir à part.

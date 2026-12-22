@@ -11,3 +11,7 @@ Summary of the supplied `inputs/README_dataset.md` (audit dated 18 December 2026
 The initial commit excludes all `inputs/`, generated `data/`, artifacts, virtual environments and reference PDFs. Dataset redistribution is not required to publish this code foundation. No license is invented for the project or supplied reference PDF. Its redistribution rights have not been established; it stays local. Source file sizes and hashes are documented in `docs/input_inventory.json`; that inventory contains metadata, not observation values.
 
 The future acquisition/copy step M01-01 must preserve provenance and licenses and document how to obtain inputs. At M00, a clone without these local inputs cannot run their integrity check. No prepared data, fitted model, dashboard or satellite analysis is delivered yet.
+
+## Current state (M06)
+
+The statements above about what was not yet delivered describe M00. To rebuild, place the nine files listed in `input_inventory.json` in `inputs/` and run `scripts/rebuild_all.py`.

@@ -1,0 +1,8 @@
+feat: close the MVP with a reproducible rebuild and final documentation
+
+Rebuild every local output from the input files with one command, restoring
+only the recorded report timestamps after exact verification.
+Add the acceptance report, English README, user guide, pitch, V1 plan and
+screenshots from a clean installation.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
