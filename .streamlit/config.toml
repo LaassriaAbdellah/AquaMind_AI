@@ -1,0 +1,16 @@
+# Local prototype: no telemetry, light theme matching the validated chart palette.
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "localhost"
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f6fa"
+textColor = "#191919"

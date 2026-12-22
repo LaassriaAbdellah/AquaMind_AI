@@ -1,0 +1,17 @@
+.streamlit/config.toml
+INTERVIEW_PREPARATION.md
+PROGRESS.md
+README.md
+app/streamlit_app.py
+docs/m04_checks.md
+docs/m04_commit_files.txt
+docs/m04_commit_message.txt
+docs/screenshots/dams.png
+docs/screenshots/drought.png
+docs/screenshots/overview.png
+docs/screenshots/quality.png
+src/aquamind/dashboard/__init__.py
+src/aquamind/dashboard/data.py
+src/aquamind/dashboard/figures.py
+src/aquamind/dashboard/views.py
+tests/test_dashboard.py

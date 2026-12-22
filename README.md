@@ -1,6 +1,6 @@
 # AquaMind AI — dossier de lancement pour Codex
 
-M03 est techniquement terminée : dataset supervisé, baselines, évaluation finale et inférence Ridge figée. Clôture avec réserves et publication manuelle en attente de validation ; M04 non commencée. Dernière publication confirmée : M02 sur `master`, commit `416205d1591922aed7cddb0f48636a515ec7e139`. Voir [PROGRESS.md](PROGRESS.md).
+M04 est techniquement terminée : le dashboard Streamlit fonctionne hors ligne sur les données préparées. Validation du jalon et publication manuelle en attente ; M05 (simulateur) non commencée. Dernière publication confirmée : M03 sur `master`, commit `12492eb6aa2fefe8bb4bdf76cdb10c46dc2ffa25`. Voir [PROGRESS.md](PROGRESS.md).
 
 ## Pour commencer
 1. Extraire tout le ZIP dans un nouveau dossier local `AquaMind_AI` (ne pas écraser un dépôt existant).
@@ -327,3 +327,25 @@ The forecast table is **retrospective**: actual `issue_date` blank, theoretical 
 Five new tests passed in **3.18 s**. Guarded release verification passed: exact equivalence on all 36 validation predictions (max difference **0.0**), exact cached test export, reloadable JSON, original calibration/test/cache unchanged, test evaluation count still **one**. Prior test results are reused: 20 targeted tests across M03, not a newly rerun full suite. See [M03-04 evidence](docs/m03_04_checks.md), [release fingerprints](docs/m03_04_release.json), [model card](docs/model_card.md) and [manual publication plan](docs/m03_release_plan.md).
 
 **M03 technical GO, 4/4 tasks**, with the drought-recall, extreme-value, small-sample and availability reservations above. Await milestone validation and manual commit/push confirmation. M04 requires separate authorization and has not started. AGENTS now defaults to autonomous execution within each authorized milestone, complete project/interview documentation and manual validation/publication at milestone end.
+
+M03 was subsequently approved and published by the user (commit `12492eb`); M04 is delivered below.
+
+## Dashboard — M04
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+.\.venv\Scripts\python.exe -m pytest -q tests/test_dashboard.py
+```
+
+Open http://localhost:8501. The application works offline and needs the prepared tables from M01–M03. It refuses any file whose fingerprint differs from the validated version.
+
+![Drought screen of the running application](docs/screenshots/drought.png)
+
+| Screen | Content |
+|---|---|
+| Vue d'ensemble | Latest indicators, dam totals, model reliability, sources and dates |
+| Sécheresse | SPI-3 and rainfall history, retrospective 2022–2024 forecast, metrics and limitations |
+| Barrages | Five dams, August–November 2026, with 8 November left empty |
+| Qualité, carte et export | Quality counts, the single weather point, sourced CSV exports |
+
+The model misses six of eight dry months in the test, so it is not a warning system. Weather ends on 31 December 2024 and no current forecast is shown. Design, checks and limitations: [M04 evidence](docs/m04_checks.md).

@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | M03 — GO technique avec réserves ; attente validation du jalon et publication manuelle |
-| Tâche active | M03-04 — VALIDE technique ; modèle figé et export rétrospectif livrés sans réentraînement |
-| MVP — tâches validées | 16 / 28 (57,14 %) |
+| Phase active | M04 — GO technique ; attente validation du jalon et publication manuelle |
+| Tâche active | M04-04 — VALIDE technique ; dashboard livré |
+| MVP — tâches validées | 20 / 28 (71,43 %) |
 | V1 — tâches validées | 0 / 19 (0 %) |
-| Dernier jalon validé | M02 : GO, clôture approuvée par l'utilisateur avec réserves scientifiques |
-| Dernière vérification du code | 19/12/2026 : 5 tests inférence réussis en 3,18 s ; livraison sans fit, équivalence validation exacte, cache/test/calibration intacts, compteur test un |
-| Dernière publication | M02 sur master : commit et push réussis confirmés par l'utilisateur ; hash fourni et HEAD local concordant 416205d1591922aed7cddb0f48636a515ec7e139 |
-| Prochaine action | Attendre validation explicite de la clôture M03 ; l'utilisateur réalise commit/push selon docs/m03_release_plan.md, puis confirme réussite et hash. Enregistrer cette publication seulement après confirmation ; M04 requiert une autorisation distincte. |
+| Dernier jalon validé | M03 : GO, clôture approuvée par l'utilisateur le 22/12/2026 avec réserves scientifiques |
+| Dernière vérification du code | 22/12/2026 : suite complète 81 tests réussis en quatre lots parallèles ; intégrité projet et SPI PASS ; quatre écrans rendus hors réseau |
+| Dernière publication | M03 sur master, 12492eb6aa2fefe8bb4bdf76cdb10c46dc2ffa25 ; confirmation utilisateur du 22/12/2026, HEAD et référence locale origin/master concordants, distant non interrogé |
+| Prochaine action | Attendre la validation du jalon M04 et la confirmation du commit/push avec son hash ; M05-01 seulement après autorisation distincte |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -35,8 +35,8 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | M00 | Initialisation, contrats et reproductibilité | GO | Aucune | docs/m00_04_checks.md ; 4/4 tâches ; validation utilisateur explicite le 18/12/2026 |
 | M01 | Acquisition, pipeline ETL et EDA | GO | M00 | docs/m01_04_checks.md ; 4/4 tâches ; validation et publication confirmées par l'utilisateur le 18/12/2026 |
 | M02 | Construction de l'indicateur SPI-3 | GO | M01 | 4/4 tâches ; docs/m02_04_checks.md et manifeste M02-SPI3-v1 ; clôture approuvée avec réserves par l'utilisateur |
-| M03 | Prévisions, évaluation et artefacts ML | GO | M02 | 4/4 tâches techniques ; docs/m03_04_checks.md, modèle JSON et manifeste ; réserves scientifiques ; validation utilisateur du jalon/publication en attente |
-| M04 | Dashboard de suivi et prévision | NON_ATTEINT | M01, M02, M03 | — |
+| M03 | Prévisions, évaluation et artefacts ML | GO | M02 | 4/4 tâches techniques ; docs/m03_04_checks.md, modèle JSON et manifeste ; réserves scientifiques ; clôture et publication confirmées par l'utilisateur le 22/12/2026 |
+| M04 | Dashboard de suivi et prévision | GO | M01, M02, M03 | 4/4 tâches techniques ; docs/m04_checks.md ; validation utilisateur et publication en attente |
 | M05 | Simulateur d'allocation | NON_ATTEINT | M01 (contrats), M04 (intégration) | — |
 | M06 | Recette et livraison du MVP | NON_ATTEINT | M00–M05 | — |
 | V07 | Extension spatiale et acquisition multi-maille | NON_ATTEINT | M06 | — |
@@ -89,10 +89,10 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | ID | Tâche | État | Preuve (chemin / commande / résultat) | Date |
 |---|---|---|---|---|
-| M04-01 | Construire la vue d'ensemble | A_FAIRE | — | — |
-| M04-02 | Vue sécheresse | A_FAIRE | — | — |
-| M04-03 | Vue barrages | A_FAIRE | — | — |
-| M04-04 | Qualité, carte et export | A_FAIRE | — | — |
+| M04-01 | Construire la vue d'ensemble | VALIDE | docs/m04_checks.md ; tests/test_dashboard.py ; indicateurs égaux aux CSV, sources et dates visibles | 22/12/2026 |
+| M04-02 | Vue sécheresse | VALIDE | docs/m04_checks.md ; tests/test_dashboard.py ; courbes égales aux CSV, coupure contrôlée, incertitude non estimable affichée | 22/12/2026 |
+| M04-03 | Vue barrages | VALIDE | docs/m04_checks.md ; tests/test_dashboard.py ; cinq barrages sélectionnables, 8 novembre 2026 vide et signalé | 22/12/2026 |
+| M04-04 | Qualité, carte et export | VALIDE | docs/m04_checks.md ; tests/test_dashboard.py ; trois exports relus et comparés, écrans vérifiés visuellement | 22/12/2026 |
 
 ### M05 — Simulateur d'allocation
 
@@ -207,6 +207,9 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | 19/12/2026 | M03-03 approuvée avec réserves ; M03-04 sans réentraînement ni optimisation test | JSON issu des paramètres archivés train seul ; équivalence contrôlée sur validation, export des seules prédictions test existantes. Contrat forecast rétrospectif explicite, disponibilité réelle inconnue, fraîcheur 2024 affichée. |
 | 19/12/2026 | Exécution autonome des tâches dans chaque jalon autorisé, validation manuelle en fin de jalon | Demande utilisateur remplaçant les anciennes validations par tâche dans AGENTS ; documentation technique et entretien à chaque tâche, tests/rigueur/reproductibilité conservés, communication concise et opérations non redondantes. Commit/push toujours manuels ; M04 non autorisée. |
+
+| 22/12/2026 | Clôture M03 approuvée avec réserves ; M04 autorisée | Réponse « oui » de l'utilisateur à la question portant sur la publication 12492eb, la validation de M03 et le démarrage de M04. HEAD et référence locale origin/master concordants, distant non interrogé. |
+| 22/12/2026 | M04 : Streamlit sur fichiers vérifiés par SHA-256, repère de coordonnées sans fond de carte | Fonctionnement hors ligne, aucune dépendance ajoutée. Un seul point météo et coordonnées des barrages non vérifiées : pas de carte de risque. Incertitude F03 affichée comme non estimable. |
 
 ## Journal de sessions (append-only)
 
@@ -477,3 +480,14 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 - Critères M03-04 satisfaits ; VALIDE technique. MVP 16/28 (57,14 %), V1 0/19 (0 %). Jalon M03 GO technique avec réserves, 4/4 tâches ; clôture utilisateur et publication M03 encore en attente. Dashboard M04 et simulateur M05 non réalisés, projet MVP non achevé.
 - Prochaine action exacte : attendre validation explicite de la clôture M03 ; l'utilisateur réalise commit/push selon docs/m03_release_plan.md et confirme réussite et hash. Enregistrer ensuite seulement la publication dans PROGRESS. Ne commencer M04 qu'après autorisation explicite distincte.
 - Contrôle documentaire final : la liste des 32 fichiers correspond exactement aux changements Git. Une recherche d'espaces de fin de ligne trop stricte a signalé le saut de ligne Markdown existant de ROADMAP.md ; après prise en compte des deux espaces intentionnels Markdown, contrôle PASS, sans modification de cette mise en forme. Compteurs et preuve de livraison cohérents.
+
+### Entrée 020 — 22/12/2026 — publication M03 enregistrée et jalon M04
+- Autorisation : l'utilisateur valide M03 en réponse à la question groupée sur la publication, la clôture et M04. Publication enregistrée : 12492eb6aa2fefe8bb4bdf76cdb10c46dc2ffa25.
+- Contrôle préalable : 74 tests existants réussis, vérificateurs projet, SPI et modèle PASS, arbre Git propre.
+- Créés : app/streamlit_app.py, .streamlit/config.toml, src/aquamind/dashboard/ (data, figures, views), tests/test_dashboard.py, docs/m04_checks.md, docs/m04_commit_message.txt, docs/m04_commit_files.txt, docs/screenshots/. Modifiés : README.md, INTERVIEW_PREPARATION.md, PROGRESS.md. Aucune dépendance, donnée, calibration ou prédiction modifiée.
+- Livré : vue d'ensemble, sécheresse, barrages, qualité/carte/export. Un fichier absent ou modifié produit une erreur explicite sans valeur.
+- Tests réels : 7 tests dashboard ; suite complète 81 réussis (30, 24, 20 et 7). Vérificateurs projet et SPI PASS.
+- Contrôle visuel : quatre écrans rendus dans Chrome avec hôtes externes bloqués, aucune requête externe ni exception JavaScript. Défauts corrigés : classe SPI tronquée, licence illisible, icône chargée depuis Google, étiquette du seuil sur les barres.
+- Limites : Windows et Chrome à 1400 px seulement ; données locales nécessaires ; météo arrêtée au 31/12/2024 ; aucune prévision actuelle.
+- Avancement : MVP 20/28 (71,43 %), V1 0/19. Jalon M04 GO technique, 4/4. M05 non commencée ; aucun commit ni push exécuté.
+- Prochaine action exacte : attendre la validation de M04 et la confirmation du commit et du push avec le hash, puis une autorisation distincte pour M05-01.

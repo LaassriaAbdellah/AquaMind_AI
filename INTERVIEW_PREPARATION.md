@@ -259,3 +259,23 @@ Rapport et visualisations : `docs/m03_03_checks.md`, `artifacts/reports/final_ev
 **Quelle suite ?** M03 technique GO, 4/4 tâches, sous réserves scientifiques ; attendre la validation du jalon et la publication manuelle. M04 reste non commencée. La nouvelle règle AGENTS autorise l'exécution autonome des tâches à l'intérieur d'un jalon expressément autorisé ; documentation et tests restent obligatoires, validation et commit/push manuels en fin de jalon.
 
 Références projet : `docs/m03_04_checks.md`, `docs/model_card.md`, `docs/m03_04_release.json`, `configs/frozen_model.json`, `scripts/verify_model_release.py`.
+
+## M04 — Présenter le dashboard
+
+**Pourquoi Streamlit ?** Il permet de brancher une interface directement sur les fonctions Python testées, sans API ni base de données. Dash ou un front React donneraient plus de contrôle, mais demanderaient plus de temps. Limite : Streamlit réexécute le script à chaque interaction, d'où la mise en cache du chargement.
+
+**Comment garantir que l'écran affiche les bons chiffres ?** Chaque fichier est comparé à l'empreinte SHA-256 enregistrée lors de sa validation. S'il est absent ou modifié, l'application affiche une erreur et aucune valeur. Les tests comparent aussi les indicateurs et les courbes aux CSV.
+
+**Pourquoi la carte ne montre-t-elle qu'un point ?** Nous n'avons qu'un point de grille NASA. Colorer tout le bassin inventerait une information spatiale. Les barrages n'y figurent pas, car leurs coordonnées ne sont pas vérifiées. Le repère n'a pas de fond de carte, car ceux de Plotly se téléchargent sur Internet.
+
+**Pourquoi la courbe des barrages est-elle coupée ?** Le 8 novembre 2026 manque dans la source. Relier les points suggérerait une mesure qui n'existe pas.
+
+**Pourquoi ne pas croiser pluie et barrages ?** La météo s'arrête fin 2024 et les barrages commencent en août 2026. Aucune date n'est commune.
+
+**Où est l'intervalle de confiance ?** Il est affiché « non estimable ». Aucun intervalle n'a été validé en M03, et en afficher un donnerait une fausse garantie.
+
+**Quel message retenir de l'écran Sécheresse ?** Le modèle réduit l'erreur moyenne de 33 % face à la persistance, mais manque six mois secs sur huit. Il estime l'indice ; il ne constitue pas une alerte.
+
+**Comment l'avez-vous testé ?** Sept tests automatiques, puis un rendu dans Chrome avec le réseau externe bloqué. Cette relecture visuelle a révélé des défauts que les tests ne voyaient pas, dont une icône chargée depuis Google.
+
+Preuves : `docs/m04_checks.md`, `tests/test_dashboard.py`, `docs/screenshots/`.

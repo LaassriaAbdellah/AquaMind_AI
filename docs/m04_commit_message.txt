@@ -1,0 +1,5 @@
+feat: add offline Streamlit dashboard for drought and dam monitoring
+
+Show verified SPI-3 history, retrospective forecasts, dam observations and quality.
+Refuse absent or modified prepared files and keep missing days explicit.
+Export sourced CSV files and test interface consistency with prepared data.
