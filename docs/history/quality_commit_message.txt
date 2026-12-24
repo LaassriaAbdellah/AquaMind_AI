@@ -1,0 +1,7 @@
+chore: add CI and linting, and tidy the publication records
+
+Run Ruff and the data-free tests on Windows through GitHub Actions.
+Move commit messages, file lists and publication plans to docs/history.
+Add a badge, an architecture diagram and development commands to the README.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>

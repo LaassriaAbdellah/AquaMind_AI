@@ -92,7 +92,7 @@ This quick offline command checks the isolated environment against all locked ve
 
 After relevant code changes, add `--tests` to include pytest output in the same log. The M00-04 closure reuses the **11 passed** result from M00-03 because the tested modules were unchanged; it does not rerun installation or the full test suite.
 
-The M00 environment/configuration foundation is validated and its first commit/push confirmed by the user. See [M00 closure](m00_04_checks.md), [data provenance](data_sources.md) and the historical [first commit/push plan](m00_release_plan.md). Local data is required for the integrity check; it is excluded from publication. Git/GitHub mutations are reserved to the user. M01 is approved/published; SPI is implemented in M02 below. Trained models and the application remain future work.
+The M00 environment/configuration foundation is validated and its first commit/push confirmed by the user. See [M00 closure](m00_04_checks.md), [data provenance](data_sources.md) and the historical [first commit/push plan](history/m00_release_plan.md). Local data is required for the integrity check; it is excluded from publication. Git/GitHub mutations are reserved to the user. M01 is approved/published; SPI is implemented in M02 below. Trained models and the application remain future work.
 
 ## Prepare supplied raw datasets — M01-01
 
@@ -165,7 +165,7 @@ Open `notebooks/01_data_quality_and_eda.ipynb` in VS Code with its Jupyter exten
 
 `requirements-notebook.txt` lists the three direct notebook tools; its lock pins 25 additional distributions and includes the unchanged runtime lock. nbformat validates notebook structure, nbclient executes cells and ipykernel provides the Python kernel. This tooling is optional for the app and avoids installing a complete Jupyter server. `scripts/create_eda_notebook.py` records how the initial source notebook was built; it refuses to replace an existing notebook.
 
-M01 results: mean annual rain **279.9 mm**, **88.4%** of reference rain in October–April, descriptive temperature slope **+0.307 °C/decade**, and combined observed reserves decreasing from **172.358 to 164.921 Mm³** over August–November 2026. These are descriptive results, not causal/significance claims or model performance. Full-period EDA does not authorize tuning on test years. See [M01 closure and evidence](m01_04_checks.md) and [manual publication plan](m01_release_plan.md). Await user approval of the phase before manual commit/push; M02 requires separate authorization.
+M01 results: mean annual rain **279.9 mm**, **88.4%** of reference rain in October–April, descriptive temperature slope **+0.307 °C/decade**, and combined observed reserves decreasing from **172.358 to 164.921 Mm³** over August–November 2026. These are descriptive results, not causal/significance claims or model performance. Full-period EDA does not authorize tuning on test years. See [M01 closure and evidence](m01_04_checks.md) and [manual publication plan](history/m01_release_plan.md). Await user approval of the phase before manual commit/push; M02 requires separate authorization.
 
 ## SPI-3 implementation — M02-01
 
@@ -228,7 +228,7 @@ The 119 suspect rows comprise **84 calibration-warning only, 32 independent-conf
 
 The frozen data contains 528 months / 526 finite SPI. Calibration remains **1981–2010**, and extrema −2.940830 / +5.320033 are preserved. The future ML target remains **SPI-3(t+1)**, with splits by target month 2011–2018 / 2019–2021 / 2022–2024. Lagging, availability checks, supervised data and models belong to M03 after explicit authorization. Extreme probabilities remain scientifically uncertain and independently unconfirmed.
 
-See [final checks and limitations](m02_04_checks.md), [historical manual publication plan](m02_release_plan.md), and [M02 commit file list](m02_commit_files.txt). Publication is confirmed; the user's separate authorization covers M03-01 only.
+See [final checks and limitations](m02_04_checks.md), [historical manual publication plan](history/m02_release_plan.md), and [M02 commit file list](history/m02_commit_files.txt). Publication is confirmed; the user's separate authorization covers M03-01 only.
 
 ## Retrospective supervised dataset — M03-01
 
@@ -326,7 +326,7 @@ Only ten allowlisted X columns are used. The caller supplies features built with
 
 The forecast table is **retrospective**: actual `issue_date` blank, theoretical `nominal_issue_date`, one-month horizon, archived `spi3_pred`, model/data/calibration IDs and post-hoc quality context. Last source date **2024-12-31**; last archived target **2024-12-01** from November features. This is historical output, not a current feed. No future observation or additional prediction is fabricated.
 
-Five new tests passed in **3.18 s**. Guarded release verification passed: exact equivalence on all 36 validation predictions (max difference **0.0**), exact cached test export, reloadable JSON, original calibration/test/cache unchanged, test evaluation count still **one**. Prior test results are reused: 20 targeted tests across M03, not a newly rerun full suite. See [M03-04 evidence](m03_04_checks.md), [release fingerprints](m03_04_release.json), [model card](model_card.md) and [manual publication plan](m03_release_plan.md).
+Five new tests passed in **3.18 s**. Guarded release verification passed: exact equivalence on all 36 validation predictions (max difference **0.0**), exact cached test export, reloadable JSON, original calibration/test/cache unchanged, test evaluation count still **one**. Prior test results are reused: 20 targeted tests across M03, not a newly rerun full suite. See [M03-04 evidence](m03_04_checks.md), [release fingerprints](m03_04_release.json), [model card](model_card.md) and [manual publication plan](history/m03_release_plan.md).
 
 **M03 technical GO, 4/4 tasks**, with the drought-recall, extreme-value, small-sample and availability reservations above. Await milestone validation and manual commit/push confirmation. M04 requires separate authorization and has not started. AGENTS now defaults to autonomous execution within each authorized milestone, complete project/interview documentation and manual validation/publication at milestone end.
 

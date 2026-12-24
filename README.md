@@ -1,5 +1,7 @@
 # AquaMind AI
 
+[![tests](https://github.com/LaassriaAbdellah/AquaMind_AI/actions/workflows/tests.yml/badge.svg)](https://github.com/LaassriaAbdellah/AquaMind_AI/actions/workflows/tests.yml)
+
 Decision-support prototype on water for the Tensift basin, Morocco. It monitors meteorological drought at one point near Marrakech, shows observed reserves of five dams, backtests a one-month drought-index forecast and compares **fictional** water-allocation scenarios. It runs locally, without network or API key. It is a research prototype, not an operating or warning system.
 
 ![Drought screen of the running application](docs/screenshots/drought.png)
@@ -15,6 +17,21 @@ Decision-support prototype on water for the Tensift basin, Morocco. It monitors 
 | Scénarios d'allocation | Proportional reference against weighted optimum, CSV/JSON export | **SCÉNARIO FICTIF** |
 
 The interface is in French. See the [user guide](docs/user_guide.md).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    W[NASA POWER daily weather] --> P[Preparation and quality checks]
+    D[Dam observations] --> P
+    P --> S[SPI-3 index, calibrated 1981-2010]
+    S --> M[Ridge forecast and baselines]
+    S --> UI[Streamlit dashboard]
+    M --> UI
+    P --> UI
+    F[Fictional supply and demands] --> A[Allocation solver]
+    A --> UI
+```
 
 ## Quick start
 
@@ -33,6 +50,16 @@ Then open http://localhost:8501.
 **Data are not in this repository.** Before `rebuild_all.py`, copy the project data pack into `inputs/`. File names, sizes and SHA-256 are listed in [the input inventory](docs/input_inventory.json), sources in [data sources](docs/data_sources.md). A new download from the providers may differ and will then be refused. Without the data, only the scenario screen and part of the tests work.
 
 `rebuild_all.py` recreates every local table and report from `inputs/`, checks them against the recorded release and runs the tests. It took about 90 s after a 2.5 min installation on the development machine.
+
+## Development
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+GitHub Actions runs these checks on Windows at each push. Data are not in the repository, so tests that need prepared tables are skipped there.
 
 ## Results
 

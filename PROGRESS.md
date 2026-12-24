@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | M06 — GO technique ; attente validation du MVP et publication manuelle |
-| Tâche active | M06-04 — VALIDE technique ; MVP livré |
-| MVP — tâches validées | 28 / 28 (100 %), approbation du jalon M06 en attente |
+| Phase active | Aucune — MVP validé ; V1 non autorisée |
+| Tâche active | Aucune |
+| MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
 | V1 — tâches validées | 0 / 19 (0 %) |
-| Dernier jalon validé | M05 : GO, publié par l'utilisateur le 22/12/2026 |
+| Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
 | Dernière vérification du code | 22/12/2026 : reconstruction complète sur installation vierge, 16 étapes PASS, 110 tests réussis ; cinq écrans capturés hors réseau externe |
-| Dernière publication | M05 sur master, 7d61983941ab001b3089cd7322d91de8392ef830 ; sortie du push fournie par l'utilisateur, HEAD et référence locale origin/master concordants |
-| Prochaine action | Attendre la validation de M06 et la confirmation du commit/push avec son hash ; V07-01 seulement après autorisation distincte |
+| Dernière publication | M06 sur master, 09a2ec4652d23dccc428cfc4a3094908140f0fff ; HEAD et référence locale origin/master concordants, distant non interrogé |
+| Prochaine action | Préparation de la soutenance ; V07-01 seulement après autorisation explicite |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -38,7 +38,7 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | M03 | Prévisions, évaluation et artefacts ML | GO | M02 | 4/4 tâches techniques ; docs/m03_04_checks.md, modèle JSON et manifeste ; réserves scientifiques ; clôture et publication confirmées par l'utilisateur le 22/12/2026 |
 | M04 | Dashboard de suivi et prévision | GO | M01, M02, M03 | 4/4 tâches ; docs/m04_checks.md ; clôture et publication confirmées par l'utilisateur le 22/12/2026 |
 | M05 | Simulateur d'allocation | GO | M01 (contrats), M04 (intégration) | 4/4 tâches ; docs/m05_checks.md ; publication confirmée par l'utilisateur le 22/12/2026 |
-| M06 | Recette et livraison du MVP | GO | M00–M05 | 4/4 tâches techniques ; docs/m06_checks.md ; validation utilisateur et publication en attente |
+| M06 | Recette et livraison du MVP | GO | M00–M05 | 4/4 tâches ; docs/m06_checks.md ; validé par l'utilisateur le 22/12/2026 |
 | V07 | Extension spatiale et acquisition multi-maille | NON_ATTEINT | M06 | — |
 | V08 | Télédétection et besoins agricoles | NON_ATTEINT | M06, V07 (géométries), accès données | — |
 | V09 | API, persistance et industrialisation | NON_ATTEINT | M06 ; V07/V08 pour leurs endpoints facultatifs | — |
@@ -215,6 +215,7 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 | 22/12/2026 | M06 autorisée | « Oui, démarre M06 ». |
 | 22/12/2026 | Reconstruction : restaurer trois horodatages après vérification exacte, sans modifier le code gelé | Les horodatages inclus dans les empreintes empêchaient toute reconstruction ; changer la recette aurait modifié rétroactivement les versions. |
 | 22/12/2026 | README réécrit en anglais ; ancien contenu conservé dans docs/development_log.md | Documentation finale lisible par un tiers. |
+| 24/12/2026 | Amélioration post-MVP : GitHub Actions, Ruff et rangement des notes de publication | Demande de rendre le projet plus professionnel puis « Oui, commence ». Hors roadmap : compteurs inchangés. Ruff est un outil de développement seul (requirements-dev.txt), limité aux règles d'erreur pour ne pas réécrire le code figé. |
 
 ## Journal de sessions (append-only)
 
@@ -518,3 +519,16 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 - Limites : Windows et Python 3.11.0 seulement ; données à fournir ; non rejoué par un tiers ; licence du projet non choisie ; pitch non chronométré.
 - Avancement : MVP 28/28 (100 %), V1 0/19. Jalon M06 GO technique ; aucun commit ni push exécuté.
 - Prochaine action exacte : validation de M06 par l'utilisateur, commit et push, hash ; V07-01 seulement après autorisation distincte.
+
+### Entrée 024 — 22/12/2026 — MVP validé
+- L'utilisateur répond « Valider M06 seulement » : M06 et le MVP sont validés ; V07 n'est pas autorisée.
+- Publication constatée en lecture seule : 09a2ec4652d23dccc428cfc4a3094908140f0fff, HEAD et origin/master locaux concordants, fichiers identiques à docs/m06_commit_files.txt. Sortie du push non fournie.
+- Aucun test relancé. MVP 28/28, V1 0/19.
+- Prochaine action exacte : préparation de la soutenance ; V07-01 sur autorisation explicite.
+
+### Entrée 025 — 24/12/2026 — qualité du dépôt
+- Créés : .github/workflows/tests.yml, requirements-dev.txt, docs/history/ (19 fichiers de publication déplacés depuis docs/, et une notice). Modifiés : pyproject.toml, README.md, docs/development_log.md, INTERVIEW_PREPARATION.md, PROGRESS.md. Aucun code applicatif, résultat ou empreinte modifié.
+- Tests réels : copie sans données en fins de ligne Windows et environnement neuf : pip check, Ruff sans alerte, 106 tests réussis, 4 ignorés, démo exécutée.
+- Non vérifié : exécution réelle sur GitHub (au premier push) ; Linux.
+- Avancement inchangé : MVP 28/28, V1 0/19. Aucun commit ni push exécuté.
+- Prochaine action exacte : commit et push par l'utilisateur, puis contrôle du résultat de GitHub Actions.

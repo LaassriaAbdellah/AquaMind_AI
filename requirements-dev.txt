@@ -1,0 +1,2 @@
+# Development tools, on top of requirements.lock.
+ruff==0.17.8

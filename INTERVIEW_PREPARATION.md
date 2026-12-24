@@ -162,7 +162,7 @@ Commandes et résultats réels : `docs/m02_03_checks.md`. Dataset : `data/proces
 
 **Le Machine Learning est-il déjà réalisé ?** Non. M02 livre un indice et une table traçables, pas un modèle ni des performances. La cible prévue est SPI-3(t+1), avec splits par date cible. Les données et leurs retards doivent être disponibles à l'émission, les transformations seront ajustées selon les splits, et les baselines seront comparées sur les mêmes dates. Le gel technique avec réserves n'est ni la validation utilisateur de clôture, ni une publication GitHub réussie.
 
-Support reproductible : `scripts/verify_spi_release.py`, `docs/m02_freeze_manifest.json` et `docs/m02_04_checks.md`. Publication manuelle : `docs/m02_release_plan.md`.
+Support reproductible : `scripts/verify_spi_release.py`, `docs/m02_freeze_manifest.json` et `docs/m02_04_checks.md`. Publication manuelle : `docs/history/m02_release_plan.md`.
 
 ## M03-01 — Construire un dataset supervisé sans fuite temporelle
 
@@ -305,3 +305,11 @@ Preuves : `docs/m05_checks.md`, `tests/test_solver.py`, `tests/test_scenario_app
 **Est-ce tricher ?** La date restaurée est celle de la version publiée, c'est documenté, et toute autre différence fait échouer le script. La meilleure solution pour une prochaine version est d'exclure les horodatages des empreintes.
 
 **Limites ?** Windows seulement, pas d'intégration continue, données à fournir à part.
+
+## Intégration continue et qualité
+
+**Que vérifie GitHub à chaque push ?** L'installation depuis le fichier de versions figées, les dépendances, Ruff, les tests et la démo fictive, sous Windows.
+
+**Qu'est-ce qui n'est pas vérifié ?** Les tests qui ont besoin des données, absentes du dépôt, et la reconstruction complète. Linux n'est pas testé.
+
+**Pourquoi Ruff avec peu de règles ?** Les règles d'erreur détectent les vrais défauts. Des réécritures de style auraient modifié des fichiers couverts par des empreintes.

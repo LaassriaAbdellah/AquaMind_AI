@@ -13,3 +13,11 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["data", "artifacts", "inputs"]
+
+[tool.ruff.lint]
+# Error-level rules only. Stylistic rewrites would change files covered by frozen fingerprints.
+select = ["E4", "E7", "E9", "F"]
