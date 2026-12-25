@@ -1,8 +1,11 @@
 """Streamlit screens; numbers come only from verified prepared tables."""
 
+from dataclasses import replace
+
 import pandas as pd
 import streamlit as st
 
+from aquamind.dashboard import api_client
 from aquamind.dashboard import data as dashboard_data
 from aquamind.dashboard import figures
 from aquamind.dashboard.scenario_view import scenario_view
@@ -36,6 +39,11 @@ def number(value: float, digits: int = 2, signed: bool = False) -> str:
 @st.cache_data(show_spinner="Contrôle des données préparées…", ttl=600)
 def _load():
     return dashboard_data.load_dashboard_data()
+
+
+@st.cache_data(show_spinner="Lecture de l'API locale…", ttl=60)
+def _api_dams(url: str):
+    return api_client.fetch_dams(url)
 
 
 def overview(bundle, first: int, last: int) -> None:
@@ -265,6 +273,15 @@ def main() -> None:
     elif page == PAGES[1]:
         drought_view(bundle, first, last)
     elif page == PAGES[2]:
+        try:
+            url = api_client.api_url()
+            if url:
+                bundle = replace(bundle, dams=_api_dams(url))
+        except dashboard_data.DataUnavailable as error:
+            st.error(str(error))
+            return
+        if url:
+            st.caption(f"Source des observations : API locale {url}")
         dams_view(bundle)
     else:
         quality_view(bundle, first, last)

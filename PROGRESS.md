@@ -9,11 +9,11 @@
 | Phase active | V09 — poursuite de la V1 demandée le 25/12/2026 |
 | Tâche active | Aucune |
 | MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
-| V1 — tâches validées | 5 / 19 (26 %) |
+| V1 — tâches validées | 7 / 19 (37 %) |
 | Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
 | Dernière vérification du code | 22/12/2026 : reconstruction complète sur installation vierge, 16 étapes PASS, 110 tests réussis ; cinq écrans capturés hors réseau externe |
 | Dernière publication | Qualité du dépôt sur master, 13ed769307b14b8b8bca6d66ce6a388794d1d365 ; test GitHub Actions n° 1 réussi (capture fournie par l'utilisateur) |
-| Prochaine action | Choix de la base de données pour V09-01 ; publication de V09-02 à faire |
+| Prochaine action | V09-04 ; publication de V09-01 et V09-03 à vérifier |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -134,9 +134,9 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | ID | Tâche | État | Preuve (chemin / commande / résultat) | Date |
 |---|---|---|---|---|
-| V09-01 | Mettre en place PostgreSQL/PostGIS | A_FAIRE | — | — |
+| V09-01 | Mettre en place PostgreSQL/PostGIS | VALIDE | docs/v09_01_checks.md ; tests/test_db.py ; chargement rejoué sans doublon | 25/12/2026 |
 | V09-02 | Exposer FastAPI | VALIDE | docs/v09_02_checks.md ; tests/test_api.py ; 132 tests ; essai local | 25/12/2026 |
-| V09-03 | Reconnecter interface et améliorer QA | A_FAIRE | — | — |
+| V09-03 | Reconnecter interface et améliorer QA | VALIDE | docs/v09_03_checks.md ; scripts/measure_api.py ; fichiers et base identiques | 25/12/2026 |
 | V09-04 | Durcir et documenter | A_FAIRE | — | — |
 
 ### V10 — Assistant IA et RAG documentaire
@@ -590,3 +590,13 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 ### Entrée 036 — 25/12/2026 — V09-01 avec Docker
 - Décision de l'utilisateur : base de données avec Docker uniquement, sans installation de PostgreSQL sur Windows. Rien téléchargé ; Docker Desktop arrêté au moment du contrôle.
 
+
+### Entrée 037 — 25/12/2026 — V09-01
+- Accord « Oui, télécharge » : image postgis/postgis:17-3.5 et psycopg. Docker Desktop démarré par l'agent.
+- Base locale créée, données chargées deux fois sans doublon, tests d'intégration réussis. Détail : docs/v09_01_checks.md.
+- MVP 28/28, V1 6/19. Jalon V09 NON_ATTEINT : V09-03 et V09-04 restent.
+
+### Entrée 038 — 25/12/2026 — V09-03
+- « Continue V09-03 » : source fichiers ou base pour l'API, état, journaux, cache ; écran Barrages lisible via l'API.
+- Base et fichiers identiques ; appels locaux sous 0,3 s. Détail : docs/v09_03_checks.md.
+- MVP 28/28, V1 7/19. Jalon V09 NON_ATTEINT : V09-04 reste.

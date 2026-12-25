@@ -7,6 +7,9 @@ No authentication: keep it on 127.0.0.1.
 from datetime import date
 from functools import lru_cache
 import json
+import logging
+import os
+import time
 
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
@@ -19,9 +22,50 @@ from aquamind.dashboard import zones_view
 from aquamind.scenarios.export import to_payload
 from aquamind.scenarios.inputs import ScenarioError, scenario_from_dict
 from aquamind.scenarios.solver import solve
+from aquamind.serialize import CELL_COLUMNS, records
 
 app = FastAPI(title="AquaMind AI", version="1",
               description="Read-only research prototype. Not an operating or warning system.")
+
+
+logger = logging.getLogger("aquamind.api")
+if not logger.handlers:
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
+
+
+def data_source() -> str:
+    """'files' (default) or 'db'. No silent fallback from one to the other."""
+    value = os.environ.get("AQUAMIND_API_SOURCE", "files")
+    if value not in ("files", "db"):
+        raise RuntimeError("AQUAMIND_API_SOURCE must be 'files' or 'db'")
+    return value
+
+
+@app.middleware("http")
+async def log_request(request: Request, call_next):
+    # Path only: no query string, body, header or connection setting is logged.
+    started = time.perf_counter()
+    response = await call_next(request)
+    response.headers["X-Data-Source"] = data_source()
+    logger.info("%s %s %s %.0fms source=%s", request.method, request.url.path,
+                response.status_code, (time.perf_counter() - started) * 1000, data_source())
+    return response
+
+
+def from_database(table, identifier=None, limits=(None, None), unknown="unknown identifier"):
+    try:
+        from aquamind.db import read
+
+        items = read.records(table, identifier, *limits)
+    except Exception as error:  # driver, password or server: same answer, type only in the log
+        logger.error("database read failed: %s", type(error).__name__)
+        raise HTTPException(503, "database unavailable") from error
+    if items is None:
+        raise HTTPException(404, unknown)
+    return items
 
 
 class SectorIn(BaseModel):
@@ -60,11 +104,6 @@ def invalid(request: Request, error: RequestValidationError):
                                     for e in error.errors()]}, 422)
 
 
-def records(frame: pd.DataFrame) -> list[dict]:
-    """Missing values become null, never zero."""
-    return json.loads(frame.to_json(orient="records"))
-
-
 def period(start: date | None = None, end: date | None = None):
     if start and end and end < start:
         raise HTTPException(422, "end precedes start")
@@ -80,13 +119,53 @@ def between(frame, column, limits):
     return frame
 
 
+def tables():
+    return None if data_source() == "db" else bundle()
+
+
+@lru_cache(maxsize=1)
+def cell_table():
+    _, _, table, problem = zones_view.load()
+    if problem:
+        raise dashboard_data.DataUnavailable(problem)
+    return table
+
+
 def cells() -> list[dict]:
     zones = json.loads(zones_view.ZONES.read_text(encoding="utf-8"))["features"]
     return [z["properties"] for z in zones]
 
 
+def data_point_id() -> str:
+    """Identifier of the MVP point, as written by M01."""
+    return "marrakech_31.6_-8.0"
+
+
+@app.get("/api/v1/status")
+def status():
+    """Data source, model version and state of the imported data."""
+    root = zones_view.PROJECT_ROOT
+    model = json.loads((root / "configs" / "frozen_model.json").read_text(encoding="utf-8"))
+    result = {"data_source": data_source(), "model_version": model.get("model_version")}
+    try:
+        if data_source() == "db":
+            from aquamind.db import read
+
+            result.update(state="ok", imported_rows=read.counts())
+        else:
+            loaded = bundle()
+            result.update(state="ok", weather_last=f"{loaded.freshness['weather_last']:%Y-%m-%d}",
+                          dams_last=f"{loaded.freshness['dams_last']:%Y-%m-%d}")
+    except Exception as error:
+        logger.error("status check failed: %s", type(error).__name__)
+        result["state"] = "unavailable"
+    return result
+
+
 @app.get("/api/v1/sources")
-def sources(data=Depends(bundle)):
+def sources(data=Depends(tables)):
+    if data is None:
+        return {"items": from_database("source")}
     wanted = ["source_id", "url", "license"]
     return {"items": records(data.sources[wanted].drop_duplicates())}
 
@@ -97,25 +176,29 @@ def zones():
 
 
 @app.get("/api/v1/indicators")
-def indicators(zone: str | None = None, limits=Depends(period), data=Depends(bundle)):
+def indicators(zone: str | None = None, limits=Depends(period), data=Depends(tables)):
     """SPI-3 of the MVP point, or of one grid cell when `zone` is given."""
+    if zone is not None and zone not in {c["grid_id"] for c in cells()}:
+        raise HTTPException(404, "unknown zone")
+    if data is None:
+        point = data_point_id()
+        items = from_database("drought_monthly", zone or point, limits, "unknown zone")
+        return {"kind": "calculated_index", "items": items}
     if zone is None:
         frame = between(data.drought, "month", limits)
         return {"kind": "calculated_index",
                 "items": records(dashboard_data.export_drought(frame, data.sources))}
-    if zone not in {c["grid_id"] for c in cells()}:
-        raise HTTPException(404, "unknown zone")
-    _, _, table, problem = zones_view.load()
-    if problem:
-        raise HTTPException(503, "cell table unavailable or modified")
+    table = cell_table()
     table = table[table["grid_id"] == zone].assign(date=lambda f: pd.to_datetime(f["month"]))
     table = between(table, "date", limits)
-    columns = ["grid_id", "month", "rain_mm", "rain_3m_mm", "spi3", "quality_flag", "calibration_id"]
-    return {"kind": "calculated_index", "items": records(table[columns])}
+    return {"kind": "calculated_index", "items": records(table[CELL_COLUMNS])}
 
 
 @app.get("/api/v1/dams")
-def dams(dam_id: str | None = Query(None), limits=Depends(period), data=Depends(bundle)):
+def dams(dam_id: str | None = Query(None), limits=Depends(period), data=Depends(tables)):
+    if data is None:
+        items = from_database("dam_observation", dam_id, limits, "unknown dam")
+        return {"kind": "observation", "items": items}
     frame = data.dams
     if dam_id is not None:
         if dam_id not in set(frame["dam_id"]):
@@ -127,8 +210,11 @@ def dams(dam_id: str | None = Query(None), limits=Depends(period), data=Depends(
 
 
 @app.get("/api/v1/forecasts")
-def forecasts(limits=Depends(period), data=Depends(bundle)):
+def forecasts(limits=Depends(period), data=Depends(tables)):
     """Retrospective predictions filtered on the target month."""
+    if data is None:
+        items = from_database("forecast", None, limits)
+        return {"kind": "retrospective_prediction", "items": items}
     frame = between(data.forecast, "target_month", limits)
     return {"kind": "retrospective_prediction",
             "items": records(dashboard_data.export_forecast(frame, data.sources))}

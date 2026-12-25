@@ -1,0 +1,19 @@
+# V09-01: local database only. The password comes from .env (not in Git).
+name: aquamind-db
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: aquamind
+      POSTGRES_DB: aquamind
+      POSTGRES_PASSWORD: ${AQUAMIND_DB_PASSWORD:?run python -m aquamind.db.load --init-env}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U aquamind -d aquamind"]
+      interval: 5s
+      retries: 20
+volumes:
+  data:

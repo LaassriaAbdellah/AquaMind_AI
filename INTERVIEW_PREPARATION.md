@@ -340,3 +340,16 @@ Preuves : `docs/m05_checks.md`, `tests/test_solver.py`, `tests/test_scenario_app
 - **Pourquoi FastAPI ?** Validation des entrées et description OpenAPI automatiques ; l'application Streamlit reste indépendante.
 - **Pourquoi pas de base de données encore ?** Les fichiers suffisent à ce volume ; la base reste prévue (V09-01).
 - **Limite :** aucune authentification, usage local seulement.
+
+
+## V09-01 — PostGIS
+
+- **Pourquoi PostGIS ?** Requêtes spatiales (quelle maille contient un point) et contraintes d'intégrité.
+- **Pourquoi Docker ?** Rien à installer sur Windows ; l'environnement se recrée avec un fichier.
+- **Limite :** les fichiers restent la référence ; la base en est une copie chargée.
+
+
+## V09-03 — Interface, API et base
+
+- **Pourquoi pas de repli automatique vers les fichiers ?** Une panne doit se voir ; sinon on ne sait plus d'où viennent les chiffres.
+- **Que contiennent les journaux ?** Chemin, code, durée, source ; jamais le mot de passe ni le contenu des requêtes.

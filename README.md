@@ -74,6 +74,18 @@ Read-only, no authentication, keep it on 127.0.0.1. See [endpoints and limits](d
 .\.venv\Scripts\python.exe -m uvicorn aquamind.api.app:app --host 127.0.0.1 --port 8000
 ```
 
+## Database (V1, optional, Docker)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-db.txt
+.\.venv\Scripts\python.exe -m aquamind.db.load --init-env
+docker compose -f compose.db.yaml up -d --wait
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.db.load
+docker compose -f compose.db.yaml stop
+```
+
+Details: [V09-01](docs/v09_01_checks.md). To serve the API from the database and have the dam screen read it, see [V09-03](docs/v09_03_checks.md).
+
 ## Development
 
 ```powershell

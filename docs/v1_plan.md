@@ -1,6 +1,6 @@
 # After the MVP — V1 plan and limits
 
-V07 and the API task V09-02 are built (5 of 19 V1 tasks); the rest is not. Criteria are in [ROADMAP](../ROADMAP.md).
+V07 and V09-01 to V09-03 are built (7 of 19 V1 tasks); the rest is not. Criteria are in [ROADMAP](../ROADMAP.md).
 
 | Order | Phase | Value | Needed before starting |
 |---|---|---|---|
