@@ -65,6 +65,15 @@ Rebuilding the 9-cell data needs a network download and is not part of `rebuild_
 
 The zones step expects the archive to be extracted in the same folder. On held-out cells Ridge has a lower mean error than persistence but detects fewer dry months ([details](docs/v07_03_checks.md)).
 
+## Local API (V1, optional)
+
+Read-only, no authentication, keep it on 127.0.0.1. See [endpoints and limits](docs/v09_02_checks.md).
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+.\.venv\Scripts\python.exe -m uvicorn aquamind.api.app:app --host 127.0.0.1 --port 8000
+```
+
 ## Development
 
 ```powershell

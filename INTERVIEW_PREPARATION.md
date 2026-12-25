@@ -333,3 +333,10 @@ Preuves : `docs/m05_checks.md`, `tests/test_solver.py`, `tests/test_scenario_app
 - **Maille exclue :** le modèle apprend sur 8 mailles et prédit la 9e.
 - **Résultat à savoir dire :** Ridge a une erreur moyenne plus faible, mais la persistance détecte plus de mois secs (44 contre 24 sur 90).
 - **Pourquoi ce n'est pas un test indépendant ?** La période 2022–2024 était déjà vue et les mailles voisines se ressemblent.
+
+
+## V09-02 — API
+
+- **Pourquoi FastAPI ?** Validation des entrées et description OpenAPI automatiques ; l'application Streamlit reste indépendante.
+- **Pourquoi pas de base de données encore ?** Les fichiers suffisent à ce volume ; la base reste prévue (V09-01).
+- **Limite :** aucune authentification, usage local seulement.

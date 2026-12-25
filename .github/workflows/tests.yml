@@ -26,6 +26,7 @@ jobs:
           python -m pip install -r requirements.lock
           python -m pip install --no-build-isolation --no-deps -e .
           python -m pip install -r requirements-dev.txt
+          python -m pip install -r requirements-api.txt
       - name: Check dependencies
         run: python -m pip check
       - name: Lint

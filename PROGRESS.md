@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | Aucune — V07 validée le 25/12/2026 ; phase suivante non autorisée |
+| Phase active | V09 — poursuite de la V1 demandée le 25/12/2026 |
 | Tâche active | Aucune |
 | MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
-| V1 — tâches validées | 4 / 19 (21 %) |
+| V1 — tâches validées | 5 / 19 (26 %) |
 | Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
 | Dernière vérification du code | 22/12/2026 : reconstruction complète sur installation vierge, 16 étapes PASS, 110 tests réussis ; cinq écrans capturés hors réseau externe |
 | Dernière publication | Qualité du dépôt sur master, 13ed769307b14b8b8bca6d66ce6a388794d1d365 ; test GitHub Actions n° 1 réussi (capture fournie par l'utilisateur) |
-| Prochaine action | Confirmer commit et push de V07 ; puis choisir et autoriser la phase suivante |
+| Prochaine action | Choix de la base de données pour V09-01 ; publication de V09-02 à faire |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -135,7 +135,7 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 | ID | Tâche | État | Preuve (chemin / commande / résultat) | Date |
 |---|---|---|---|---|
 | V09-01 | Mettre en place PostgreSQL/PostGIS | A_FAIRE | — | — |
-| V09-02 | Exposer FastAPI | A_FAIRE | — | — |
+| V09-02 | Exposer FastAPI | VALIDE | docs/v09_02_checks.md ; tests/test_api.py ; 132 tests ; essai local | 25/12/2026 |
 | V09-03 | Reconnecter interface et améliorer QA | A_FAIRE | — | — |
 | V09-04 | Durcir et documenter | A_FAIRE | — | — |
 
@@ -572,3 +572,21 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 ### Entrée 032 — 25/12/2026 — V07 validée
 - « Je valide V07 ». Publication non encore confirmée. Aucune phase suivante autorisée.
+
+### Entrée 033 — 25/12/2026 — poursuite V1
+- Publication de V07 reportée (« passer »). « continuer V1 » : V09 proposée avant V08, qui dépend d'un compte Copernicus.
+- Constat : ni PostgreSQL ni FastAPI installés ; Docker écarté par l'utilisateur. V09-01 en attente ; proposition de réaliser V09-02 d'abord, sur les fichiers préparés.
+- Aucun paquet installé.
+
+
+### Entrée 034 — 25/12/2026 — V09-02
+- Accord « Oui, installe » : FastAPI et httpx (requirements-api.txt), sans changer les versions figées.
+- API locale en lecture, réalisée avant V09-01 (ordre modifié, justification dans docs/v09_02_checks.md). CI complétée pour installer ces paquets, non encore exécutée sur GitHub.
+- ruff sans alerte, 132 tests, endpoints essayés en local. MVP 28/28, V1 5/19. Jalon V09 NON_ATTEINT : V09-01, 03, 04 restent.
+
+### Entrée 035 — 25/12/2026 — publication de V07 constatée
+- Commit 675fab4bcb27a9462bf7fe7e5067b10bedb5e6ca présent sur origin/master (lecture seule). Résultat GitHub Actions non vérifié.
+
+### Entrée 036 — 25/12/2026 — V09-01 avec Docker
+- Décision de l'utilisateur : base de données avec Docker uniquement, sans installation de PostgreSQL sur Windows. Rien téléchargé ; Docker Desktop arrêté au moment du contrôle.
+
