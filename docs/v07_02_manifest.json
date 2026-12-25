@@ -1,0 +1,207 @@
+{
+  "cells": [
+    {
+      "grid_id": "cell_32.00N_9.375W",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-9.375&latitude=32.0&start=19810101&end=20241231&format=CSV&time-standard=LST",
+      "bytes": 324190,
+      "sha256": "cce46306a3636609958f0d07c5fc4acceaed0c6f3c32b2127f84e575b41df2ca",
+      "header": [
+        "NASA/POWER Source Native Resolution Daily Data",
+        "Dates (month/day/year): 01/01/1981 through 12/31/2024 in LST",
+        "Location: latitude  32.0   longitude -9.375",
+        "elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 144.55 meters",
+        "The value for missing source data that cannot be computed or is outside of the sources availability range: -999",
+        "parameter(s):",
+        "T2M             MERRA-2 Temperature at 2 Meters (C)",
+        "PRECTOTCORR     MERRA-2 Precipitation Corrected (mm/day)"
+      ],
+      "days": 16071,
+      "missing_values": 0,
+      "suspect_rows": 0,
+      "mean_annual_rain_mm": 294.6,
+      "mean_temp_c": 18.89
+    },
+    {
+      "grid_id": "cell_32.00N_8.750W",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-8.75&latitude=32.0&start=19810101&end=20241231&format=CSV&time-standard=LST",
+      "bytes": 321823,
+      "sha256": "453df42128a1136a5f0f1680ea6d324498f519f3b730f57220056ab112f460e2",
+      "header": [
+        "NASA/POWER Source Native Resolution Daily Data",
+        "Dates (month/day/year): 01/01/1981 through 12/31/2024 in LST",
+        "Location: latitude  32.0   longitude -8.75",
+        "elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 295.15 meters",
+        "The value for missing source data that cannot be computed or is outside of the sources availability range: -999",
+        "parameter(s):",
+        "T2M             MERRA-2 Temperature at 2 Meters (C)",
+        "PRECTOTCORR     MERRA-2 Precipitation Corrected (mm/day)"
+      ],
+      "days": 16071,
+      "missing_values": 0,
+      "suspect_rows": 0,
+      "mean_annual_rain_mm": 290.8,
+      "mean_temp_c": 19.54
+    },
+    {
+      "grid_id": "cell_32.00N_8.125W",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-8.125&latitude=32.0&start=19810101&end=20241231&format=CSV&time-standard=LST",
+      "bytes": 321398,
+      "sha256": "b50cbcfb96cf06ca61c682e12e5612713a627e2bc4898dc2f21388970cecabbd",
+      "header": [
+        "NASA/POWER Source Native Resolution Daily Data",
+        "Dates (month/day/year): 01/01/1981 through 12/31/2024 in LST",
+        "Location: latitude  32.0   longitude -8.125",
+        "elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 442.1 meters",
+        "The value for missing source data that cannot be computed or is outside of the sources availability range: -999",
+        "parameter(s):",
+        "T2M             MERRA-2 Temperature at 2 Meters (C)",
+        "PRECTOTCORR     MERRA-2 Precipitation Corrected (mm/day)"
+      ],
+      "days": 16071,
+      "missing_values": 0,
+      "suspect_rows": 0,
+      "mean_annual_rain_mm": 300.5,
+      "mean_temp_c": 19.65
+    },
+    {
+      "grid_id": "cell_31.50N_9.375W",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-9.375&latitude=31.5&start=19810101&end=20241231&format=CSV&time-standard=LST",
+      "bytes": 322761,
+      "sha256": "826ca450defc386738df4490272f6f1cf86346939836bb61e3bd95f41b6b87b2",
+      "header": [
+        "NASA/POWER Source Native Resolution Daily Data",
+        "Dates (month/day/year): 01/01/1981 through 12/31/2024 in LST",
+        "Location: latitude  31.5   longitude -9.375",
+        "elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 422.59 meters",
+        "The value for missing source data that cannot be computed or is outside of the sources availability range: -999",
+        "parameter(s):",
+        "T2M             MERRA-2 Temperature at 2 Meters (C)",
+        "PRECTOTCORR     MERRA-2 Precipitation Corrected (mm/day)"
+      ],
+      "days": 16071,
+      "missing_values": 0,
+      "suspect_rows": 0,
+      "mean_annual_rain_mm": 286.5,
+      "mean_temp_c": 18.62
+    },
+    {
+      "grid_id": "cell_31.50N_8.750W",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-8.75&latitude=31.5&start=19810101&end=20241231&format=CSV&time-standard=LST",
+      "bytes": 320845,
+      "sha256": "1783427c2e4e038cc083d44879da2e37396526f4af5b8d36adc6eed705d6e7fd",
+      "header": [
+        "NASA/POWER Source Native Resolution Daily Data",
+        "Dates (month/day/year): 01/01/1981 through 12/31/2024 in LST",
+        "Location: latitude  31.5   longitude -8.75",
+        "elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 610.79 meters",
+        "The value for missing source data that cannot be computed or is outside of the sources availability range: -999",
+        "parameter(s):",
+        "T2M             MERRA-2 Temperature at 2 Meters (C)",
+        "PRECTOTCORR     MERRA-2 Precipitation Corrected (mm/day)"
+      ],
+      "days": 16071,
+      "missing_values": 0,
+      "suspect_rows": 0,
+      "mean_annual_rain_mm": 291.9,
+      "mean_temp_c": 19.07
+    },
+    {
+      "grid_id": "cell_31.50N_8.125W",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-8.125&latitude=31.5&start=19810101&end=20241231&format=CSV&time-standard=LST",
+      "bytes": 320218,
+      "sha256": "e0ca4cf9c65529df9b79e9990678abe10e53b1932d212757cd4162e02b14d7ad",
+      "header": [
+        "NASA/POWER Source Native Resolution Daily Data",
+        "Dates (month/day/year): 01/01/1981 through 12/31/2024 in LST",
+        "Location: latitude  31.5   longitude -8.125",
+        "elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 836.94 meters",
+        "The value for missing source data that cannot be computed or is outside of the sources availability range: -999",
+        "parameter(s):",
+        "T2M             MERRA-2 Temperature at 2 Meters (C)",
+        "PRECTOTCORR     MERRA-2 Precipitation Corrected (mm/day)"
+      ],
+      "days": 16071,
+      "missing_values": 0,
+      "suspect_rows": 0,
+      "mean_annual_rain_mm": 279.9,
+      "mean_temp_c": 18.73
+    },
+    {
+      "grid_id": "cell_31.50N_7.500W",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-7.5&latitude=31.5&start=19810101&end=20241231&format=CSV&time-standard=LST",
+      "bytes": 318290,
+      "sha256": "22cc5836a8b73a1e90053c2a7989d74b02d97233625f5e8cd8b843a0119e3806",
+      "header": [
+        "NASA/POWER Source Native Resolution Daily Data",
+        "Dates (month/day/year): 01/01/1981 through 12/31/2024 in LST",
+        "Location: latitude  31.5   longitude -7.5",
+        "elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 1383.59 meters",
+        "The value for missing source data that cannot be computed or is outside of the sources availability range: -999",
+        "parameter(s):",
+        "T2M             MERRA-2 Temperature at 2 Meters (C)",
+        "PRECTOTCORR     MERRA-2 Precipitation Corrected (mm/day)"
+      ],
+      "days": 16071,
+      "missing_values": 0,
+      "suspect_rows": 0,
+      "mean_annual_rain_mm": 286.2,
+      "mean_temp_c": 15.92
+    },
+    {
+      "grid_id": "cell_31.00N_8.750W",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-8.75&latitude=31.0&start=19810101&end=20241231&format=CSV&time-standard=LST",
+      "bytes": 317693,
+      "sha256": "8cd7080e8bb9d4c6e7b6c20dd5795bae7ef9e577f0dad7a30ad075562d8296c6",
+      "header": [
+        "NASA/POWER Source Native Resolution Daily Data",
+        "Dates (month/day/year): 01/01/1981 through 12/31/2024 in LST",
+        "Location: latitude  31.0   longitude -8.75",
+        "elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 1366.13 meters",
+        "The value for missing source data that cannot be computed or is outside of the sources availability range: -999",
+        "parameter(s):",
+        "T2M             MERRA-2 Temperature at 2 Meters (C)",
+        "PRECTOTCORR     MERRA-2 Precipitation Corrected (mm/day)"
+      ],
+      "days": 16071,
+      "missing_values": 0,
+      "suspect_rows": 0,
+      "mean_annual_rain_mm": 336.7,
+      "mean_temp_c": 15.82
+    },
+    {
+      "grid_id": "cell_31.00N_8.125W",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR&community=AG&longitude=-8.125&latitude=31.0&start=19810101&end=20241231&format=CSV&time-standard=LST",
+      "bytes": 317161,
+      "sha256": "c4a4022de36e09da28ea7e86c55d87036ecbc71d6146a2ae40fc7909eb9884c6",
+      "header": [
+        "NASA/POWER Source Native Resolution Daily Data",
+        "Dates (month/day/year): 01/01/1981 through 12/31/2024 in LST",
+        "Location: latitude  31.0   longitude -8.125",
+        "elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 1528.71 meters",
+        "The value for missing source data that cannot be computed or is outside of the sources availability range: -999",
+        "parameter(s):",
+        "T2M             MERRA-2 Temperature at 2 Meters (C)",
+        "PRECTOTCORR     MERRA-2 Precipitation Corrected (mm/day)"
+      ],
+      "days": 16071,
+      "missing_values": 0,
+      "suspect_rows": 0,
+      "mean_annual_rain_mm": 333.8,
+      "mean_temp_c": 15.48
+    }
+  ],
+  "identical_rain_series": [],
+  "rows": 144639,
+  "prepared_sha256": "caa1a5af007c42114f27ba2503e746f31ffdfda2173388c33aad2b90ba1942d4",
+  "mvp_comparison": {
+    "grid_id": "cell_31.50N_8.125W",
+    "mvp_point_lon_lat": [
+      -8.0,
+      31.6
+    ],
+    "days": 16071,
+    "max_abs_diff_rain_mm": 0.0,
+    "max_abs_diff_temp_c": 0.0
+  },
+  "generated_utc": "2026-12-25T20:22:06.874081+00:00"
+}

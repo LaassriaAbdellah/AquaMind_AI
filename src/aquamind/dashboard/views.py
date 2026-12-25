@@ -6,8 +6,10 @@ import streamlit as st
 from aquamind.dashboard import data as dashboard_data
 from aquamind.dashboard import figures
 from aquamind.dashboard.scenario_view import scenario_view
+from aquamind.dashboard.zones_view import zones_view
 
-PAGES = ["Vue d'ensemble", "Sécheresse", "Barrages", "Qualité, carte et export", "Scénarios d'allocation"]
+PAGES = ["Vue d'ensemble", "Sécheresse", "Barrages", "Qualité, carte et export", "Scénarios d'allocation",
+         "Mailles du bassin"]
 BADGES = {
     "observation": ":blue-badge[OBSERVATION]",
     "index": ":violet-badge[INDICE CALCULÉ]",
@@ -236,6 +238,9 @@ def main() -> None:
         page = st.radio("Écran", PAGES, key="page")
     if page == PAGES[4]:  # hypothetical inputs only: no prepared table is read
         scenario_view()
+        return
+    if page == PAGES[5]:  # V1: its own versioned files, independent of the MVP tables
+        zones_view()
         return
     try:
         bundle = _load()

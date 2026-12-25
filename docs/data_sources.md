@@ -15,3 +15,13 @@ The future acquisition/copy step M01-01 must preserve provenance and licenses an
 ## Current state (M06)
 
 The statements above about what was not yet delivered describe M00. To rebuild, place the nine files listed in `input_inventory.json` in `inputs/` and run `scripts/rebuild_all.py`.
+
+
+## HydroBASINS v1c (V07-01, 25/12/2026)
+
+Africa level 7, www.hydrosheds.org. Lehner, B. and Grill, G. (2013), Hydrological Processes 27(15). Free for non-commercial and commercial use under the HydroSHEDS License Agreement, which restricts redistribution: the archive and basin geometry stay local.
+
+
+## NASA POWER, 9 grid cells (V07-02, 25/12/2026)
+
+Daily point API, community AG, LST; URLs and checksums in docs/v07_02_manifest.json. Attribution: NASA Langley Research Center POWER Project.

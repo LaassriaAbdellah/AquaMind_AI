@@ -313,3 +313,23 @@ Preuves : `docs/m05_checks.md`, `tests/test_solver.py`, `tests/test_scenario_app
 **Qu'est-ce qui n'est pas vérifié ?** Les tests qui ont besoin des données, absentes du dépôt, et la reconstruction complète. Linux n'est pas testé.
 
 **Pourquoi Ruff avec peu de règles ?** Les règles d'erreur détectent les vrais défauts. Des réécritures de style auraient modifié des fichiers couverts par des empreintes.
+
+
+## V07-01 — Mailles du bassin
+
+- HydroBASINS donne les limites ; pyshp les lit sans la pile cartographique GDAL (alternative : GeoPandas, plus lourde).
+- **Pourquoi 9 points ?** La grille météo fait 0,5° × 0,625° : davantage de points dans une maille répéteraient la même valeur.
+- **Limite :** chaque maille moyenne environ 3 300 km², relief compris.
+
+
+## V07-02 — Séries des 9 mailles
+
+- **Comment vérifier l'alignement de la grille ?** La maille contenant Marrakech redonne exactement les valeurs du fichier d'origine.
+- **9 mailles = 9 fois plus de données pour le modèle ?** Non : les mailles voisines sont très liées, l'information indépendante augmente peu.
+
+
+## V07-03 — Validation spatiale
+
+- **Maille exclue :** le modèle apprend sur 8 mailles et prédit la 9e.
+- **Résultat à savoir dire :** Ridge a une erreur moyenne plus faible, mais la persistance détecte plus de mois secs (44 contre 24 sur 90).
+- **Pourquoi ce n'est pas un test indépendant ?** La période 2022–2024 était déjà vue et les mailles voisines se ressemblent.

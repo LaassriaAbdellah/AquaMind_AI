@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | Aucune — MVP validé ; V1 non autorisée |
+| Phase active | Aucune — V07 validée le 25/12/2026 ; phase suivante non autorisée |
 | Tâche active | Aucune |
 | MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
-| V1 — tâches validées | 0 / 19 (0 %) |
+| V1 — tâches validées | 4 / 19 (21 %) |
 | Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
 | Dernière vérification du code | 22/12/2026 : reconstruction complète sur installation vierge, 16 étapes PASS, 110 tests réussis ; cinq écrans capturés hors réseau externe |
-| Dernière publication | M06 sur master, 09a2ec4652d23dccc428cfc4a3094908140f0fff ; HEAD et référence locale origin/master concordants, distant non interrogé |
-| Prochaine action | Préparation de la soutenance ; V07-01 seulement après autorisation explicite |
+| Dernière publication | Qualité du dépôt sur master, 13ed769307b14b8b8bca6d66ce6a388794d1d365 ; test GitHub Actions n° 1 réussi (capture fournie par l'utilisateur) |
+| Prochaine action | Confirmer commit et push de V07 ; puis choisir et autoriser la phase suivante |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -39,7 +39,7 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | M04 | Dashboard de suivi et prévision | GO | M01, M02, M03 | 4/4 tâches ; docs/m04_checks.md ; clôture et publication confirmées par l'utilisateur le 22/12/2026 |
 | M05 | Simulateur d'allocation | GO | M01 (contrats), M04 (intégration) | 4/4 tâches ; docs/m05_checks.md ; publication confirmée par l'utilisateur le 22/12/2026 |
 | M06 | Recette et livraison du MVP | GO | M00–M05 | 4/4 tâches ; docs/m06_checks.md ; validé par l'utilisateur le 22/12/2026 |
-| V07 | Extension spatiale et acquisition multi-maille | NON_ATTEINT | M06 | — |
+| V07 | Extension spatiale et acquisition multi-maille | GO | M06 | 4/4 tâches ; docs/v07_04_checks.md ; validée par l'utilisateur le 25/12/2026 |
 | V08 | Télédétection et besoins agricoles | NON_ATTEINT | M06, V07 (géométries), accès données | — |
 | V09 | API, persistance et industrialisation | NON_ATTEINT | M06 ; V07/V08 pour leurs endpoints facultatifs | — |
 | V10 | Assistant IA et RAG documentaire | NON_ATTEINT | M06, V09, accès LLM si nécessaire | — |
@@ -116,10 +116,10 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | ID | Tâche | État | Preuve (chemin / commande / résultat) | Date |
 |---|---|---|---|---|
-| V07-01 | Choisir emprise et mailles | A_FAIRE | — | — |
-| V07-02 | Acquérir séries climatiques | A_FAIRE | — | — |
-| V07-03 | Élargir modèle et validation | A_FAIRE | — | — |
-| V07-04 | Intégrer cartes multi-zones | A_FAIRE | — | — |
+| V07-01 | Choisir emprise et mailles | VALIDE | docs/v07_01_checks.md ; configs/grid_zones.geojson ; 9 mailles ; 113 tests réussis | 25/12/2026 |
+| V07-02 | Acquérir séries climatiques | VALIDE | docs/v07_02_checks.md ; docs/v07_02_manifest.json ; 9 mailles × 16 071 jours ; 116 tests réussis | 25/12/2026 |
+| V07-03 | Élargir modèle et validation | VALIDE | docs/v07_03_checks.md ; docs/v07_03_results.json ; 9 mailles, maille exclue testée ; 118 tests réussis | 25/12/2026 |
+| V07-04 | Intégrer cartes multi-zones | VALIDE | docs/v07_04_checks.md ; tests/test_zones_view.py ; 121 tests ; contrôle visuel | 25/12/2026 |
 
 ### V08 — Télédétection et besoins agricoles
 
@@ -216,6 +216,8 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 | 22/12/2026 | Reconstruction : restaurer trois horodatages après vérification exacte, sans modifier le code gelé | Les horodatages inclus dans les empreintes empêchaient toute reconstruction ; changer la recette aurait modifié rétroactivement les versions. |
 | 22/12/2026 | README réécrit en anglais ; ancien contenu conservé dans docs/development_log.md | Documentation finale lisible par un tiers. |
 | 24/12/2026 | Amélioration post-MVP : GitHub Actions, Ruff et rangement des notes de publication | Demande de rendre le projet plus professionnel puis « Oui, commence ». Hors roadmap : compteurs inchangés. Ruff est un outil de développement seul (requirements-dev.txt), limité aux règles d'erreur pour ne pas réécrire le code figé. |
+| 24/12/2026 | Choix d'une licence reporté | « passer cet etape » ; aucune licence accordée pour l'instant. |
+| 24/12/2026 | Docker reporté | « evité docker maintenant » ; fichiers conservés localement, non testés, non commités. |
 
 ## Journal de sessions (append-only)
 
@@ -532,3 +534,41 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 - Non vérifié : exécution réelle sur GitHub (au premier push) ; Linux.
 - Avancement inchangé : MVP 28/28, V1 0/19. Aucun commit ni push exécuté.
 - Prochaine action exacte : commit et push par l'utilisateur, puis contrôle du résultat de GitHub Actions.
+
+### Entrée 026 — 24/12/2026 — publication et premier test GitHub réussi
+- Commit 13ed769307b14b8b8bca6d66ce6a388794d1d365 publié par l'utilisateur ; sa capture de l'onglet Actions montre le workflow « tests » n° 1 réussi sur master. HEAD local concordant, lu sans mutation.
+- Aucun test local relancé. Restent facultatifs : licence, démo animée, Docker, puis V07 sur autorisation.
+
+### Entrée 027 — 24/12/2026 — Docker demandé, BLOQUE
+- Créés, NON_TESTE : Dockerfile, .dockerignore, compose.yaml (données montées en lecture seule, jamais copiées dans l'image ; port publié sur localhost).
+- `docker compose build` : échec à l'installation des dépendances, « read-only file system » ; disque C: à 0 Go libre.
+- Deux environnements d'essai de l'agent supprimés du dossier temporaire ; environ 1,4 Go libre ensuite. Aucune image ou donnée Docker de l'utilisateur supprimée.
+- Prochaine action : libérer au moins 5 Go sur C:, puis construire et tester l'image. Aucun commit de ces fichiers avant ce test.
+
+### Entrée 028 — 25/12/2026 — autorisation V1, début de V07-01
+- « alors fait V1 » : V1 autorisée ; chaque phase garde son point d'arrêt et sa validation. Aucun accès payant ni LLM autorisé par cette demande.
+- Vérifié sans téléchargement : hybas_af_lev07_v1c.zip (HydroSHEDS) disponible, 30 225 548 octets. Les deux autres adresses essayées n'ont pas répondu.
+- Prochaine action : accord de l'utilisateur pour ce téléchargement et l'ajout de la bibliothèque pyshp, puis V07-01.
+
+
+### Entrée 029 — 25/12/2026 — V07-01
+- Accord « Oui, télécharge » : archive HydroBASINS niveau 7 téléchargée et pyshp installé (requirements-geo.txt, séparé pour ne pas modifier les fichiers gelés).
+- Bassin 1070029350 : 9 sous-bassins, 20 344 km² ; 9 mailles retenues, environ 94 % de la surface. Détail et limites : docs/v07_01_checks.md.
+- ruff sans alerte, 113 tests, verify_project et verify_spi_release PASS. MVP 28/28, V1 1/19. Jalon V07 NON_ATTEINT.
+- Prochaine action : accord pour le téléchargement NASA POWER, puis V07-02.
+
+### Entrée 030 — 25/12/2026 — V07-02
+- Accord « Oui, télécharge » : 9 séries NASA POWER (environ 2,8 Mo), 1981–2024.
+- Aucun jour ni valeur manquant ; la maille du point MVP reproduit exactement le fichier d'origine. Détail : docs/v07_02_checks.md.
+- ruff sans alerte, 116 tests. MVP 28/28, V1 2/19. Jalon V07 NON_ATTEINT.
+- Prochaine action : V07-03.
+
+### Entrée 031 — 25/12/2026 — V07-03, V07-04 et point d'arrêt V07
+- V07-03 : SPI par maille et modèle du MVP sans réglage ; maille de Marrakech reproduite (MAE 0,645). Ridge : erreur plus faible ; persistance : plus de mois secs détectés (44 contre 24 sur 90, maille exclue). Détail : docs/v07_03_checks.md.
+- V07-04 : écran « Mailles du bassin », contrôlé à l'écran. ruff sans alerte, 121 tests.
+- Non relancé : scripts/rebuild_all.py (il ne reconstruit pas encore les fichiers V07).
+- MVP 28/28, V1 4/19. Jalon V07 GO technique ; aucun commit ni push.
+- Prochaine action : validation utilisateur et publication ; phase suivante sur autorisation.
+
+### Entrée 032 — 25/12/2026 — V07 validée
+- « Je valide V07 ». Publication non encore confirmée. Aucune phase suivante autorisée.

@@ -1,0 +1,9 @@
+{
+  "protocol_id": "v07-03-spatial-v1",
+  "fixed_on": "2026-12-25",
+  "model": "ridge alpha=1, the ten MVP features, no tuning on any score",
+  "settings": ["local_train", "leave_one_cell_out", "mvp_cell_model"],
+  "baselines": ["persistence", "monthly_train_climatology"],
+  "evaluation_split": "test",
+  "status": "spatial consistency check: 2022-2024 was already exposed by the MVP and neighbouring cells are strongly related, so this is not an independent test"
+}

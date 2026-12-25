@@ -1,0 +1,345 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "crs": "WGS 84 longitude/latitude",
+    "basin_source": "HydroBASINS v1c level 7 (Lehner and Grill 2013), www.hydrosheds.org",
+    "basin_archive_sha256": "85acb0f806c3f4812c2f7aeb04e6cf77a143d0b2b214c5f4765abb2fa4781d93",
+    "rule": "cells with at least 25% of sampled area inside the basin",
+    "status": "selected cells; no climate data acquired yet"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -9.6875,
+              31.75
+            ],
+            [
+              -9.0625,
+              31.75
+            ],
+            [
+              -9.0625,
+              32.25
+            ],
+            [
+              -9.6875,
+              32.25
+            ],
+            [
+              -9.6875,
+              31.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "grid_id": "cell_32.00N_9.375W",
+        "centre_lon": -9.375,
+        "centre_lat": 32.0,
+        "basin_share": 0.312,
+        "contains_mvp_point": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -9.0625,
+              31.75
+            ],
+            [
+              -8.4375,
+              31.75
+            ],
+            [
+              -8.4375,
+              32.25
+            ],
+            [
+              -9.0625,
+              32.25
+            ],
+            [
+              -9.0625,
+              31.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "grid_id": "cell_32.00N_8.750W",
+        "centre_lon": -8.75,
+        "centre_lat": 32.0,
+        "basin_share": 0.69,
+        "contains_mvp_point": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -8.4375,
+              31.75
+            ],
+            [
+              -7.8125,
+              31.75
+            ],
+            [
+              -7.8125,
+              32.25
+            ],
+            [
+              -8.4375,
+              32.25
+            ],
+            [
+              -8.4375,
+              31.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "grid_id": "cell_32.00N_8.125W",
+        "centre_lon": -8.125,
+        "centre_lat": 32.0,
+        "basin_share": 0.455,
+        "contains_mvp_point": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -9.6875,
+              31.25
+            ],
+            [
+              -9.0625,
+              31.25
+            ],
+            [
+              -9.0625,
+              31.75
+            ],
+            [
+              -9.6875,
+              31.75
+            ],
+            [
+              -9.6875,
+              31.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "grid_id": "cell_31.50N_9.375W",
+        "centre_lon": -9.375,
+        "centre_lat": 31.5,
+        "basin_share": 0.335,
+        "contains_mvp_point": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -9.0625,
+              31.25
+            ],
+            [
+              -8.4375,
+              31.25
+            ],
+            [
+              -8.4375,
+              31.75
+            ],
+            [
+              -9.0625,
+              31.75
+            ],
+            [
+              -9.0625,
+              31.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "grid_id": "cell_31.50N_8.750W",
+        "centre_lon": -8.75,
+        "centre_lat": 31.5,
+        "basin_share": 1.0,
+        "contains_mvp_point": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -8.4375,
+              31.25
+            ],
+            [
+              -7.8125,
+              31.25
+            ],
+            [
+              -7.8125,
+              31.75
+            ],
+            [
+              -8.4375,
+              31.75
+            ],
+            [
+              -8.4375,
+              31.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "grid_id": "cell_31.50N_8.125W",
+        "centre_lon": -8.125,
+        "centre_lat": 31.5,
+        "basin_share": 1.0,
+        "contains_mvp_point": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -7.8125,
+              31.25
+            ],
+            [
+              -7.1875,
+              31.25
+            ],
+            [
+              -7.1875,
+              31.75
+            ],
+            [
+              -7.8125,
+              31.75
+            ],
+            [
+              -7.8125,
+              31.25
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "grid_id": "cell_31.50N_7.500W",
+        "centre_lon": -7.5,
+        "centre_lat": 31.5,
+        "basin_share": 0.82,
+        "contains_mvp_point": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -9.0625,
+              30.75
+            ],
+            [
+              -8.4375,
+              30.75
+            ],
+            [
+              -8.4375,
+              31.25
+            ],
+            [
+              -9.0625,
+              31.25
+            ],
+            [
+              -9.0625,
+              30.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "grid_id": "cell_31.00N_8.750W",
+        "centre_lon": -8.75,
+        "centre_lat": 31.0,
+        "basin_share": 0.598,
+        "contains_mvp_point": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -8.4375,
+              30.75
+            ],
+            [
+              -7.8125,
+              30.75
+            ],
+            [
+              -7.8125,
+              31.25
+            ],
+            [
+              -8.4375,
+              31.25
+            ],
+            [
+              -8.4375,
+              30.75
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "grid_id": "cell_31.00N_8.125W",
+        "centre_lon": -8.125,
+        "centre_lat": 31.0,
+        "basin_share": 0.618,
+        "contains_mvp_point": false
+      }
+    }
+  ]
+}

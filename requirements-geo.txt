@@ -1,0 +1,2 @@
+# Optional: needed only to rebuild the V07 zones from HydroBASINS.
+pyshp==3.2.0

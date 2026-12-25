@@ -15,6 +15,7 @@ Decision-support prototype on water for the Tensift basin, Morocco. It monitors 
 | Barrages | Five dams, August–November 2026 | Observation |
 | Qualité, carte et export | Quality flags, the single weather point, sourced CSV exports | — |
 | Scénarios d'allocation | Proportional reference against weighted optimum, CSV/JSON export | **SCÉNARIO FICTIF** |
+| Mailles du bassin (V1) | SPI-3 on 9 weather cells, map, export, spatial test | Calculated index, retrospective prediction |
 
 The interface is in French. See the [user guide](docs/user_guide.md).
 
@@ -50,6 +51,19 @@ Then open http://localhost:8501.
 **Data are not in this repository.** Before `rebuild_all.py`, copy the project data pack into `inputs/`. File names, sizes and SHA-256 are listed in [the input inventory](docs/input_inventory.json), sources in [data sources](docs/data_sources.md). A new download from the providers may differ and will then be refused. Without the data, only the scenario screen and part of the tests work.
 
 `rebuild_all.py` recreates every local table and report from `inputs/`, checks them against the recorded release and runs the tests. It took about 90 s after a 2.5 min installation on the development machine.
+
+## Basin cells (V1, optional)
+
+Rebuilding the 9-cell data needs a network download and is not part of `rebuild_all.py`. Put the HydroBASINS archive in `data/external/hydrobasins/` (see [data sources](docs/data_sources.md)), then:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-geo.txt
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.geospatial.zones
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.geospatial.climate --download
+.\.venv\Scripts\python.exe -X utf8 -m aquamind.geospatial.spatial
+```
+
+The zones step expects the archive to be extracted in the same folder. On held-out cells Ridge has a lower mean error than persistence but detects fewer dry months ([details](docs/v07_03_checks.md)).
 
 ## Development
 

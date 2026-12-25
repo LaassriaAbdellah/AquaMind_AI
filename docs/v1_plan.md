@@ -1,6 +1,6 @@
 # After the MVP — V1 plan and limits
 
-Nothing below is built. 0 of 19 V1 tasks are validated. Criteria are in [ROADMAP](../ROADMAP.md).
+V07 is built (4 of 19 V1 tasks); the other phases are not. Criteria are in [ROADMAP](../ROADMAP.md).
 
 | Order | Phase | Value | Needed before starting |
 |---|---|---|---|
@@ -17,4 +17,4 @@ Proposed order differs from the numbering only by placing V09 before V08, which 
 - Drought recall 2 of 8: any improvement needs a new protocol and an untouched test period; the 2022–2024 test is already exposed.
 - Reservoir forecasting stays out of scope until multi-year stocks, inflows and releases are obtained.
 - Rebuild depends on restoring three recorded timestamps. A next release should exclude generation times from fingerprints.
-- Project licence not chosen; no continuous integration; only Windows tested.
+- Project licence not chosen; only Windows tested.
