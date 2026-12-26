@@ -92,6 +92,10 @@ Local deployment, variables, backup and limits: [local deployment](docs/local_de
 
 Fixed rules and four read-only tools, no language model: `pip install -r requirements-agent.txt`, then the Assistant screen. Results and limits: [V10](docs/v10_checks.md).
 
+## Satellite and crop need (V1, optional)
+
+Two Sentinel-2 dates over one reservoir and a FAO-56 calculator on typed hypotheses. Method, commands and limits: [V08](docs/v08_checks.md).
+
 ## Development
 
 ```powershell

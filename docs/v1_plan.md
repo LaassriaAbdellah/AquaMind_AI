@@ -1,6 +1,6 @@
 # After the MVP — V1 plan and limits
 
-V07, V09 and V10 are built (12 of 19 V1 tasks); V08 and V11 are not. Criteria are in [ROADMAP](../ROADMAP.md).
+V07 to V10 are built (16 of 19 V1 tasks); the V11 acceptance is not. Criteria are in [ROADMAP](../ROADMAP.md).
 
 | Order | Phase | Value | Needed before starting |
 |---|---|---|---|

@@ -25,3 +25,8 @@ Africa level 7, www.hydrosheds.org. Lehner, B. and Grill, G. (2013), Hydrologica
 ## NASA POWER, 9 grid cells (V07-02, 25/12/2026)
 
 Daily point API, community AG, LST; URLs and checksums in docs/v07_02_manifest.json. Attribution: NASA Langley Research Center POWER Project.
+
+
+## Sentinel-2 L2A clips (V08-01, 26/12/2026)
+
+Contains modified Copernicus Sentinel data 2026, obtained from Earth Search (Element 84) on AWS Open Data. Legal notice and checksums in docs/v08_01_manifest.json.

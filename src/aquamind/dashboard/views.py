@@ -9,11 +9,12 @@ from aquamind.dashboard import api_client
 from aquamind.dashboard import data as dashboard_data
 from aquamind.dashboard import figures
 from aquamind.dashboard.assistant_view import assistant_view
+from aquamind.dashboard.satellite_view import satellite_view
 from aquamind.dashboard.scenario_view import scenario_view
 from aquamind.dashboard.zones_view import zones_view
 
 PAGES = ["Vue d'ensemble", "Sécheresse", "Barrages", "Qualité, carte et export", "Scénarios d'allocation",
-         "Mailles du bassin", "Assistant"]
+         "Mailles du bassin", "Assistant", "Satellite et cultures"]
 BADGES = {
     "observation": ":blue-badge[OBSERVATION]",
     "index": ":violet-badge[INDICE CALCULÉ]",
@@ -253,6 +254,9 @@ def main() -> None:
         return
     if page == PAGES[6]:
         assistant_view()
+        return
+    if page == PAGES[7]:
+        satellite_view()
         return
     try:
         bundle = _load()

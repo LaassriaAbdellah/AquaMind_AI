@@ -1,0 +1,35 @@
+{
+  "kind": "satellite_estimate",
+  "area": "Lalla Takerkoust reservoir sector",
+  "min_valid_share": 0.7,
+  "scenes": [
+    {
+      "scene": "S2B_29RNQ_20260818_0_L2A",
+      "date": "2026-08-18",
+      "crs": "EPSG:32629",
+      "resolution_m": 10,
+      "valid_share": 1.0,
+      "usable": true,
+      "ndvi_median": 0.108,
+      "vegetated_share_ndvi_over_0_4": 0.0413,
+      "water_km2_ndwi": 4.0892,
+      "largest_water_body_km2_ndwi": 3.8606,
+      "water_km2_mndwi": 2.7903,
+      "largest_water_body_km2_mndwi": 2.0778
+    },
+    {
+      "scene": "S2B_29RNQ_20261116_0_L2A",
+      "date": "2026-11-16",
+      "crs": "EPSG:32629",
+      "resolution_m": 10,
+      "valid_share": 1.0,
+      "usable": true,
+      "ndvi_median": 0.144,
+      "vegetated_share_ndvi_over_0_4": 0.1028,
+      "water_km2_ndwi": 4.6252,
+      "largest_water_body_km2_ndwi": 4.2615,
+      "water_km2_mndwi": 4.5926,
+      "largest_water_body_km2_mndwi": 4.2252
+    }
+  ]
+}

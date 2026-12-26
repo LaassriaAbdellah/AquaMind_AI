@@ -1,0 +1,9 @@
+{
+  "area": "Lalla Takerkoust reservoir sector",
+  "bbox_lon_lat": [-8.20, 31.27, -8.08, 31.40],
+  "catalogue": "https://earth-search.aws.element84.com/v1",
+  "collection": "sentinel-2-l2a",
+  "scenes": ["S2B_29RNQ_20260818_0_L2A", "S2B_29RNQ_20261116_0_L2A"],
+  "bands": ["green", "red", "nir", "swir16", "scl"],
+  "min_valid_share": 0.70
+}

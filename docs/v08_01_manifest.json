@@ -1,0 +1,81 @@
+{
+  "area": "Lalla Takerkoust reservoir sector",
+  "bbox_lon_lat": [
+    -8.2,
+    31.27,
+    -8.08,
+    31.4
+  ],
+  "attribution": "Contains modified Copernicus Sentinel data 2026; COG distribution: Earth Search (Element 84) on AWS Open Data",
+  "licence_notice": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice",
+  "scenes": [
+    {
+      "scene": "S2B_29RNQ_20260818_0_L2A",
+      "datetime": "2026-08-18T11:22:35.623000Z",
+      "cloud_cover_scene_pct": 0.07157,
+      "processing_baseline": "05.12",
+      "boa_offset_applied": true,
+      "files": {
+        "green": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/8/S2B_29RNQ_20260818_0_L2A/B03.tif",
+          "bytes": 2608954,
+          "sha256": "0297c6ac19a82e5a97f2f8de748ed7c85dff03a9852f211078259928fb7c71fd"
+        },
+        "red": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/8/S2B_29RNQ_20260818_0_L2A/B04.tif",
+          "bytes": 2641702,
+          "sha256": "dc88ee06082be36518c977a0b22a554d878aa9037ba3d494b04622621ac7ddf6"
+        },
+        "nir": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/8/S2B_29RNQ_20260818_0_L2A/B08.tif",
+          "bytes": 2541133,
+          "sha256": "363e666753d89f4821b179a1084e34f6c80d5f0b72428a88514b08f5333bf453"
+        },
+        "swir16": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/8/S2B_29RNQ_20260818_0_L2A/B11.tif",
+          "bytes": 681110,
+          "sha256": "1ba4fa201c7c93c2bcf85e6315b4fd9b8e1f0b949f8c9b504b7b210d50c06daf"
+        },
+        "scl": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/8/S2B_29RNQ_20260818_0_L2A/SCL.tif",
+          "bytes": 10603,
+          "sha256": "5663d290aef26b5c7351854e22a6da23754bc672a625e71e0f807253b9569f75"
+        }
+      }
+    },
+    {
+      "scene": "S2B_29RNQ_20261116_0_L2A",
+      "datetime": "2026-11-16T11:22:44.712000Z",
+      "cloud_cover_scene_pct": 2.7e-05,
+      "processing_baseline": "05.13",
+      "boa_offset_applied": true,
+      "files": {
+        "green": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/11/S2B_29RNQ_20261116_0_L2A/B03.tif",
+          "bytes": 2639146,
+          "sha256": "e1bb051d4443f1208f855fbe47db35127e8a00f233ec80c0ca53ea2b4fac341c"
+        },
+        "red": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/11/S2B_29RNQ_20261116_0_L2A/B04.tif",
+          "bytes": 2730972,
+          "sha256": "ed665cce5d762f81bffba56997677127b9ad75b3e5857be9e70536d71b45b549"
+        },
+        "nir": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/11/S2B_29RNQ_20261116_0_L2A/B08.tif",
+          "bytes": 2640642,
+          "sha256": "4577b8f2ab9f860e19e118e83752132483eb6263663530fbffd3991bc8744ec6"
+        },
+        "swir16": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/11/S2B_29RNQ_20261116_0_L2A/B11.tif",
+          "bytes": 693294,
+          "sha256": "75a56538437b5804a48a96505196f9d1c6549cc4d3376b23d0b475d0ffe2fe89"
+        },
+        "scl": {
+          "source_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/NQ/2026/11/S2B_29RNQ_20261116_0_L2A/SCL.tif",
+          "bytes": 17097,
+          "sha256": "aa0b8fc0fcc85fe4d69e69c2a85347a5d81f3884efd06979faa51f7f2cd4c4ee"
+        }
+      }
+    }
+  ]
+}

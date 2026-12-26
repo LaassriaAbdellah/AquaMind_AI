@@ -371,3 +371,10 @@ Preuves : `docs/m05_checks.md`, `tests/test_solver.py`, `tests/test_scenario_app
 
 - **Est-ce une IA générative ?** Non : des règles choisissent un outil, LangGraph enchaîne les étapes.
 - **Que veut dire 14/15 ?** Bon choix d'outil ou bonne abstention, pas la qualité du texte trouvé.
+
+
+## V08 — Télédétection
+
+- **NDVI, NDWI, MNDWI :** rapports entre deux bandes pour la végétation et l'eau.
+- **Pourquoi pas de volume à partir de la surface ?** Il faudrait la courbe hauteur-surface-volume du barrage.
+- **Résultat à expliquer :** NDWI et MNDWI divergent en août ; la mesure dépend de la méthode.

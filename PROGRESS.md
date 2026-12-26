@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | V10 terminée techniquement ; validation utilisateur attendue |
+| Phase active | V08 terminée techniquement ; validation utilisateur attendue |
 | Tâche active | Aucune |
 | MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
-| V1 — tâches validées | 12 / 19 (63 %) |
+| V1 — tâches validées | 16 / 19 (84 %) |
 | Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
 | Dernière vérification du code | 22/12/2026 : reconstruction complète sur installation vierge, 16 étapes PASS, 110 tests réussis ; cinq écrans capturés hors réseau externe |
 | Dernière publication | Qualité du dépôt sur master, 13ed769307b14b8b8bca6d66ce6a388794d1d365 ; test GitHub Actions n° 1 réussi (capture fournie par l'utilisateur) |
-| Prochaine action | Validation de V10, commit et push ; V08 sur autorisation |
+| Prochaine action | Validation de V08, commit et push ; V11 sur autorisation |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -40,9 +40,9 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | M05 | Simulateur d'allocation | GO | M01 (contrats), M04 (intégration) | 4/4 tâches ; docs/m05_checks.md ; publication confirmée par l'utilisateur le 22/12/2026 |
 | M06 | Recette et livraison du MVP | GO | M00–M05 | 4/4 tâches ; docs/m06_checks.md ; validé par l'utilisateur le 22/12/2026 |
 | V07 | Extension spatiale et acquisition multi-maille | GO | M06 | 4/4 tâches ; docs/v07_04_checks.md ; validée par l'utilisateur le 25/12/2026 |
-| V08 | Télédétection et besoins agricoles | NON_ATTEINT | M06, V07 (géométries), accès données | — |
+| V08 | Télédétection et besoins agricoles | GO | M06, V07 (géométries), accès données | 4/4 tâches ; docs/v08_checks.md ; validation utilisateur attendue |
 | V09 | API, persistance et industrialisation | GO | M06 ; V07/V08 pour leurs endpoints facultatifs | 4/4 tâches ; docs/v09_04_checks.md ; validée par l'utilisateur le 26/12/2026 |
-| V10 | Assistant IA et RAG documentaire | GO | M06, V09, accès LLM si nécessaire | 4/4 tâches ; docs/v10_checks.md ; sans LLM ; validation utilisateur attendue |
+| V10 | Assistant IA et RAG documentaire | GO | M06, V09, accès LLM si nécessaire | 4/4 tâches ; docs/v10_checks.md ; sans LLM ; validée par l'utilisateur le 26/12/2026 |
 | V11 | Recette complète V1 | NON_ATTEINT | V07–V10 | — |
 
 ## Registre des tâches
@@ -125,10 +125,10 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | ID | Tâche | État | Preuve (chemin / commande / résultat) | Date |
 |---|---|---|---|---|
-| V08-01 | Acquérir les rasters | A_FAIRE | — | — |
-| V08-02 | Calculer indices et surface d'eau | A_FAIRE | — | — |
-| V08-03 | Estimer besoin agricole | A_FAIRE | — | — |
-| V08-04 | Intégrer la vue télédétection | A_FAIRE | — | — |
+| V08-01 | Acquérir les rasters | VALIDE | docs/v08_checks.md ; docs/v08_01_manifest.json ; 2 scènes réelles lues et affichées | 26/12/2026 |
+| V08-02 | Calculer indices et surface d'eau | VALIDE | docs/v08_02_results.json ; tests CRS, masque, unités ; réserve : écart NDWI/MNDWI, sans JRC | 26/12/2026 |
+| V08-03 | Estimer besoin agricole | VALIDE | tests/test_imagery.py ; calcul vérifié, hypothèses saisies | 26/12/2026 |
+| V08-04 | Intégrer la vue télédétection | VALIDE | docs/v08_checks.md ; test d'écran et contrôle visuel | 26/12/2026 |
 
 ### V09 — API, persistance et industrialisation
 
@@ -616,3 +616,14 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 - Accord « Oui, télécharge » : guide OMM (519 165 octets) et LangGraph. Assistant déterministe, écran et POST /api/v1/chat.
 - Évaluation 14/15 sur le choix d'outil et l'abstention ; pertinence des passages limitée. Aucune validation d'un LLM.
 - 169 tests, 5 ignorés (base arrêtée). MVP 28/28, V1 12/19. Jalon V10 GO technique avec réserves.
+
+### Entrée 043 — 26/12/2026 — V10 validée
+- « Je valide V10 ». V08 non autorisée.
+
+### Entrée 044 — 26/12/2026 — début de V08
+- « commencer V08 ». Catalogue public Earth Search (AWS Open Data) interrogé sans compte : 13 scènes à moins de 10 % de nuages, août–novembre 2026, secteur Lalla Takerkoust (emprise à vérifier sur image). Rien téléchargé.
+
+### Entrée 045 — 26/12/2026 — V08 et point d'arrêt
+- Accord « Oui, télécharge » : rasterio et deux extraits Sentinel-2. Avant cet accord, un `pip install --dry-run` avait déjà téléchargé rasterio dans le cache pip (signalé à l'utilisateur).
+- Indices, surfaces d'eau, calculateur FAO-56 et écran. Réserves : écart NDWI/MNDWI en août, pas de référence JRC ni de terrain.
+- MVP 28/28, V1 16/19. Jalon V08 GO technique avec réserves.
