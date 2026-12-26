@@ -1,0 +1,39 @@
+{
+  "corpus_version": "v10-01-with-wmo",
+  "documents": [
+    {
+      "path": "docs/spi3_method.md",
+      "title": "SPI-3 method",
+      "date": "2026-12-18"
+    },
+    {
+      "path": "docs/model_card.md",
+      "title": "Model card",
+      "date": "2026-12-19"
+    },
+    {
+      "path": "docs/data_sources.md",
+      "title": "Data sources",
+      "date": "2026-12-25"
+    },
+    {
+      "path": "docs/user_guide.md",
+      "title": "User guide",
+      "date": "2026-12-22"
+    },
+    {
+      "path": "docs/v07_03_checks.md",
+      "title": "Spatial check of the model",
+      "date": "2026-12-25"
+    },
+    {
+      "path": "data/external/corpus/wmo_spi_pages.json",
+      "title": "WMO SPI User Guide (WMO-No. 1090)",
+      "date": "2012",
+      "optional": true,
+      "url": "https://www.droughtmanagement.info/literature/WMO_standardized_precipitation_index_user_guide_en_2012.pdf",
+      "pdf_sha256": "eb3c3edf12cbb0acaf5110f2e2e51ce9246e652b2708ea3698966c72c7a5b462"
+    }
+  ],
+  "rights": "project documents; the WMO guide stays local (© WMO 2012, short extracts allowed with the source cited)"
+}

@@ -28,6 +28,7 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m pip install -r requirements-api.txt
           python -m pip install -r requirements-db.txt
+          python -m pip install -r requirements-agent.txt
       - name: Check dependencies
         run: python -m pip check
       - name: Lint

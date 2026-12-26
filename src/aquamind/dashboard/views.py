@@ -8,11 +8,12 @@ import streamlit as st
 from aquamind.dashboard import api_client
 from aquamind.dashboard import data as dashboard_data
 from aquamind.dashboard import figures
+from aquamind.dashboard.assistant_view import assistant_view
 from aquamind.dashboard.scenario_view import scenario_view
 from aquamind.dashboard.zones_view import zones_view
 
 PAGES = ["Vue d'ensemble", "Sécheresse", "Barrages", "Qualité, carte et export", "Scénarios d'allocation",
-         "Mailles du bassin"]
+         "Mailles du bassin", "Assistant"]
 BADGES = {
     "observation": ":blue-badge[OBSERVATION]",
     "index": ":violet-badge[INDICE CALCULÉ]",
@@ -249,6 +250,9 @@ def main() -> None:
         return
     if page == PAGES[5]:  # V1: its own versioned files, independent of the MVP tables
         zones_view()
+        return
+    if page == PAGES[6]:
+        assistant_view()
         return
     try:
         bundle = _load()

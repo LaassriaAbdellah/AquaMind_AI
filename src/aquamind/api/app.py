@@ -225,6 +225,21 @@ def forecasts(limits=Depends(period), data=Depends(tables)):
             "items": records(dashboard_data.export_forecast(frame, data.sources))}
 
 
+class ChatIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: StrictStr = Field(min_length=1, max_length=500)
+
+
+@app.post("/api/v1/chat")
+def chat(payload: ChatIn):
+    """Assistant with fixed rules and tools; no language model."""
+    try:
+        from aquamind.agent.graph import ask
+    except ImportError as error:
+        raise HTTPException(503, "assistant not installed") from error
+    return ask(payload.question)
+
+
 @app.post("/api/v1/scenarios")
 def scenarios(payload: ScenarioIn):
     """Fictional allocation; nothing is stored."""

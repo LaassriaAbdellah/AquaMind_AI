@@ -88,6 +88,10 @@ Details: [V09-01](docs/v09_01_checks.md). To serve the API from the database and
 
 Local deployment, variables, backup and limits: [local deployment](docs/local_deployment.md).
 
+## Assistant (V1, optional)
+
+Fixed rules and four read-only tools, no language model: `pip install -r requirements-agent.txt`, then the Assistant screen. Results and limits: [V10](docs/v10_checks.md).
+
 ## Development
 
 ```powershell

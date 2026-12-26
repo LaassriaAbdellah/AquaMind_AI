@@ -359,3 +359,15 @@ Preuves : `docs/m05_checks.md`, `tests/test_solver.py`, `tests/test_scenario_app
 
 - **Qu'est-ce qui prouve une sauvegarde ?** Une restauration comparée table par table.
 - **L'API est-elle prête pour Internet ?** Non : pas de HTTPS ni de comptes utilisateurs.
+
+
+## V10-01/02 — Recherche et outils
+
+- **Pourquoi BM25 et pas des embeddings ?** Petit corpus, résultat explicable, aucun modèle à télécharger.
+- **Pourquoi des outils fixes ?** Les chiffres viennent des mêmes fonctions que l'application ; l'assistant ne calcule ni n'invente.
+
+
+## V10-03/04 — Assistant
+
+- **Est-ce une IA générative ?** Non : des règles choisissent un outil, LangGraph enchaîne les étapes.
+- **Que veut dire 14/15 ?** Bon choix d'outil ou bonne abstention, pas la qualité du texte trouvé.

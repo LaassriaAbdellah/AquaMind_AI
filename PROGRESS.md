@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | V09 terminée techniquement ; validation utilisateur attendue |
+| Phase active | V10 terminée techniquement ; validation utilisateur attendue |
 | Tâche active | Aucune |
 | MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
-| V1 — tâches validées | 8 / 19 (42 %) |
+| V1 — tâches validées | 12 / 19 (63 %) |
 | Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
 | Dernière vérification du code | 22/12/2026 : reconstruction complète sur installation vierge, 16 étapes PASS, 110 tests réussis ; cinq écrans capturés hors réseau externe |
 | Dernière publication | Qualité du dépôt sur master, 13ed769307b14b8b8bca6d66ce6a388794d1d365 ; test GitHub Actions n° 1 réussi (capture fournie par l'utilisateur) |
-| Prochaine action | Validation de V09, commit et push ; phase suivante sur autorisation |
+| Prochaine action | Validation de V10, commit et push ; V08 sur autorisation |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -41,8 +41,8 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | M06 | Recette et livraison du MVP | GO | M00–M05 | 4/4 tâches ; docs/m06_checks.md ; validé par l'utilisateur le 22/12/2026 |
 | V07 | Extension spatiale et acquisition multi-maille | GO | M06 | 4/4 tâches ; docs/v07_04_checks.md ; validée par l'utilisateur le 25/12/2026 |
 | V08 | Télédétection et besoins agricoles | NON_ATTEINT | M06, V07 (géométries), accès données | — |
-| V09 | API, persistance et industrialisation | GO | M06 ; V07/V08 pour leurs endpoints facultatifs | 4/4 tâches ; docs/v09_04_checks.md ; GO technique, validation utilisateur attendue |
-| V10 | Assistant IA et RAG documentaire | NON_ATTEINT | M06, V09, accès LLM si nécessaire | — |
+| V09 | API, persistance et industrialisation | GO | M06 ; V07/V08 pour leurs endpoints facultatifs | 4/4 tâches ; docs/v09_04_checks.md ; validée par l'utilisateur le 26/12/2026 |
+| V10 | Assistant IA et RAG documentaire | GO | M06, V09, accès LLM si nécessaire | 4/4 tâches ; docs/v10_checks.md ; sans LLM ; validation utilisateur attendue |
 | V11 | Recette complète V1 | NON_ATTEINT | V07–V10 | — |
 
 ## Registre des tâches
@@ -143,10 +143,10 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | ID | Tâche | État | Preuve (chemin / commande / résultat) | Date |
 |---|---|---|---|---|
-| V10-01 | Préparer corpus documentaire | A_FAIRE | — | — |
-| V10-02 | Définir outils contrôlés | A_FAIRE | — | — |
-| V10-03 | Orchestrer LangGraph | A_FAIRE | — | — |
-| V10-04 | Évaluer l'assistant | A_FAIRE | — | — |
+| V10-01 | Préparer corpus documentaire | VALIDE | docs/v10_checks.md ; corpus avec guide OMM ; réserve : pas de manuel FAO | 26/12/2026 |
+| V10-02 | Définir outils contrôlés | VALIDE | docs/v10_checks.md ; tests/test_agent_tools.py ; 157 tests | 26/12/2026 |
+| V10-03 | Orchestrer LangGraph | VALIDE | docs/v10_checks.md ; graphe LangGraph, mode déterministe sans LLM | 26/12/2026 |
+| V10-04 | Évaluer l'assistant | VALIDE | docs/v10_04_results.json ; 14/15, réserves sur l'utilité des réponses | 26/12/2026 |
 
 ### V11 — Recette complète V1
 
@@ -604,3 +604,15 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 ### Entrée 039 — 26/12/2026 — V09-04 et point d'arrêt V09
 - Protections de l'API, sauvegarde/restauration vérifiée, documentation de déploiement local. 152 tests avec la base allumée.
 - MVP 28/28, V1 8/19. Jalon V09 GO technique. Aucun commit ni push par l'agent.
+
+### Entrée 040 — 26/12/2026 — V09 validée
+- « Je valide V09 ». Aucune phase suivante autorisée.
+
+### Entrée 041 — 26/12/2026 — début de V10
+- « Commence V10 ». Recherche documentaire interne et quatre outils contrôlés, sans modèle de langage ni téléchargement.
+- V10-02 validée ; V10-01 en cours. MVP 28/28, V1 9/19.
+
+### Entrée 042 — 26/12/2026 — V10 et point d'arrêt
+- Accord « Oui, télécharge » : guide OMM (519 165 octets) et LangGraph. Assistant déterministe, écran et POST /api/v1/chat.
+- Évaluation 14/15 sur le choix d'outil et l'abstention ; pertinence des passages limitée. Aucune validation d'un LLM.
+- 169 tests, 5 ignorés (base arrêtée). MVP 28/28, V1 12/19. Jalon V10 GO technique avec réserves.
