@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | V11 terminée ; validation utilisateur attendue |
+| Phase active | Aucune — V1 validée par l'utilisateur le 26/12/2026 |
 | Tâche active | Aucune |
 | MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
 | V1 — tâches validées | 19 / 19 (100 %) |
 | Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
 | Dernière vérification du code | 26/12/2026 : reconstruction 16 étapes PASS ; 182 tests réussis, 5 ignorés ; 187 avec la base avant correction |
 | Dernière publication | a528b485000f3f552c3b0020ba7d21f834df8aba (V11) ; test GitHub Actions n° 8 réussi |
-| Prochaine action | Validation de V11 par l'utilisateur ; choix d'une licence |
+| Prochaine action | Choix d'une licence et préparation de la soutenance (hors roadmap) |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -43,7 +43,7 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | V08 | Télédétection et besoins agricoles | GO | M06, V07 (géométries), accès données | 4/4 tâches ; docs/v08_checks.md ; validé par l'utilisateur le 26/12/2026 |
 | V09 | API, persistance et industrialisation | GO | M06 ; V07/V08 pour leurs endpoints facultatifs | 4/4 tâches ; docs/v09_04_checks.md ; validée par l'utilisateur le 26/12/2026 |
 | V10 | Assistant IA et RAG documentaire | GO | M06, V09, accès LLM si nécessaire | 4/4 tâches ; docs/v10_checks.md ; sans LLM ; validée par l'utilisateur le 26/12/2026 |
-| V11 | Recette complète V1 | GO | V07–V10 | 3/3 tâches ; docs/v11_checks.md ; validation utilisateur attendue |
+| V11 | Recette complète V1 | GO | V07–V10 | 3/3 tâches ; docs/v11_checks.md ; validé par l'utilisateur le 26/12/2026 |
 
 ## Registre des tâches
 
@@ -638,3 +638,6 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 ### Entrée 048 — 26/12/2026 — V1 close techniquement
 - Push confirmé (a528b48) ; test GitHub n° 8 réussi, vérifié par l'API publique. V11-03 VALIDE, V1 19/19, avec les réserves de docs/v11_checks.md.
+
+### Entrée 049 — 26/12/2026 — V1 validée
+- « Je valide la V1 ». MVP 28/28, V1 19/19, avec les réserves de docs/v11_checks.md.
