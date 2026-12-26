@@ -16,7 +16,7 @@ Not replayed: new downloads (NASA cells, Sentinel clips, basin archive), and a n
 
 ## V11-02 — Audit
 
-- **GitHub tests had failed since V09-04** (runs 5 to 7): one test needed local data. Not noticed at the V09, V10 and V08 validations. Fixed; 172 passed, 15 skipped in a copy without data. **A green run on GitHub is still to be confirmed after the push.**
+- **GitHub tests had failed since V09-04** (runs 5 to 7): one test needed local data. Not noticed at the V09, V10 and V08 validations. Fixed; 172 passed, 15 skipped in a copy without data. GitHub run 8 on a528b48 succeeded.
 - GitHub installs all optional requirements in a fresh environment: that step succeeded.
 - No tracked file from inputs/ or data/, no .env; database password absent from the tree and from history; no known token pattern found.
 - No paid service, no account, no language model.

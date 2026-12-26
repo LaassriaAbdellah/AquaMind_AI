@@ -1,6 +1,6 @@
 # After the MVP — V1 plan and limits
 
-V07 to V10 are built; the V11 acceptance is run (18 of 19 V1 tasks), closing waits for a green GitHub run. Criteria are in [ROADMAP](../ROADMAP.md).
+V07 to V10 are built; the V11 acceptance is done (19 of 19 V1 tasks), with the limits listed in v11_checks.md. Criteria are in [ROADMAP](../ROADMAP.md).
 
 | Order | Phase | Value | Needed before starting |
 |---|---|---|---|

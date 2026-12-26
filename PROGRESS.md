@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | V11 — clôture en attente du test GitHub |
+| Phase active | V11 terminée ; validation utilisateur attendue |
 | Tâche active | Aucune |
 | MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
-| V1 — tâches validées | 18 / 19 (95 %) |
+| V1 — tâches validées | 19 / 19 (100 %) |
 | Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
 | Dernière vérification du code | 26/12/2026 : reconstruction 16 étapes PASS ; 182 tests réussis, 5 ignorés ; 187 avec la base avant correction |
-| Dernière publication | ceb38a9 (V08) ; test GitHub Actions en échec depuis 90c2a18, correction locale non publiée |
-| Prochaine action | Commit et push de V11 ; vérifier le test GitHub, puis clore V11-03 |
+| Dernière publication | a528b485000f3f552c3b0020ba7d21f834df8aba (V11) ; test GitHub Actions n° 8 réussi |
+| Prochaine action | Validation de V11 par l'utilisateur ; choix d'une licence |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -43,7 +43,7 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | V08 | Télédétection et besoins agricoles | GO | M06, V07 (géométries), accès données | 4/4 tâches ; docs/v08_checks.md ; validé par l'utilisateur le 26/12/2026 |
 | V09 | API, persistance et industrialisation | GO | M06 ; V07/V08 pour leurs endpoints facultatifs | 4/4 tâches ; docs/v09_04_checks.md ; validée par l'utilisateur le 26/12/2026 |
 | V10 | Assistant IA et RAG documentaire | GO | M06, V09, accès LLM si nécessaire | 4/4 tâches ; docs/v10_checks.md ; sans LLM ; validée par l'utilisateur le 26/12/2026 |
-| V11 | Recette complète V1 | NON_ATTEINT | V07–V10 | — |
+| V11 | Recette complète V1 | GO | V07–V10 | 3/3 tâches ; docs/v11_checks.md ; validation utilisateur attendue |
 
 ## Registre des tâches
 
@@ -154,7 +154,7 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 |---|---|---|---|---|
 | V11-01 | Intégration de bout en bout | VALIDE | docs/v11_checks.md ; reconstruction, base, API, assistant, satellite, écrans | 26/12/2026 |
 | V11-02 | Audit final et documentation | VALIDE | docs/v11_checks.md ; audit avec réserves (sans licence ni scan de vulnérabilités) | 26/12/2026 |
-| V11-03 | Clore la version | NON_TESTE | docs/v11_checks.md ; test GitHub vert à confirmer après push | 26/12/2026 |
+| V11-03 | Clore la version | VALIDE | docs/v11_checks.md ; GitHub Actions n° 8 réussi sur a528b48 | 26/12/2026 |
 
 ## Blocages, risques et conditions de décision
 
@@ -635,3 +635,6 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 - « Commence V11 ». Reconstruction, essais de bout en bout et audit.
 - Défaut trouvé : test GitHub en échec depuis V09-04 (non détecté aux validations V09, V10, V08). Test corrigé, résultat GitHub à confirmer.
 - V1 18/19. V11-03 NON_TESTE.
+
+### Entrée 048 — 26/12/2026 — V1 close techniquement
+- Push confirmé (a528b48) ; test GitHub n° 8 réussi, vérifié par l'API publique. V11-03 VALIDE, V1 19/19, avec les réserves de docs/v11_checks.md.
