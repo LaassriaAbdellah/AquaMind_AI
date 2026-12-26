@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | V08 terminée techniquement ; validation utilisateur attendue |
+| Phase active | V11 — clôture en attente du test GitHub |
 | Tâche active | Aucune |
 | MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
-| V1 — tâches validées | 16 / 19 (84 %) |
+| V1 — tâches validées | 18 / 19 (95 %) |
 | Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
-| Dernière vérification du code | 22/12/2026 : reconstruction complète sur installation vierge, 16 étapes PASS, 110 tests réussis ; cinq écrans capturés hors réseau externe |
-| Dernière publication | Qualité du dépôt sur master, 13ed769307b14b8b8bca6d66ce6a388794d1d365 ; test GitHub Actions n° 1 réussi (capture fournie par l'utilisateur) |
-| Prochaine action | Validation de V08, commit et push ; V11 sur autorisation |
+| Dernière vérification du code | 26/12/2026 : reconstruction 16 étapes PASS ; 182 tests réussis, 5 ignorés ; 187 avec la base avant correction |
+| Dernière publication | ceb38a9 (V08) ; test GitHub Actions en échec depuis 90c2a18, correction locale non publiée |
+| Prochaine action | Commit et push de V11 ; vérifier le test GitHub, puis clore V11-03 |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -26,7 +26,7 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | Audit barrages | Pack : 4 XLSX officiels, CSV 605 lignes ; 5 barrages, 121 dates en 2026, 8 novembre absent |
 | Sentinel-2 | Pack : 3 métadonnées de scènes, aucune bande raster |
 | Autres couches | Catalogues seulement confirmés ; téléchargement/extraction non vérifiés |
-| Code, modèles, dashboard et tests | Socle config/contrat météo et 11 tests réalisés ; modèles et dashboard non réalisés |
+| Code, modèles, dashboard et tests | État actuel : voir la synthèse et les rapports docs/*_checks.md |
 
 ## Jalons
 
@@ -40,7 +40,7 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | M05 | Simulateur d'allocation | GO | M01 (contrats), M04 (intégration) | 4/4 tâches ; docs/m05_checks.md ; publication confirmée par l'utilisateur le 22/12/2026 |
 | M06 | Recette et livraison du MVP | GO | M00–M05 | 4/4 tâches ; docs/m06_checks.md ; validé par l'utilisateur le 22/12/2026 |
 | V07 | Extension spatiale et acquisition multi-maille | GO | M06 | 4/4 tâches ; docs/v07_04_checks.md ; validée par l'utilisateur le 25/12/2026 |
-| V08 | Télédétection et besoins agricoles | GO | M06, V07 (géométries), accès données | 4/4 tâches ; docs/v08_checks.md ; validation utilisateur attendue |
+| V08 | Télédétection et besoins agricoles | GO | M06, V07 (géométries), accès données | 4/4 tâches ; docs/v08_checks.md ; validé par l'utilisateur le 26/12/2026 |
 | V09 | API, persistance et industrialisation | GO | M06 ; V07/V08 pour leurs endpoints facultatifs | 4/4 tâches ; docs/v09_04_checks.md ; validée par l'utilisateur le 26/12/2026 |
 | V10 | Assistant IA et RAG documentaire | GO | M06, V09, accès LLM si nécessaire | 4/4 tâches ; docs/v10_checks.md ; sans LLM ; validée par l'utilisateur le 26/12/2026 |
 | V11 | Recette complète V1 | NON_ATTEINT | V07–V10 | — |
@@ -152,9 +152,9 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 
 | ID | Tâche | État | Preuve (chemin / commande / résultat) | Date |
 |---|---|---|---|---|
-| V11-01 | Intégration de bout en bout | A_FAIRE | — | — |
-| V11-02 | Audit final et documentation | A_FAIRE | — | — |
-| V11-03 | Clore la version | A_FAIRE | — | — |
+| V11-01 | Intégration de bout en bout | VALIDE | docs/v11_checks.md ; reconstruction, base, API, assistant, satellite, écrans | 26/12/2026 |
+| V11-02 | Audit final et documentation | VALIDE | docs/v11_checks.md ; audit avec réserves (sans licence ni scan de vulnérabilités) | 26/12/2026 |
+| V11-03 | Clore la version | NON_TESTE | docs/v11_checks.md ; test GitHub vert à confirmer après push | 26/12/2026 |
 
 ## Blocages, risques et conditions de décision
 
@@ -627,3 +627,11 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 - Accord « Oui, télécharge » : rasterio et deux extraits Sentinel-2. Avant cet accord, un `pip install --dry-run` avait déjà téléchargé rasterio dans le cache pip (signalé à l'utilisateur).
 - Indices, surfaces d'eau, calculateur FAO-56 et écran. Réserves : écart NDWI/MNDWI en août, pas de référence JRC ni de terrain.
 - MVP 28/28, V1 16/19. Jalon V08 GO technique avec réserves.
+
+### Entrée 046 — 26/12/2026 — V08 validée
+- « Je valide V08 ». V11 non autorisée.
+
+### Entrée 047 — 26/12/2026 — V11
+- « Commence V11 ». Reconstruction, essais de bout en bout et audit.
+- Défaut trouvé : test GitHub en échec depuis V09-04 (non détecté aux validations V09, V10, V08). Test corrigé, résultat GitHub à confirmer.
+- V1 18/19. V11-03 NON_TESTE.

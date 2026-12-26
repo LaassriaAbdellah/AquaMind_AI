@@ -40,5 +40,9 @@ No HTTPS, no user accounts, a single shared key, and a rate limit held in memory
 | numpy | BSD-3-Clause and other permissive terms |
 | streamlit, opentelemetry-api | Apache-2.0 |
 | psycopg, psycopg-binary | LGPL-3.0-only |
+| langgraph, langchain-core (and related) | MIT |
+| rasterio, affine, cligj, click-plugins | BSD |
+
+Optional agent packages (requirements-agent.txt) declare MIT, BSD, Apache-2.0 or MPL-2.0 licences (meteorjson: MPL-2.0 and Apache-2.0 or MIT).
 
 Transitive dependencies and the database image were not reviewed, and no vulnerability scan was run. The project itself still has no licence.

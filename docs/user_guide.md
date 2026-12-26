@@ -26,6 +26,9 @@ Choose a screen in the left panel. The **Période météo** slider applies to cl
 3. **Barrages** — select dams, filling or reserve, one day's records. 8 November 2026 is absent from the source and left empty.
 4. **Qualité, carte et export** — flags, the single weather point, three CSV files with units, source and licence.
 5. **Scénarios d'allocation** — set the period, supply, and for each sector the demand, the minimum to guarantee and the weight of its shortage. A higher weight is served first after all minima. If the minima cannot all be met, the scenario is declared infeasible. Export to CSV or JSON.
+6. **Mailles du bassin** (V1) — SPI-3 on 9 weather cells, map by month and export. Needs the data built as described in the README.
+7. **Assistant** (V1) — fixed rules, no language model; needs `requirements-agent.txt`. It cites its sources and may not understand unusual phrasing.
+8. **Satellite et cultures** (V1) — two Sentinel-2 dates over one reservoir, and a crop water need computed from values you type. Water areas are estimates, never volumes.
 
 ## When something is refused
 

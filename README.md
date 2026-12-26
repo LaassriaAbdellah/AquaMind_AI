@@ -120,18 +120,19 @@ Ridge lowers the mean error by 33 % against persistence but **misses six dry mon
 
 ## Limitations
 
-- One NASA grid point: nothing is shown for the rest of the basin.
+- The MVP screens use one NASA grid point; the V1 basin screen uses 9 coarse cells, not local measurements.
 - Three test years, dependent monthly windows, uncertain Gamma tails. No probability or interval is validated.
 - Real publication dates of the weather data are unknown: the forecast is a retrospective backtest.
 - Dam data cover four months: monitoring only, no reserve forecast.
 - Allocation inputs are hypothetical; losses, network and water rights are not modelled.
-- Satellite imagery, more grid points, API and AI assistant are [planned, not built](docs/v1_plan.md).
+- V1 limits: satellite covers one reservoir on two dates; the assistant is rule-based; the API and database are local only. See the [V1 acceptance report](docs/v11_checks.md).
 
 ## Data and licences
 
 - Weather: NASA Langley Research Center POWER Project (citation requested; no licence stated in the supplied notice).
 - Dams: Agence du Bassin Hydraulique de Tensift, ODbL 1.0.
-- Sentinel-2: catalogue metadata only, no imagery.
+- Sentinel-2: contains modified Copernicus Sentinel data 2026 (two local clips, not in the repository).
+- HydroBASINS geometry and the WMO SPI guide stay local and are not redistributed.
 - No licence has been chosen for this project's own code.
 
 ## Documentation

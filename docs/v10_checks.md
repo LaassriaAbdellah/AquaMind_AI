@@ -5,7 +5,7 @@ No language model is used. The roadmap allows this deterministic fallback; no LL
 ## V10-01 — Documents
 - configs/corpus.json: five project documents and the WMO SPI User Guide (WMO-No. 1090, © WMO 2012; kept in data/external/corpus/, not in Git; PDF SHA-256 recorded). Page text extracted once with pypdf into wmo_spi_pages.json.
 - One passage per section or PDF page, with source, date, heading and file hash. BM25, no dependency. Returns nothing unless two query terms match.
-- No FAO manual: it serves the crop estimate of V08, not built.
+- No FAO manual: it serves the crop estimate of V08; V08 was built later without adding a manual.
 
 ## V10-02 — Tools
 get_zone_status, get_forecast, run_scenario, retrieve_documents. Unknown tool or argument refused; missing data gives a reason. Nothing is written or actuated.
