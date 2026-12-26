@@ -86,6 +86,8 @@ docker compose -f compose.db.yaml stop
 
 Details: [V09-01](docs/v09_01_checks.md). To serve the API from the database and have the dam screen read it, see [V09-03](docs/v09_03_checks.md).
 
+Local deployment, variables, backup and limits: [local deployment](docs/local_deployment.md).
+
 ## Development
 
 ```powershell

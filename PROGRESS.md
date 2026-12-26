@@ -6,14 +6,14 @@
 
 | Indicateur | État actuel |
 |---|---|
-| Phase active | V09 — poursuite de la V1 demandée le 25/12/2026 |
+| Phase active | V09 terminée techniquement ; validation utilisateur attendue |
 | Tâche active | Aucune |
 | MVP — tâches validées | 28 / 28 (100 %), MVP validé le 22/12/2026 |
-| V1 — tâches validées | 7 / 19 (37 %) |
+| V1 — tâches validées | 8 / 19 (42 %) |
 | Dernier jalon validé | M06 : GO, approuvé par l'utilisateur le 22/12/2026 |
 | Dernière vérification du code | 22/12/2026 : reconstruction complète sur installation vierge, 16 étapes PASS, 110 tests réussis ; cinq écrans capturés hors réseau externe |
 | Dernière publication | Qualité du dépôt sur master, 13ed769307b14b8b8bca6d66ce6a388794d1d365 ; test GitHub Actions n° 1 réussi (capture fournie par l'utilisateur) |
-| Prochaine action | V09-04 ; publication de V09-01 et V09-03 à vérifier |
+| Prochaine action | Validation de V09, commit et push ; phase suivante sur autorisation |
 
 Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts jalons : NON_ATTEINT · GO · NO_GO. **Pas de VALIDE sans preuve.** Pourcentages par comptage de tâches (pas pourcentage de temps). Actualiser la synthèse après chaque changement de statut.
 
@@ -41,7 +41,7 @@ Statuts tâches : A_FAIRE · EN_COURS · BLOQUE · NON_TESTE · VALIDE. Statuts 
 | M06 | Recette et livraison du MVP | GO | M00–M05 | 4/4 tâches ; docs/m06_checks.md ; validé par l'utilisateur le 22/12/2026 |
 | V07 | Extension spatiale et acquisition multi-maille | GO | M06 | 4/4 tâches ; docs/v07_04_checks.md ; validée par l'utilisateur le 25/12/2026 |
 | V08 | Télédétection et besoins agricoles | NON_ATTEINT | M06, V07 (géométries), accès données | — |
-| V09 | API, persistance et industrialisation | NON_ATTEINT | M06 ; V07/V08 pour leurs endpoints facultatifs | — |
+| V09 | API, persistance et industrialisation | GO | M06 ; V07/V08 pour leurs endpoints facultatifs | 4/4 tâches ; docs/v09_04_checks.md ; GO technique, validation utilisateur attendue |
 | V10 | Assistant IA et RAG documentaire | NON_ATTEINT | M06, V09, accès LLM si nécessaire | — |
 | V11 | Recette complète V1 | NON_ATTEINT | V07–V10 | — |
 
@@ -137,7 +137,7 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 | V09-01 | Mettre en place PostgreSQL/PostGIS | VALIDE | docs/v09_01_checks.md ; tests/test_db.py ; chargement rejoué sans doublon | 25/12/2026 |
 | V09-02 | Exposer FastAPI | VALIDE | docs/v09_02_checks.md ; tests/test_api.py ; 132 tests ; essai local | 25/12/2026 |
 | V09-03 | Reconnecter interface et améliorer QA | VALIDE | docs/v09_03_checks.md ; scripts/measure_api.py ; fichiers et base identiques | 25/12/2026 |
-| V09-04 | Durcir et documenter | A_FAIRE | — | — |
+| V09-04 | Durcir et documenter | VALIDE | docs/v09_04_checks.md ; docs/local_deployment.md ; tests/test_security.py ; restauration vérifiée | 26/12/2026 |
 
 ### V10 — Assistant IA et RAG documentaire
 
@@ -600,3 +600,7 @@ Mettre à jour statut, preuve et date après chaque tâche. Les critères comple
 - « Continue V09-03 » : source fichiers ou base pour l'API, état, journaux, cache ; écran Barrages lisible via l'API.
 - Base et fichiers identiques ; appels locaux sous 0,3 s. Détail : docs/v09_03_checks.md.
 - MVP 28/28, V1 7/19. Jalon V09 NON_ATTEINT : V09-04 reste.
+
+### Entrée 039 — 26/12/2026 — V09-04 et point d'arrêt V09
+- Protections de l'API, sauvegarde/restauration vérifiée, documentation de déploiement local. 152 tests avec la base allumée.
+- MVP 28/28, V1 8/19. Jalon V09 GO technique. Aucun commit ni push par l'agent.

@@ -10,7 +10,7 @@ import platform
 import subprocess
 import sys
 import time
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from streamlit.testing.v1 import AppTest
 
@@ -23,7 +23,9 @@ PATHS = ["sources", "zones", "indicators", "indicators?zone=cell_31.50N_8.125W",
 
 def call(path):
     started = time.perf_counter()
-    with urlopen(f"{BASE}/api/v1/{path}", timeout=60) as reply:
+    key = os.environ.get("AQUAMIND_API_KEY")
+    request = Request(f"{BASE}/api/v1/{path}", headers={"X-API-Key": key} if key else {})
+    with urlopen(request, timeout=60) as reply:
         reply.read()
     return time.perf_counter() - started
 

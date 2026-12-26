@@ -1,7 +1,7 @@
 """V09-02: the same numbers as the dashboard, over a local HTTP API.
 
 Run: python -m uvicorn aquamind.api.app:app --host 127.0.0.1 --port 8000
-No authentication: keep it on 127.0.0.1.
+Keep it on 127.0.0.1. Set AQUAMIND_API_KEY to require an X-API-Key header.
 """
 
 from datetime import date
@@ -14,9 +14,11 @@ import time
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictStr
 
+from aquamind.api import security
 from aquamind.dashboard import data as dashboard_data
 from aquamind.dashboard import zones_view
 from aquamind.scenarios.export import to_payload
@@ -48,11 +50,14 @@ def data_source() -> str:
 async def log_request(request: Request, call_next):
     # Path only: no query string, body, header or connection setting is logged.
     started = time.perf_counter()
-    response = await call_next(request)
+    response = security.refusal(request) or await call_next(request)
     response.headers["X-Data-Source"] = data_source()
     logger.info("%s %s %s %.0fms source=%s", request.method, request.url.path,
                 response.status_code, (time.perf_counter() - started) * 1000, data_source())
     return response
+
+
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=security.ALLOWED_HOSTS)
 
 
 def from_database(table, identifier=None, limits=(None, None), unknown="unknown identifier"):

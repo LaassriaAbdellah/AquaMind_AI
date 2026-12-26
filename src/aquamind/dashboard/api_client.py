@@ -3,7 +3,7 @@
 import json
 import os
 from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import pandas as pd
 
@@ -24,7 +24,9 @@ def api_url() -> str | None:
 
 
 def get_json(url: str) -> dict:
-    with urlopen(url, timeout=10) as reply:
+    key = os.environ.get("AQUAMIND_API_KEY")
+    request = Request(url, headers={"X-API-Key": key} if key else {})
+    with urlopen(request, timeout=10) as reply:
         return json.load(reply)
 
 

@@ -353,3 +353,9 @@ Preuves : `docs/m05_checks.md`, `tests/test_solver.py`, `tests/test_scenario_app
 
 - **Pourquoi pas de repli automatique vers les fichiers ?** Une panne doit se voir ; sinon on ne sait plus d'où viennent les chiffres.
 - **Que contiennent les journaux ?** Chemin, code, durée, source ; jamais le mot de passe ni le contenu des requêtes.
+
+
+## V09-04 — Protections
+
+- **Qu'est-ce qui prouve une sauvegarde ?** Une restauration comparée table par table.
+- **L'API est-elle prête pour Internet ?** Non : pas de HTTPS ni de comptes utilisateurs.
